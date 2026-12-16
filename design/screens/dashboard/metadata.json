@@ -1,0 +1,18 @@
+﻿{
+  "screenKey": "S02",
+  "title": "IT Dashboard — Enterprise ITPM",
+  "projectId": "8806546518692614361",
+  "screenId": "d1823ef011c84a32a7793003d88690ab",
+  "projectUrl": "https://stitch.withgoogle.com/projects/8806546518692614361",
+  "screenResource": "projects/8806546518692614361/screens/d1823ef011c84a32a7793003d88690ab",
+  "deviceType": "DESKTOP",
+  "theme": "LIGHT",
+  "designSystemId": "assets/6543804969847785655",
+  "htmlResource": "projects/8806546518692614361/files/e56f703653c741a2bd8b49caeb7d1e15",
+  "screenshotResource": "projects/8806546518692614361/files/0baff0ac8fd74b05bfbc6dbf6b835f9d",
+  "files": {
+    "html": "it-dashboard.html",
+    "screenshot": "it-dashboard.png"
+  },
+  "status": "Draft"
+}

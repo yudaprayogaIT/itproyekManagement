@@ -1,0 +1,879 @@
+﻿<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ITPM. — IT Dashboard V6</title>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 CDN with forms and container-queries plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#F5F5F7',
+            charcoal: '#1C211F',
+            lime: '#D9FC52',
+            tealmuted: '#749591',
+            emerald: '#21DF9A',
+          },
+        },
+      },
+    };
+  </script>
+<!-- Custom Typography & Subtle Scrollbar Styles -->
+<style data-purpose="typography-and-base">
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F5F5F7;
+      color: #1C211F;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-charcoal antialiased">
+<!-- BEGIN: AppShell -->
+<div class="min-h-screen flex flex-col md:flex-row">
+<!-- BEGIN: SidebarNavigation -->
+<aside class="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-gray-100 flex flex-col justify-between p-5 shrink-0" data-purpose="sidebar">
+<div>
+<!-- Brand Logo -->
+<div class="flex items-center gap-3 px-2 mb-8">
+<div aria-hidden="true" class="w-9 h-9 rounded-xl bg-lime flex items-center justify-center shadow-sm">
+<!-- Minimalist geometric logo mark -->
+<svg fill="none" height="18" viewbox="0 0 18 18" width="18">
+<rect fill="#1C211F" height="14" rx="2" width="6" x="2" y="2"></rect>
+<rect fill="#1C211F" height="8" rx="2" width="6" x="10" y="2"></rect>
+</svg>
+</div>
+<span class="text-xl font-extrabold tracking-tight text-charcoal">
+            ITPM.
+          </span>
+</div>
+<!-- Navigation Groups -->
+<nav aria-label="Navigasi Utama" class="space-y-6">
+<!-- Group: WORKSPACE -->
+<div>
+<p class="px-3 mb-2 text-[11px] font-bold tracking-wider text-gray-400 uppercase">
+              WORKSPACE
+            </p>
+<ul class="space-y-1">
+<li>
+<!-- Active Dashboard Item (layout-dashboard) -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-charcoal text-white font-semibold text-sm shadow-sm transition" href="#">
+<svg class="w-4 h-4 text-lime shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<rect height="9" rx="1" width="7" x="3" y="3"></rect>
+<rect height="5" rx="1" width="7" x="14" y="3"></rect>
+<rect height="9" rx="1" width="7" x="14" y="12"></rect>
+<rect height="5" rx="1" width="7" x="3" y="16"></rect>
+</svg>
+<span>Dashboard</span>
+</a>
+</li>
+<li>
+<!-- Pekerjaan Saya (check-square) -->
+<a class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-charcoal font-medium text-sm transition" href="#">
+<svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="9 11 12 14 22 4"></polyline>
+<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+</svg>
+<span>Pekerjaan Saya</span>
+</a>
+</li>
+<li>
+<!-- Permintaan (inbox) -->
+<a class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-charcoal font-medium text-sm transition" href="#">
+<svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline>
+<path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
+</svg>
+<span>Permintaan</span>
+</a>
+</li>
+<li>
+<!-- Notifikasi (bell) -->
+<a class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-charcoal font-medium text-sm transition" href="#">
+<svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+<path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+</svg>
+<span>Notifikasi</span>
+</a>
+</li>
+</ul>
+</div>
+<!-- Group: PROJECT -->
+<div>
+<p class="px-3 mb-2 text-[11px] font-bold tracking-wider text-gray-400 uppercase">
+              PROJECT
+            </p>
+<ul class="space-y-1">
+<li>
+<!-- Proyek (folder-kanban) -->
+<a class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-charcoal font-medium text-sm transition" href="#">
+<svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"></path>
+<path d="M8 10v4"></path>
+<path d="M12 10v2"></path>
+<path d="M16 10v6"></path>
+</svg>
+<span>Proyek</span>
+</a>
+</li>
+<li>
+<!-- Backlog (list-todo) -->
+<a class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-charcoal font-medium text-sm transition" href="#">
+<svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<rect height="6" rx="1" width="6" x="3" y="5"></rect>
+<path d="m3 17 2 2 4-4"></path>
+<path d="M13 6h8"></path>
+<path d="M13 12h8"></path>
+<path d="M13 18h8"></path>
+</svg>
+<span>Backlog</span>
+</a>
+</li>
+<li>
+<!-- Timeline (calendar-range) -->
+<a class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-charcoal font-medium text-sm transition" href="#">
+<svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<rect height="18" rx="2" width="18" x="3" y="4"></rect>
+<path d="M16 2v4"></path>
+<path d="M8 2v4"></path>
+<path d="M3 10h18"></path>
+<path d="M17 14h-6"></path>
+<path d="M13 18H7"></path>
+<path d="M7 14h.01"></path>
+<path d="M17 18h.01"></path>
+</svg>
+<span>Timeline</span>
+</a>
+</li>
+<li>
+<!-- Change Request (git-pull-request) -->
+<a class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-charcoal font-medium text-sm transition" href="#">
+<svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="18" cy="18" r="3"></circle>
+<circle cx="6" cy="6" r="3"></circle>
+<path d="M13 6h3a2 2 0 0 1 2 2v7"></path>
+<line x1="6" x2="6" y1="9" y2="21"></line>
+</svg>
+<span>Change Request</span>
+</a>
+</li>
+</ul>
+</div>
+<!-- Group: OPERATIONS -->
+<div>
+<p class="px-3 mb-2 text-[11px] font-bold tracking-wider text-gray-400 uppercase">
+              OPERATIONS
+            </p>
+<ul class="space-y-1">
+<li>
+<!-- Testing & UAT (shield-check) -->
+<a class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-charcoal font-medium text-sm transition" href="#">
+<svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+<path d="m9 12 2 2 4-4"></path>
+</svg>
+<span>Testing &amp; UAT</span>
+</a>
+</li>
+<li>
+<!-- Maintenance (wrench) -->
+<a class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-charcoal font-medium text-sm transition" href="#">
+<svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+</svg>
+<span>Maintenance</span>
+</a>
+</li>
+<li>
+<!-- Insiden (alert-triangle) -->
+<a class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-charcoal font-medium text-sm transition" href="#">
+<svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+<line x1="12" x2="12" y1="9" y2="13"></line>
+<line x1="12" x2="12.01" y1="17" y2="17"></line>
+</svg>
+<span>Insiden</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+</div>
+<!-- Bottom Utility Links -->
+<div class="pt-6 mt-6 border-t border-gray-100 space-y-1">
+<a class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-charcoal font-medium text-sm transition" href="#">
+<svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+<circle cx="12" cy="12" r="3"></circle>
+</svg>
+<span>Pengaturan</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-charcoal font-medium text-sm transition" href="#">
+<svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+<polyline points="16 17 21 12 16 7"></polyline>
+<line x1="21" x2="9" y1="12" y2="12"></line>
+</svg>
+<span>Keluar</span>
+</a>
+</div>
+</aside>
+<!-- END: SidebarNavigation -->
+<!-- BEGIN: MainWorkspace -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- BEGIN: TopBar -->
+<header class="px-6 md:px-8 py-4 flex items-center justify-between max-w-[1280px] w-full mx-auto" data-purpose="top-bar">
+<!-- Search Button -->
+<button aria-label="Cari" class="w-10 h-10 rounded-full bg-white border border-gray-100 shadow-sm flex items-center justify-center text-gray-600 hover:text-charcoal transition" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="7"></circle>
+<path d="M20 20l-3.5-3.5" stroke-linecap="round"></path>
+</svg>
+</button>
+<!-- Right User Controls -->
+<div class="flex items-center gap-3">
+<button aria-label="Notifikasi" class="w-10 h-10 rounded-full bg-white border border-gray-100 shadow-sm flex items-center justify-center text-gray-600 hover:text-charcoal transition" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<div class="flex items-center gap-2.5 pl-1">
+<div class="w-9 h-9 rounded-full bg-[#DCE9E2] text-charcoal font-bold text-xs flex items-center justify-center">
+              BS
+            </div>
+<span class="text-sm font-semibold text-charcoal hidden sm:inline">
+              Budi Santoso
+            </span>
+</div>
+</div>
+</header>
+<!-- END: TopBar -->
+<!-- BEGIN: DashboardContent -->
+<main class="px-6 md:px-8 pb-12 pt-2 max-w-[1280px] w-full mx-auto space-y-6">
+<!-- BEGIN: HeroHeaderRow -->
+<section class="flex flex-col lg:flex-row lg:items-center justify-between gap-6" data-purpose="hero-header">
+<!-- Left Personalized Greeting & Operational Summary -->
+<div>
+<p class="text-xs font-semibold text-tealmuted uppercase tracking-wider mb-1.5">
+              Senin, 22 Desember 2026
+            </p>
+<h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-[1.15] text-charcoal">
+              Selamat pagi, Budi Santoso
+            </h1>
+<p class="text-sm text-gray-500 mt-2.5 max-w-xl">
+              1 unit pengiriman aktif dalam User Trial, 1 insiden mendesak, dan 2 persetujuan tertunda.
+            </p>
+</div>
+<!-- Right Compact Action Card -->
+<div class="bg-white rounded-[18px] p-4 shadow-sm border border-gray-100/80 w-full lg:w-72 shrink-0" data-purpose="tindakan-hari-ini-card">
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-xs font-bold text-charcoal">Tindakan hari ini</h2>
+<a class="text-xs font-medium text-gray-400 hover:text-charcoal transition" href="#">
+                Lihat semua
+              </a>
+</div>
+<ul class="space-y-2.5 text-xs font-medium text-gray-700">
+<li class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#E56B55] shrink-0"></span>
+<span>1 insiden mendesak</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#A3C639] shrink-0"></span>
+<span>2 persetujuan tertunda</span>
+</li>
+</ul>
+</div>
+</section>
+<!-- END: HeroHeaderRow -->
+<!-- BEGIN: SummaryBannerCard -->
+<section class="bg-tealmuted rounded-[20px] p-5 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-sm" data-purpose="summary-banner">
+<!-- 3 Circular Progress Rings -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-6 flex-1 px-1">
+<!-- Metric 1: 1 Unit Aktif / 100% Kapasitas Tim Terkunci -->
+<div class="flex items-center gap-3.5">
+<svg class="w-12 h-12 -rotate-90 shrink-0" viewbox="0 0 48 48">
+<circle cx="24" cy="24" fill="none" r="19" stroke="rgba(255,255,255,0.22)" stroke-width="4.5"></circle>
+<circle cx="24" cy="24" fill="none" r="19" stroke="#D9FC52" stroke-dasharray="119.38" stroke-dashoffset="0" stroke-linecap="round" stroke-width="4.5"></circle>
+</svg>
+<div>
+<p class="text-base font-bold leading-tight">1 Unit Aktif</p>
+<p class="text-xs text-white/85 mt-0.5">100% Kapasitas Tim Terkunci</p>
+</div>
+</div>
+<!-- Metric 2: 7 Request / 2 Perlu Triase -->
+<div class="flex items-center gap-3.5">
+<svg class="w-12 h-12 -rotate-90 shrink-0" viewbox="0 0 48 48">
+<circle cx="24" cy="24" fill="none" r="19" stroke="rgba(255,255,255,0.22)" stroke-width="4.5"></circle>
+<circle cx="24" cy="24" fill="none" r="19" stroke="#8FE3D9" stroke-dasharray="119.38" stroke-dashoffset="34" stroke-linecap="round" stroke-width="4.5"></circle>
+</svg>
+<div>
+<p class="text-base font-bold leading-tight">7 Request</p>
+<p class="text-xs text-white/85 mt-0.5">2 Perlu Triase</p>
+</div>
+</div>
+<!-- Metric 3: 2 Backlog / Siap Dikerjakan -->
+<div class="flex items-center gap-3.5">
+<svg class="w-12 h-12 -rotate-90 shrink-0" viewbox="0 0 48 48">
+<circle cx="24" cy="24" fill="none" r="19" stroke="rgba(255,255,255,0.22)" stroke-width="4.5"></circle>
+<circle cx="24" cy="24" fill="none" r="19" stroke="#21DF9A" stroke-dasharray="119.38" stroke-dashoffset="52" stroke-linecap="round" stroke-width="4.5"></circle>
+</svg>
+<div>
+<p class="text-base font-bold leading-tight">2 Backlog</p>
+<p class="text-xs text-white/85 mt-0.5">Siap Dikerjakan</p>
+</div>
+</div>
+</div>
+<!-- Prominent Lime Green User Trial Pill -->
+<div class="bg-lime text-charcoal rounded-[16px] px-5 py-3.5 flex items-center justify-between gap-6 shrink-0" data-purpose="user-trial-countdown">
+<div>
+<p class="text-2xl font-extrabold leading-none">6 hari</p>
+<p class="text-xs font-medium mt-1.5 text-charcoal/85">Sisa waktu User Trial</p>
+</div>
+<div aria-hidden="true" class="w-9 h-9 rounded-full bg-charcoal text-lime flex items-center justify-center shrink-0">
+<!-- Hourglass Icon -->
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M6 4h12M6 20h12M7 4v3a5 5 0 005 5 5 5 0 005-5V4M7 20v-3a5 5 0 015-5 5 5 0 015 5v3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+</section>
+<!-- END: SummaryBannerCard -->
+<!-- BEGIN: ActiveDeliveryCard -->
+<section class="bg-white rounded-[20px] p-6 shadow-sm border border-gray-100/80" data-purpose="active-delivery">
+<!-- Card Header -->
+<div class="flex flex-wrap items-start justify-between gap-4">
+<div>
+<p class="text-[11px] font-bold tracking-wider text-gray-400 uppercase">
+                PENGIRIMAN AKTIF • PRJ-024
+              </p>
+<h2 class="text-xl font-bold text-charcoal mt-1">
+                Portal Cabang — Rilis 1
+              </h2>
+</div>
+<span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#F3EAD3] text-[#7A6329] text-xs font-semibold">
+              Perlu perhatian
+            </span>
+</div>
+<!-- Horizontal 4-Step Milestone Stepper -->
+<div class="relative mt-7 mb-6">
+<!-- Connecting Track Line -->
+<div class="hidden sm:block absolute top-4 left-[12%] right-[12%] h-0.5 bg-gray-200">
+<div class="h-full w-2/3 bg-[#88B04B]"></div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 relative z-10">
+<!-- Step 1: Development -->
+<div class="flex flex-col items-center text-center">
+<div class="w-8 h-8 rounded-full bg-[#88B04B] text-white flex items-center justify-center shadow-sm">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<p class="text-xs font-bold text-charcoal mt-2.5">Development</p>
+<p class="text-[11px] text-gray-500 font-medium mt-0.5">100% • Modul v1.4 selesai</p>
+</div>
+<!-- Step 2: Internal Testing -->
+<div class="flex flex-col items-center text-center">
+<div class="w-8 h-8 rounded-full bg-[#88B04B] text-white flex items-center justify-center shadow-sm">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<p class="text-xs font-bold text-charcoal mt-2.5">Internal Testing</p>
+<p class="text-[11px] text-gray-500 font-medium mt-0.5">100% • 24/24 tes wajib lulus</p>
+</div>
+<!-- Step 3: User Trial (Active) -->
+<div class="flex flex-col items-center text-center">
+<div class="w-8 h-8 rounded-full bg-charcoal flex items-center justify-center shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-lime"></span>
+</div>
+<p class="text-xs font-bold text-charcoal mt-2.5">User Trial</p>
+<p class="text-[11px] text-gray-600 font-semibold mt-0.5">Hari ke-8 / 14</p>
+<p class="text-[11px] text-gray-400 mt-0.5 leading-snug">5/9 kasus dieksekusi • 4 lulus, 1 feedback</p>
+</div>
+<!-- Step 4: Delivery -->
+<div class="flex flex-col items-center text-center">
+<div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
+<span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+</div>
+<p class="text-xs font-bold text-charcoal mt-2.5">Delivery</p>
+<p class="text-[11px] text-gray-400 mt-0.5">Menunggu</p>
+</div>
+</div>
+</div>
+<!-- Next Action Owner Callout -->
+<div class="bg-[#F5F5F7] rounded-[14px] px-4 py-3 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-[#C86D3B] shrink-0"></span>
+<p class="text-xs text-charcoal">
+<span class="font-bold">Tindakan Berikutnya:</span> Tinjau feedback FB-018 <span class="text-gray-400 mx-1">•</span> <span class="font-medium text-gray-600">Business PIC: Siti Rahma</span>
+</p>
+</div>
+<button class="px-4 py-1.5 rounded-full bg-charcoal text-white text-xs font-semibold hover:bg-charcoal/90 transition shrink-0 self-start sm:self-auto" type="button">
+              Tinjau Sekarang
+            </button>
+</div>
+<!-- Card Footer -->
+<div class="pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+<span class="text-gray-500">Komitmen: 30 Des 2026</span>
+<span class="text-[#C86D3B] font-medium">Forecast: 5 Jan 2027 (+4 hari kerja)</span>
+<a class="text-gray-600 hover:text-charcoal font-medium transition" href="#">
+              Resource lock aktif • Lihat detail
+            </a>
+</div>
+</section>
+<!-- END: ActiveDeliveryCard -->
+<!-- BEGIN: BottomBentoGrid -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6" data-purpose="bottom-bento-grid">
+<!-- Left Card: Kapasitas Developer (White) -->
+<div class="lg:col-span-6 bg-white rounded-[20px] p-6 shadow-sm border border-gray-100/80 flex flex-col justify-between" data-purpose="developer-capacity-card">
+<div>
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-lg font-bold text-charcoal">Kapasitas Developer</h2>
+<p class="text-xs text-gray-400 mt-0.5">Beban kerja minggu ini (40 jam/minggu)</p>
+</div>
+</div>
+<div class="mt-6 space-y-5">
+<!-- Developer 1: Andi Wijaya (85% — 34/40 jam) -->
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-[#E5ECE6] text-charcoal font-bold text-xs flex items-center justify-center">
+                        AW
+                      </div>
+<div>
+<p class="text-sm font-bold text-charcoal leading-tight">Andi Wijaya</p>
+<p class="text-xs text-gray-400">Frontend</p>
+</div>
+</div>
+<span class="text-lg font-bold text-charcoal">85%</span>
+</div>
+<!-- Stacked Horizontal Bar -->
+<div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden flex">
+<div class="h-full bg-[#94B948]" style="width: 55%" title="Development: 22j"></div>
+<div class="h-full bg-[#21DF9A]" style="width: 20%" title="Testing: 8j"></div>
+<div class="h-full bg-[#749591]" style="width: 10%" title="Maintenance: 4j"></div>
+</div>
+<p class="text-[11px] text-gray-500 mt-1.5">
+                    34 / 40 jam • 6 jam kapasitas tersedia
+                  </p>
+</div>
+<!-- Developer 2: Dewi Lestari (103% — 41,2/40 jam, termasuk 6j interupsi darurat) -->
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-[#E5ECE6] text-charcoal font-bold text-xs flex items-center justify-center">
+                        DL
+                      </div>
+<div>
+<p class="text-sm font-bold text-charcoal leading-tight">Dewi Lestari</p>
+<p class="text-xs text-gray-400">Backend</p>
+</div>
+</div>
+<span class="text-lg font-bold text-[#DE7A61]">103%</span>
+</div>
+<!-- Stacked Horizontal Bar -->
+<div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden flex">
+<div class="h-full bg-[#94B948]" style="width: 53%" title="Development: 21,2j"></div>
+<div class="h-full bg-[#21DF9A]" style="width: 20%" title="Testing: 8j"></div>
+<div class="h-full bg-[#749591]" style="width: 12%" title="Maintenance: 6j"></div>
+<div class="h-full bg-[#DE7A61]" style="width: 15%" title="Emergency: 6j"></div>
+</div>
+<p class="text-[11px] text-gray-500 mt-1.5">
+                    41,2 / 40 jam • Melebihi kapasitas (termasuk 6j interupsi darurat)
+                  </p>
+</div>
+</div>
+</div>
+<!-- Color Legend -->
+<div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-5 mt-5 border-t border-gray-100 text-[11px] text-gray-500">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#94B948]"></span>
+<span>Development</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#21DF9A]"></span>
+<span>Testing</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#749591]"></span>
+<span>Maintenance</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#DE7A61]"></span>
+<span>Emergency</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-gray-200"></span>
+<span>Tersedia</span>
+</div>
+</div>
+</div>
+<!-- Right Card: Timeline Pengiriman (Dark Charcoal) -->
+<div class="lg:col-span-6 bg-charcoal text-white rounded-[20px] p-6 shadow-sm flex flex-col justify-between" data-purpose="delivery-timeline-card">
+<!-- Header -->
+<div class="flex items-center justify-between mb-5">
+<h2 class="text-lg font-bold text-white">Timeline pengiriman</h2>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#2B322F] text-gray-200 text-xs font-medium hover:bg-[#363E3B] transition" type="button">
+<span>3 Unit</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Timeline Bars & Grid -->
+<div class="relative flex-1 flex flex-col justify-center">
+<!-- Date Axis -->
+<div class="grid grid-cols-4 gap-2 text-[11px] text-gray-400 pl-24 mb-2">
+<span>28 Des</span>
+<span>4 Jan</span>
+<span>11 Jan</span>
+<span>18 Jan</span>
+</div>
+<div class="space-y-4 relative py-2">
+<!-- Row 1: PRJ-024/R1 Portal Cabang -->
+<div>
+<div class="flex items-center">
+<span class="w-24 text-xs font-semibold text-white shrink-0">PRJ-024/R1</span>
+<div class="flex-1 relative h-6 flex items-center">
+<div class="h-5 rounded-full bg-lime w-[42%] ml-[4%]"></div>
+</div>
+</div>
+<p class="pl-24 text-[11px] text-gray-400 mt-0.5">
+                    Aktif • Komitmen 30 Des / Forecast 5 Jan
+                  </p>
+</div>
+<!-- Row 2: PRJ-025/R1 Integrasi Kasir -->
+<div>
+<div class="flex items-center">
+<span class="w-24 text-xs font-semibold text-gray-200 shrink-0">PRJ-025/R1</span>
+<div class="flex-1 relative h-6 flex items-center">
+<div class="h-5 rounded-full bg-emerald w-[44%] ml-[32%]"></div>
+</div>
+</div>
+<p class="pl-24 text-[11px] text-gray-400 mt-0.5">
+                    Integrasi Kasir • Estimasi 6 Jan • Bergantung pada closure PRJ-024/R1
+                  </p>
+</div>
+<!-- Row 3: PRJ-026/R1 Otomasi Rekonsiliasi -->
+<div>
+<div class="flex items-center">
+<span class="w-24 text-xs font-semibold text-gray-200 shrink-0">PRJ-026/R1</span>
+<div class="flex-1 relative h-6 flex items-center">
+<div class="h-5 rounded-full bg-tealmuted w-[38%] ml-[58%]"></div>
+</div>
+</div>
+<p class="pl-24 text-[11px] text-gray-400 mt-0.5">
+                    Otomasi Rekonsiliasi • Estimasi 19 Jan
+                  </p>
+</div>
+</div>
+</div>
+<!-- Legend -->
+<div class="flex flex-wrap items-center gap-5 pt-4 mt-2 border-t border-white/10 text-xs text-gray-300">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-lime"></span>
+<span>Komitmen / Forecast</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald"></span>
+<span>Siap (Estimasi)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-tealmuted"></span>
+<span>Estimasi</span>
+</div>
+</div>
+</div>
+</section>
+<!-- END: BottomBentoGrid -->
+<!-- BEGIN: ExtendedOperationalSections -->
+<!-- Row 1: Perlu Perhatian & Keputusan Tertunda + Pengiriman Mendatang -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6" data-purpose="attention-and-upcoming">
+<!-- 1. Perlu Perhatian & Keputusan Tertunda -->
+<div class="lg:col-span-6 bg-white rounded-[20px] p-6 shadow-sm border border-gray-100/80" data-purpose="needs-attention">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="text-lg font-bold text-charcoal">Perlu Perhatian &amp; Keputusan Tertunda</h2>
+<p class="text-xs text-gray-400 mt-0.5">4 item membutuhkan tindakan segera</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-[#FCECE8] text-[#C8533B] text-xs font-bold">4 Item</span>
+</div>
+<div class="space-y-3">
+<div class="p-3.5 rounded-[14px] bg-[#F5F5F7] flex items-start justify-between gap-3">
+<div class="flex items-start gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-[#DE7A61] mt-1.5 shrink-0"></span>
+<div>
+<p class="text-xs font-bold text-charcoal">INC-409 • Blocker Kritis</p>
+<p class="text-xs text-gray-500 mt-0.5">Timeout sinkronisasi API cabang mengganggu proses uji coba.</p>
+</div>
+</div>
+<span class="text-[11px] font-semibold text-[#C8533B] shrink-0">Mendesak</span>
+</div>
+<div class="p-3.5 rounded-[14px] bg-[#F5F5F7] flex items-start justify-between gap-3">
+<div class="flex items-start gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-[#A3C639] mt-1.5 shrink-0"></span>
+<div>
+<p class="text-xs font-bold text-charcoal">CR-018 • Menunggu Keputusan Manager</p>
+<p class="text-xs text-gray-500 mt-0.5">Penambahan ekspor PDF laporan harian pada PRJ-024/R1.</p>
+</div>
+</div>
+<span class="text-[11px] font-semibold text-[#7A6329] shrink-0">Persetujuan</span>
+</div>
+<div class="p-3.5 rounded-[14px] bg-[#F5F5F7] flex items-start justify-between gap-3">
+<div class="flex items-start gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-[#A3C639] mt-1.5 shrink-0"></span>
+<div>
+<p class="text-xs font-bold text-charcoal">1 Item Pending Scope Approval</p>
+<p class="text-xs text-gray-500 mt-0.5">Validasi cakupan modul kasir offline untuk PRJ-025/R1.</p>
+</div>
+</div>
+<span class="text-[11px] font-semibold text-[#7A6329] shrink-0">Persetujuan</span>
+</div>
+<div class="p-3.5 rounded-[14px] bg-[#F5F5F7] flex items-start justify-between gap-3">
+<div class="flex items-start gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-[#DE7A61] mt-1.5 shrink-0"></span>
+<div>
+<p class="text-xs font-bold text-charcoal">REQ-1042 • Melewati Batas Umur</p>
+<p class="text-xs text-gray-500 mt-0.5">Permintaan integrasi pembayaran belum ditriase selama 5 hari.</p>
+</div>
+</div>
+<span class="text-[11px] font-semibold text-[#C8533B] shrink-0">SLA Terlewat</span>
+</div>
+</div>
+</div>
+<!-- 2. Pengiriman Mendatang -->
+<div class="lg:col-span-6 bg-white rounded-[20px] p-6 shadow-sm border border-gray-100/80" data-purpose="upcoming-delivery">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="text-lg font-bold text-charcoal">Pengiriman Mendatang</h2>
+<p class="text-xs text-gray-400 mt-0.5">Antrean rilis berikutnya setelah PRJ-024/R1</p>
+</div>
+<a class="text-xs font-medium text-gray-400 hover:text-charcoal transition" href="#">Lihat jadwal</a>
+</div>
+<div class="space-y-4">
+<!-- Upcoming 1 -->
+<div class="p-4 rounded-[16px] bg-[#F5F5F7] border border-gray-200/50">
+<div class="flex items-center justify-between gap-2">
+<span class="text-[11px] font-bold tracking-wider text-gray-400 uppercase">PRJ-025/R1</span>
+<span class="px-2.5 py-0.5 rounded-full bg-[#E3F5EE] text-[#147A53] text-[11px] font-semibold">Siap Mulai</span>
+</div>
+<h3 class="text-sm font-bold text-charcoal mt-1">Integrasi Kasir Cabang</h3>
+<p class="text-xs text-gray-500 mt-1.5">
+                Bergantung pada closure <span class="font-semibold text-charcoal">PRJ-024/R1</span>
+</p>
+<div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-200/70 text-xs">
+<span class="text-gray-500">Estimasi mulai: <strong class="text-charcoal">6 Jan 2027</strong></span>
+<span class="text-gray-500">PIC: Andi &amp; Dewi</span>
+</div>
+</div>
+<!-- Upcoming 2 -->
+<div class="p-4 rounded-[16px] bg-[#F5F5F7] border border-gray-200/50">
+<div class="flex items-center justify-between gap-2">
+<span class="text-[11px] font-bold tracking-wider text-gray-400 uppercase">PRJ-026/R1</span>
+<span class="px-2.5 py-0.5 rounded-full bg-gray-200 text-gray-700 text-[11px] font-semibold">Terjadwal</span>
+</div>
+<h3 class="text-sm font-bold text-charcoal mt-1">Otomasi Rekonsiliasi Harian</h3>
+<p class="text-xs text-gray-500 mt-1.5">
+                Menunggu ketersediaan kapasitas tim Backend
+              </p>
+<div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-200/70 text-xs">
+<span class="text-gray-500">Estimasi mulai: <strong class="text-charcoal">19 Jan 2027</strong></span>
+<span class="text-gray-500">PIC: Dewi Lestari</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Row 2: Kotak Masuk Permintaan + Backlog Pengembangan -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6" data-purpose="inbox-and-backlog">
+<!-- 3. Kotak Masuk Permintaan -->
+<div class="lg:col-span-6 bg-white rounded-[20px] p-6 shadow-sm border border-gray-100/80" data-purpose="request-inbox">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="text-lg font-bold text-charcoal">Kotak Masuk Permintaan</h2>
+<p class="text-xs text-gray-400 mt-0.5">7 permintaan aktif • 2 perlu triase</p>
+</div>
+<a class="text-xs font-medium text-gray-400 hover:text-charcoal transition" href="#">Semua (7)</a>
+</div>
+<div class="space-y-3">
+<div class="p-3.5 rounded-[14px] bg-[#F5F5F7] flex items-center justify-between gap-3">
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-charcoal">REQ-1042</span>
+<span class="text-[11px] text-[#C8533B] font-semibold">• Umur 5 hari</span>
+</div>
+<p class="text-xs text-gray-600 mt-0.5">Integrasi QRIS dinamis untuk kasir cabang</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-[#FCECE8] text-[#C8533B] text-[11px] font-semibold shrink-0">Perlu Triase</span>
+</div>
+<div class="p-3.5 rounded-[14px] bg-[#F5F5F7] flex items-center justify-between gap-3">
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-charcoal">REQ-1045</span>
+<span class="text-[11px] text-gray-400">• Umur 2 hari</span>
+</div>
+<p class="text-xs text-gray-600 mt-0.5">Penambahan filter cabang pada dashboard eksekutif</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-[#F3EAD3] text-[#7A6329] text-[11px] font-semibold shrink-0">Perlu Triase</span>
+</div>
+<div class="p-3.5 rounded-[14px] bg-[#F5F5F7] flex items-center justify-between gap-3">
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-charcoal">REQ-1046</span>
+<span class="text-[11px] text-gray-400">• Umur 1 hari</span>
+</div>
+<p class="text-xs text-gray-600 mt-0.5">Penyesuaian format CSV ekspor pajak bulanan</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-[#E3F5EE] text-[#147A53] text-[11px] font-semibold shrink-0">Ditriase</span>
+</div>
+</div>
+</div>
+<!-- 4. Backlog Pengembangan -->
+<div class="lg:col-span-6 bg-white rounded-[20px] p-6 shadow-sm border border-gray-100/80" data-purpose="development-backlog">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="text-lg font-bold text-charcoal">Backlog Pengembangan</h2>
+<p class="text-xs text-gray-400 mt-0.5">Prioritas siap dikerjakan &amp; demand masuk</p>
+</div>
+<a class="text-xs font-medium text-gray-400 hover:text-charcoal transition" href="#">Kelola backlog</a>
+</div>
+<div class="space-y-3">
+<div class="p-3.5 rounded-[14px] bg-[#F5F5F7] flex items-center justify-between gap-3">
+<div>
+<p class="text-xs font-bold text-charcoal">PRJ-025/R1 • Integrasi Kasir Cabang</p>
+<p class="text-xs text-gray-500 mt-0.5">Spesifikasi &amp; desain API telah disetujui</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-[#E3F5EE] text-[#147A53] text-[11px] font-semibold shrink-0">Ready Backlog</span>
+</div>
+<div class="p-3.5 rounded-[14px] bg-[#F5F5F7] flex items-center justify-between gap-3">
+<div>
+<p class="text-xs font-bold text-charcoal">PRJ-026/R1 • Otomasi Rekonsiliasi Harian</p>
+<p class="text-xs text-gray-500 mt-0.5">Estimasi 12 hari kerja • Menunggu slot Backend</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-[#E3F5EE] text-[#147A53] text-[11px] font-semibold shrink-0">Ready Backlog</span>
+</div>
+<div class="p-3.5 rounded-[14px] bg-[#F5F5F7] flex items-center justify-between gap-3">
+<div>
+<p class="text-xs font-bold text-charcoal">DMD-089 • Portal Vendor Self-Service</p>
+<p class="text-xs text-gray-500 mt-0.5">Dalam tahap penyusunan kebutuhan bisnis</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-gray-200 text-gray-700 text-[11px] font-semibold shrink-0">Demand Backlog</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Row 3: Pemeliharaan & Darurat + Aktivitas Terbaru -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6" data-purpose="maintenance-and-activity">
+<!-- 5. Pemeliharaan & Darurat -->
+<div class="lg:col-span-6 bg-white rounded-[20px] p-6 shadow-sm border border-gray-100/80" data-purpose="maintenance-emergency">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="text-lg font-bold text-charcoal">Pemeliharaan &amp; Darurat</h2>
+<p class="text-xs text-gray-400 mt-0.5">1 insiden aktif &amp; 2 pemeliharaan rutin</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-[#FCECE8] text-[#C8533B] text-xs font-bold">6j Interupsi</span>
+</div>
+<div class="space-y-3">
+<div class="p-3.5 rounded-[14px] bg-[#FCECE8]/60 border border-[#DE7A61]/30 flex items-start justify-between gap-3">
+<div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#DE7A61]"></span>
+<span class="text-xs font-bold text-charcoal">INC-409 • Timeout Sinkronisasi</span>
+</div>
+<p class="text-xs text-gray-600 mt-1">Menyebabkan 6 jam interupsi Backend (Dewi Lestari)</p>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-[#DE7A61] text-white text-[11px] font-semibold shrink-0">Darurat</span>
+</div>
+<div class="p-3.5 rounded-[14px] bg-[#F5F5F7] flex items-center justify-between gap-3">
+<div>
+<p class="text-xs font-bold text-charcoal">MNT-214 • Pembaruan Sertifikat SSL</p>
+<p class="text-xs text-gray-500 mt-0.5">Dijadwalkan Rabu malam • 2 jam</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-gray-200 text-gray-700 text-[11px] font-semibold shrink-0">Rutin</span>
+</div>
+<div class="p-3.5 rounded-[14px] bg-[#F5F5F7] flex items-center justify-between gap-3">
+<div>
+<p class="text-xs font-bold text-charcoal">MNT-215 • Optimasi Indeks Database</p>
+<p class="text-xs text-gray-500 mt-0.5">Selesai dieksekusi • 4 jam</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-[#E3F5EE] text-[#147A53] text-[11px] font-semibold shrink-0">Selesai</span>
+</div>
+</div>
+</div>
+<!-- 6. Aktivitas Terbaru -->
+<div class="lg:col-span-6 bg-white rounded-[20px] p-6 shadow-sm border border-gray-100/80" data-purpose="recent-activity">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="text-lg font-bold text-charcoal">Aktivitas Terbaru</h2>
+<p class="text-xs text-gray-400 mt-0.5">Pembaruan kronologis tim IT hari ini</p>
+</div>
+<a class="text-xs font-medium text-gray-400 hover:text-charcoal transition" href="#">Lihat log</a>
+</div>
+<div class="space-y-4">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-[#DCE9E2] text-charcoal font-bold text-[11px] flex items-center justify-center shrink-0">
+                  SR
+                </div>
+<div class="flex-1 min-w-0">
+<p class="text-xs text-charcoal">
+<span class="font-bold">Siti Rahma</span> mengirim feedback <span class="font-semibold">FB-018</span> pada User Trial PRJ-024/R1.
+                  </p>
+<p class="text-[11px] text-gray-400 mt-0.5">Hari ini, 09:42 WIB</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-[#E5ECE6] text-charcoal font-bold text-[11px] flex items-center justify-center shrink-0">
+                  DL
+                </div>
+<div class="flex-1 min-w-0">
+<p class="text-xs text-charcoal">
+<span class="font-bold">Dewi Lestari</span> mencatat 6 jam penanganan darurat untuk <span class="font-semibold">INC-409</span>.
+                  </p>
+<p class="text-[11px] text-gray-400 mt-0.5">Hari ini, 08:55 WIB</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-[#E5ECE6] text-charcoal font-bold text-[11px] flex items-center justify-center shrink-0">
+                  AW
+                </div>
+<div class="flex-1 min-w-0">
+<p class="text-xs text-charcoal">
+<span class="font-bold">Andi Wijaya</span> menyelesaikan 24/24 tes wajib Internal Testing PRJ-024/R1.
+                  </p>
+<p class="text-[11px] text-gray-400 mt-0.5">Kemarin, 17:20 WIB</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-[#DCE9E2] text-charcoal font-bold text-[11px] flex items-center justify-center shrink-0">
+                  BS
+                </div>
+<div class="flex-1 min-w-0">
+<p class="text-xs text-charcoal">
+<span class="font-bold">Budi Santoso</span> menandai <span class="font-semibold">PRJ-025/R1</span> sebagai Ready Backlog.
+                  </p>
+<p class="text-[11px] text-gray-400 mt-0.5">Kemarin, 14:10 WIB</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ExtendedOperationalSections -->
+</main>
+<!-- END: DashboardContent -->
+</div>
+<!-- END: MainWorkspace -->
+</div>
+<!-- END: AppShell -->
+</body></html>

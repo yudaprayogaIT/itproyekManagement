@@ -1,0 +1,21 @@
+﻿{
+    "screenKey":  "S02",
+    "version":  "V6",
+    "status":  "Approved",
+    "approvalSource":  "User approval in conversation; visual reference, business gaps tracked separately",
+    "projectId":  "8806546518692614361",
+    "screenId":  "970368a9a41e42de9e00593622582c27",
+    "title":  "IT Dashboard V6",
+    "screenResource":  "projects/8806546518692614361/screens/970368a9a41e42de9e00593622582c27",
+    "deviceType":  "DESKTOP",
+    "canvasWidth":  "2560",
+    "canvasHeight":  "4696",
+    "htmlResource":  "projects/8806546518692614361/screens/970368a9a41e42de9e00593622582c27/fileEntries/html",
+    "screenshotResource":  "projects/8806546518692614361/screens/970368a9a41e42de9e00593622582c27/fileEntries/screenshot",
+    "files":  {
+                  "html":  "it-dashboard-v6.html",
+                  "screenshot":  "it-dashboard-v6.png"
+              },
+    "source":  "Google Stitch MCP get_screen/download_file",
+    "cssNote":  "Stitch exported a single HTML file with embedded Tailwind configuration and base CSS; utility classes load through Tailwind CDN. No standalone CSS file was provided."
+}

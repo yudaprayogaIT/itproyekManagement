@@ -1,0 +1,20 @@
+﻿{
+  "screenKey": "S02",
+  "version": "V3",
+  "status": "Draft",
+  "projectId": "8806546518692614361",
+  "screenId": "3b41925b194e44119a47ab9fa54e2f7e",
+  "originalScreenId": "d1823ef011c84a32a7793003d88690ab",
+  "priorV2ScreenId": "63d339c348c943a6b2fa906f897627ab",
+  "title": "IT Dashboard — Draft V3",
+  "projectUrl": "https://stitch.withgoogle.com/projects/8806546518692614361",
+  "screenResource": "projects/8806546518692614361/screens/3b41925b194e44119a47ab9fa54e2f7e",
+  "deviceType": "DESKTOP",
+  "designSystemId": "assets/3042132722534738081",
+  "htmlResource": "projects/8806546518692614361/files/86442c1a866b4495ba4a0bc570ae1944",
+  "screenshotResource": "projects/8806546518692614361/files/3cd6fd6b0adf4335890e5e66156c9658",
+  "files": {
+    "html": "it-dashboard-v3.html",
+    "screenshot": "it-dashboard-v3.png"
+  }
+}
