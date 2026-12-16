@@ -1,0 +1,49 @@
+// Route labels are shared by breadcrumbs and future workspace pages.
+// Bracketed segments match route parameters, for example /changes/[id].
+export const workspaceRoutes = [
+  { path: "/dashboard", label: "Dashboard" },
+  { path: "/my-work", label: "Pekerjaan Saya" },
+  { path: "/requests", label: "Permintaan" },
+  { path: "/notifications", label: "Notifikasi" },
+  { path: "/projects", label: "Proyek" },
+  { path: "/it", label: "IT" },
+  { path: "/it/backlog", label: "Backlog" },
+  { path: "/timeline", label: "Timeline" },
+  { path: "/changes", label: "Change Request" },
+  { path: "/quality", label: "Testing & UAT" },
+  { path: "/operations", label: "Operations" },
+] as const;
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+function segments(path: string) {
+  return path.split("/").filter(Boolean);
+}
+
+function matches(pattern: string, path: string, allowDescendants: boolean) {
+  const expected = segments(pattern);
+  const actual = segments(path);
+  if (allowDescendants ? expected.length > actual.length : expected.length !== actual.length) return false;
+  return expected.every((part, index) => part.startsWith("[") && part.endsWith("]") || part === actual[index]);
+}
+
+export function isRouteActive(pathname: string, route: string) {
+  return matches(route, pathname, true);
+}
+
+export function getBreadcrumbs(pathname: string): BreadcrumbItem[] {
+  const parts = segments(pathname);
+  const crumbs: BreadcrumbItem[] = [{ label: "Workspace" }];
+
+  parts.forEach((part, index) => {
+    const href = `/${parts.slice(0, index + 1).join("/")}`;
+    const route = workspaceRoutes.find((item) => matches(item.path, href, false));
+    const label = route?.label ?? decodeURIComponent(part).replace(/[-_]/g, " ");
+    crumbs.push({ label, ...(index < parts.length - 1 ? { href } : {}) });
+  });
+
+  return crumbs;
+}

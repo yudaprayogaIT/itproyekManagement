@@ -21,11 +21,11 @@ Do not change existing business rules without explicit approval.
 
 ## Current Development Phase
 
-The project is currently in the UI/UX design phase.
+The project is in frontend implementation. Tahap 4C.2 implements Login S01 on the approved V1 visual baseline. Dashboard V6 remains approved and must not be redesigned.
 
-Use Google Stitch Skills and Stitch MCP for UI/UX design tasks.
+Use Google Stitch Skills and Stitch MCP only for explicitly requested UI/UX design tasks. Do not use Stitch for frontend foundation work.
 
-Do not implement application features or backend business logic until explicitly instructed.
+Implement only the frontend scope explicitly requested for each stage. Do not implement backend business logic until explicitly instructed.
 
 ## Design Rules
 
@@ -48,6 +48,9 @@ Do not implement application features or backend business logic until explicitly
 - TanStack Query.
 - Reusable components.
 - Separate mock JSON data from UI components.
+- Keep synthetic fixture data in `frontend/data_dummy/`; read it through the frontend data access boundary in development mode only.
+- Use one AppShell and shared route configuration for workspace pages.
+- Preview authentication is development-only. Production identity, session and authorization must be provided by the backend; do not ship a production bypass.
 - Frontend must communicate with backend through REST API.
 - Frontend must never access PostgreSQL directly.
 

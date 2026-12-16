@@ -15,3 +15,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Current frontend phase
+
+- Tahap 4C.2 implements Login S01 from approved V1. Preserve the 4C.1 foundation and Dashboard S02/V6 visual design.
+- Keep one workspace AppShell. Put shared workspace types in `src/types/`, route metadata in `src/config/`, and fixture reads behind `src/lib/data-access.ts`.
+- Keep all synthetic fixture JSON in `data_dummy/` and serve it only in development mode. Backend integration remains a later, explicitly authorized task.
+- Do not create pages, login, backend logic, or new design variants unless the task explicitly requests them.
+- Login preview is development-only; keep credentials synthetic, session in an HttpOnly cookie, and redirect targets internal. Production authentication belongs to backend integration.

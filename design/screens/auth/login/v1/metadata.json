@@ -3,10 +3,10 @@
   "route": "/login",
   "batch": "01 — Authentication",
   "version": "V1",
-  "status": "Draft",
+  "status": "Approved",
   "projectId": "8806546518692614361",
   "screenId": "0face9cd7a95443a9dad2a65b4b3936d",
-  "title": "Login — Draft V1",
+  "title": "Login — Approved V1",
   "approvedVisualReference": {
     "screenId": "970368a9a41e42de9e00593622582c27",
     "title": "IT Dashboard V6",
@@ -25,8 +25,9 @@
   },
   "cssNote": "Stitch supplied HTML with Tailwind configuration and styles, not a standalone CSS file.",
   "reviewNotes": [
-    "Local email/password only; no SSO, MFA, registration or password reset UI.",
-    "Screenshot shows a generic expired-session alert. Field validation, safe redirect, real session state and loading require implementation/review; HTML demo behavior is not production logic.",
-    "Authentication input, alert, split illustration and mobile behavior remain Proposed until approved."
+    "Approved as the S01 visual baseline for frontend implementation.",
+    "Expired-session alert is conditional, not shown by default. Invalid credentials, field validation and loading are implemented as additional states.",
+    "Desktop split layout is retained; mobile hides the illustration. Light and dark implementations use existing semantic tokens.",
+    "Preview authentication is development-only. Production identity and authorization remain backend responsibilities."
   ]
 }

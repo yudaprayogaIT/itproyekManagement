@@ -1,10 +1,10 @@
 ﻿# Design Status
 
-Baseline visual: **IT Dashboard V6 Approved** dan **DESIGN_SYSTEM.md Baseline v1.0**. Project Stitch: `8806546518692614361`. Approval pengguna berlaku untuk referensi visual; gap kesesuaian produk tetap tercatat. S01 Login Draft V1; S02 Dashboard V6 Approved; S04–S06 Request Management Draft V2; S07–S08 Draft V1. Halaman lain belum didesain.
+Baseline visual: **IT Dashboard V6 Approved**, **S01 Login V1 Approved**, dan **DESIGN_SYSTEM.md Baseline v1.0**. Project Stitch: `8806546518692614361`. Approval pengguna berlaku untuk referensi visual; gap kesesuaian produk tetap tercatat. S02 Dashboard V6 Approved; S04–S06 Request Management Draft V2; S07–S08 Draft V1. Halaman lain belum didesain.
 
 | ID | Status | Versi/artefak | Review/approval | Catatan |
 |---|---|---|---|---|
-| S01 | Draft V1 (menunggu review) | screens/auth/login/v1/ (Screen 0face9cd7a95443a9dad2a65b4b3936d) | Belum disetujui | Batch 01 Authentication; komponen baru Proposed di DESIGN_SYSTEM.md |
+| S01 | Approved visual: V1 | screens/auth/login/v1/ (Screen 0face9cd7a95443a9dad2a65b4b3936d) | Disetujui pengguna untuk implementasi Tahap 4C.2 | Alert sesi berakhir kondisional; validasi, loading, error, mobile dan dark mode disesuaikan saat implementasi |
 | S02 | Approved visual: V6 | screens/dashboard/v6/ | Disetujui pengguna pada 16 Des 2026 | Gap konten/perilaku di bawah tetap terbuka |
 | S03 | Belum dimulai | — | — | — |
 | S04 | Draft V2 (revisi layout diperlukan) | screens/requests/list/v2/ (Screen `d60c365fca4c483cb93159c17efd6f57`) | Belum disetujui | Konten membaik; sidebar masih menutupi konten pada screenshot |
@@ -80,9 +80,9 @@ Gap di atas adalah catatan dokumentasi, bukan permintaan mengubah PRD, business 
 
 | Halaman | Versi | Status | Screen ID | Referensi |
 |---|---|---|---|---|
-| S01 Login | V1 | Draft, menunggu review | 0face9cd7a95443a9dad2a65b4b3936d | Dashboard V6 Approved; Design System v1.0 |
+| S01 Login | V1 | Approved visual baseline | 0face9cd7a95443a9dad2a65b4b3936d | Dashboard V6 Approved; Design System v1.0 |
 
-Komponen autentikasi baru dicatat sebagai Proposed pada DESIGN_SYSTEM.md. HTML Stitch hanya artefak desain; validasi, loading nyata, error generik, dan redirect aman perlu diuji pada tahap yang berwenang.
+Implementasi Tahap 4C.2 mempertahankan split layout desktop V1. Pada mobile panel ilustrasi disembunyikan. Alert sesi berakhir muncul hanya saat sesi berakhir atau mode uji state; validasi field, loading, error kredensial generik, redirect internal, dan dark mode adalah penyesuaian state/responsive. HTML Stitch tetap artefak visual, bukan sistem autentikasi production.
 
 ## Batch 02 — Request Management
 

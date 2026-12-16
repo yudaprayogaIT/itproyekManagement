@@ -2,15 +2,17 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
   Bell, CalendarDays, CheckSquare2, ChevronLeft, ChevronRight, GitPullRequest,
   Inbox, LayoutDashboard, Menu, Moon, Search, Settings2, ShieldCheck,
-  Sun, TriangleAlert, Wrench, X, FolderKanban, ListTodo,
+  Sun, TriangleAlert, Wrench, X, FolderKanban, ListTodo, LogOut,
 } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
-import type { NavigationGroup, PreviewUser } from "@/features/dashboard/types";
+import { getBreadcrumbs, isRouteActive } from "@/config/workspace-routes";
+import type { NavigationGroup, PreviewUser } from "@/types/workspace";
+import { logoutPreview } from "@/app/login/actions";
 
 const icons = {
   dashboard: LayoutDashboard, work: CheckSquare2, requests: Inbox, notifications: Bell,
@@ -20,10 +22,25 @@ const icons = {
 
 export function AppShell({ children, user, navigation }: { children: React.ReactNode; user: PreviewUser | null; navigation: NavigationGroup[] }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const breadcrumbs = getBreadcrumbs(pathname);
   const { theme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+  async function logout() {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
+      await logoutPreview();
+      router.replace("/login");
+      router.refresh();
+    } finally {
+      setLoggingOut(false);
+    }
+  }
   useEffect(() => {
     const close = (event: KeyboardEvent) => { if (event.key === "Escape") setMobileOpen(false); };
     window.addEventListener("keydown", close);
@@ -48,7 +65,7 @@ export function AppShell({ children, user, navigation }: { children: React.React
           <ul className="space-y-1">
             {group.items.map((item) => {
               const Icon = icons[item.icon as keyof typeof icons] ?? LayoutDashboard;
-              const active = pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`));
+              const active = isRouteActive(pathname, item.href);
               const base = `sidebar-link flex w-full min-h-10 items-center gap-3 rounded-xl px-3 py-2 text-left text-sm transition-colors ${active ? "bg-[#1c211f] font-bold text-white dark:bg-lime dark:text-[#1c211f]" : "text-foreground/75 hover:bg-muted"}`;
               return <li key={`${item.href}-${item.label}`}>
                 {item.available ? <Link href={item.href} aria-current={active ? "page" : undefined} title={collapsed ? item.label : undefined} className={base} onClick={() => setMobileOpen(false)}>
@@ -76,7 +93,12 @@ export function AppShell({ children, user, navigation }: { children: React.React
         <div className="flex min-w-0 items-center gap-3">
           <button className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface shadow-sm md:hidden" aria-label="Buka menu" aria-controls="workspace-sidebar" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}><Menu className="size-5" /></button>
           <button className="hidden size-10 items-center justify-center rounded-full bg-surface shadow-sm md:flex" disabled title="Pencarian belum tersedia" aria-label="Pencarian belum tersedia"><Search className="size-5" /></button>
-          <div className="hidden truncate text-xs text-muted-foreground sm:block" aria-label="Breadcrumb">Workspace <span className="mx-1">/</span> <strong className="font-semibold text-foreground">Dashboard</strong></div>
+          <nav className="hidden truncate text-xs text-muted-foreground sm:block" aria-label="Breadcrumb">
+            {breadcrumbs.map((crumb, index) => <span key={`${index}-${crumb.label}`}>
+              {index > 0 && <span className="mx-1">/</span>}
+              {index === breadcrumbs.length - 1 ? <strong className="font-semibold text-foreground" aria-current="page">{crumb.label}</strong> : crumb.href ? <Link href={crumb.href}>{crumb.label}</Link> : crumb.label}
+            </span>)}
+          </nav>
         </div>
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           {user?.previewOnly && <span className="hidden rounded-full bg-[#e3f5ee] px-3 py-1 text-xs font-bold text-[#147a53] sm:inline-flex">Pratinjau lokal</span>}
@@ -84,7 +106,7 @@ export function AppShell({ children, user, navigation }: { children: React.React
             {mounted && theme === "dark" ? <Sun className="size-5" /> : <Moon className="size-5" />}
           </button>
           <button className="flex size-10 items-center justify-center rounded-full bg-surface shadow-sm" disabled title="Notifikasi belum tersedia" aria-label="Notifikasi belum tersedia"><Bell className="size-5" /></button>
-          <div className="flex items-center gap-2"><Avatar initials={user?.initials ?? "IT"} /><span className="hidden text-sm font-bold lg:inline">{user?.name ?? "ITPM"}</span></div>
+          <div className="relative"><button type="button" className="flex items-center gap-2 rounded-full p-1 hover:bg-muted" aria-label="Menu pengguna" aria-haspopup="menu" aria-expanded={userMenuOpen} onClick={() => setUserMenuOpen((open) => !open)}><Avatar initials={user?.initials ?? "IT"} /><span className="hidden text-sm font-bold lg:inline">{user?.name ?? "ITPM"}</span></button>{userMenuOpen && <div role="menu" className="absolute right-0 top-full z-30 mt-2 min-w-44 rounded-xl border bg-surface p-1 shadow-lg"><button type="button" role="menuitem" disabled={loggingOut} onClick={logout} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-muted disabled:opacity-50"><LogOut className="size-4" />{loggingOut ? "Keluar..." : "Keluar"}</button></div>}</div>
         </div>
       </header>
       <main id="main-content" className="mx-auto w-full max-w-[1280px] min-w-0 px-4 pb-10 pt-4 sm:px-6 lg:px-8">{children}</main>

@@ -7,7 +7,8 @@ import { Card } from "@/components/ui/card";
 import { StatusIndicator } from "@/components/ui/status-indicator";
 import { DashboardFilters } from "./filters";
 import { formatAsOf, formatDate, trialProgress, workloadTotals } from "./presentation";
-import type { DashboardSnapshot, PreviewUser, Tone } from "./types";
+import type { PreviewUser } from "@/types/workspace";
+import type { DashboardSnapshot, Tone } from "./types";
 
 function SectionHeading({ title, subtitle, aside }: { title: string; subtitle?: string; aside?: React.ReactNode }) {
   return <div className="mb-5 flex flex-wrap items-start justify-between gap-2"><div><h2 className="text-lg font-extrabold tracking-tight sm:text-xl">{title}</h2>{subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}</div>{aside}</div>;

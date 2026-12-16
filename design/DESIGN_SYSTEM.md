@@ -75,22 +75,22 @@ The HTML uses `md:flex-row` for shell, `lg:grid-cols-12` for content, `grid-cols
 Every subsequent screen must start from V6's visual language and these approved tokens/patterns, while taking its own content, permission, states and business rules from the relevant specifications. Proposed components must be reviewed and promoted only after a screen demonstrating them is approved. Do not copy V6 sample data as product truth.
 
 
-## S01 Login — komponen baru untuk review (Proposed)
+## S01 Login — Approved V1 visual baseline
 
-Login Draft V1 di [screens/auth/login/v1/](screens/auth/login/v1/) memperkenalkan pola berikut. Seluruhnya **Proposed** sampai halaman S01 disetujui; approval Dashboard V6 tidak otomatis berlaku pada komponen autentikasi.
+Login V1 di [screens/auth/login/v1/](screens/auth/login/v1/) disetujui sebagai baseline implementasi S01. Approval ini mencakup bahasa visual S01; perilaku autentikasi production tetap mengikuti spesifikasi keamanan dan backend. Implementasi menambahkan state validasi, loading dan error, serta responsivitas dan dark mode.
 
 | Komponen | Rujukan Draft V1 | Status / pemeriksaan berikutnya |
 |---|---|---|
-| Split-screen auth shell | Form putih di kiri, panel ilustrasi charcoal di kanan; `md:flex-row`, panel kanan tersembunyi di bawah `md` | Proposed; verifikasi tampilan 360px dan pembacaan layar |
-| Brand mark di halaman publik | Logo lime dan wordmark ITPM. dengan Plus Jakarta Sans | Proposed; cocokkan dengan identitas V6, ukur proporsi mobile |
-| Auth input | Email dan kata sandi berlabel, `rounded-xl`, fokus ring, autocomplete; form lebar terkontrol | Proposed; uji label, kontras, required/error per field |
-| Password visibility | Tombol ikon mata dengan `aria-label` dan `aria-pressed` | Proposed; uji keyboard, fokus dan pembacaan layar |
-| Auth alert | Pesan sesi berakhir generik dengan `role=alert` pada surface merah muda | Proposed; pesan invalid credentials harus tetap generik dan tidak membocorkan keberadaan akun |
-| Submit/loading | Tombol charcoal dengan aksen lime; HTML demo mengubah teks ke “Memproses...” sementara | Proposed; ganti simulasi timer dengan state request nyata, cegah submit berulang dan beri pengumuman aksesibel |
-| Ilustrasi proyek abstrak | Motif stepper, timeline, dan bar kapasitas tanpa data perusahaan | Proposed; dekoratif, tersembunyi dari assistive technology bila tidak informatif |
-| Redirect setelah login | Tidak divisualkan dalam screenshot | Proposed behavior; hanya ke workspace atau return destination yang sah setelah otorisasi server |
+| Split-screen auth shell | Form putih di kiri, panel ilustrasi charcoal di kanan; `md:flex-row`, panel kanan tersembunyi di bawah `md` | Approved V1; mobile memakai form satu kolom |
+| Brand mark di halaman publik | Logo lime dan wordmark ITPM. dengan Plus Jakarta Sans | Approved V1 |
+| Auth input | Email dan kata sandi berlabel, `rounded-xl`, fokus ring, autocomplete; form lebar terkontrol | Approved V1; validasi per field ditambahkan |
+| Password visibility | Tombol ikon mata dengan `aria-label` dan `aria-pressed` | Approved V1; state show/hide ditambahkan |
+| Auth alert | Pesan sesi berakhir generik dengan `role=alert` pada surface merah muda | Approved V1; hanya tampil bila relevan, pesan kredensial tetap generik |
+| Submit/loading | Tombol charcoal dengan aksen lime; HTML demo mengubah teks ke “Memproses...” sementara | Approved V1; loading mengikuti request preview dan mencegah submit berulang |
+| Ilustrasi proyek abstrak | Motif stepper, timeline, dan bar kapasitas tanpa data perusahaan | Approved V1; dekoratif dan disembunyikan dari assistive technology |
+| Redirect setelah login | Tidak divisualkan dalam screenshot | Perilaku preview membatasi tujuan ke route internal yang tersedia; production menunggu backend |
 
-HTML Stitch adalah artefak desain, bukan implementasi autentikasi. Validasi field dan redirect aman belum dibuktikan oleh artefak ini.
+HTML Stitch adalah artefak desain, bukan implementasi autentikasi. Dark mode S01 menggunakan token semantik aplikasi dan perlu review visual produk terpisah sebelum dianggap baseline visual baru.
 
 ## Batch 02 — komponen Request Management untuk review (Proposed)
 

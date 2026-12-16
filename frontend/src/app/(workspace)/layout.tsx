@@ -1,7 +1,16 @@
 import { AppShell } from "@/components/layout/app-shell";
-import { getDashboardPreview } from "@/features/dashboard/data";
+import { getWorkspaceData } from "@/lib/data-access";
+import { readPreviewSession } from "@/lib/preview-auth";
+import { redirect } from "next/navigation";
+import { Suspense } from "react";
 
-export default async function WorkspaceLayout({ children }: { children: React.ReactNode }) {
-  const preview = process.env.NODE_ENV === "development" ? await getDashboardPreview() : null;
-  return <AppShell user={preview?.user ?? null} navigation={preview?.navigation ?? []}>{children}</AppShell>;
+async function ProtectedWorkspace({ children }: { children: React.ReactNode }) {
+  const session = await readPreviewSession();
+  if (!session.user) redirect(`/login?next=%2Fdashboard${session.expired ? "&reason=expired" : ""}`);
+  const { navigation } = await getWorkspaceData();
+  return <AppShell user={session.user} navigation={navigation}>{children}</AppShell>;
+}
+
+export default function WorkspaceLayout({ children }: { children: React.ReactNode }) {
+  return <Suspense fallback={null}><ProtectedWorkspace>{children}</ProtectedWorkspace></Suspense>;
 }
