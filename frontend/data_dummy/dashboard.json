@@ -1,0 +1,68 @@
+{
+  "asOf": "2026-12-22T11:30:00+07:00",
+  "period": "Desember 2026",
+  "team": "Tim IT Delivery",
+  "summary": { "activeUnits": 1, "requestCount": 7, "needsTriage": 2, "readyBacklog": 1, "urgentIncidents": 1, "pendingApprovals": 2 },
+  "trial": {
+    "startDate": "2026-12-11",
+    "deadline": "2026-12-31",
+    "workingDates": ["2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31"],
+    "calendarNote": "Kalender contoh Senin–Jumat; 25 Desember libur",
+    "requiredCases": 9, "executedCases": 5, "passedCases": 4, "openFeedback": 1,
+    "acceptance": "Menunggu keputusan", "release": "Belum dirilis", "closure": "Belum ditutup"
+  },
+  "activeDelivery": {
+    "id": "PRJ-024/R1", "name": "Portal Cabang — Rilis 1", "phase": "User Trial", "health": "Perlu perhatian", "build": "v1.4", "developmentPercent": 100,
+    "internalTesting": { "passed": 24, "required": 24 },
+    "baselineDate": "2026-12-28", "committedDate": "2026-12-30", "forecastDate": "2027-01-05", "actualDate": null,
+    "resourceLock": { "active": true, "scope": "PRJ-024/R1", "note": "Lock unit aktif; berbeda dari persentase utilisasi kerja" },
+    "nextAction": { "title": "Tinjau feedback FB-018", "owner": "Siti Rahma", "note": "Putuskan apakah sesuai baseline sebelum penutupan trial" },
+    "lifecycle": [
+      { "label": "Development", "state": "complete", "detail": "Scope development selesai; unit belum selesai" },
+      { "label": "Internal Testing", "state": "complete", "detail": "24/24 tes wajib lulus" },
+      { "label": "User Trial", "state": "current", "detail": "Hari kerja ke-8 dari 14" },
+      { "label": "Acceptance", "state": "future", "detail": "Menunggu keputusan bisnis" },
+      { "label": "Release & Closure", "state": "future", "detail": "Gate belum terpenuhi" }
+    ]
+  },
+  "workload": [
+    { "name": "Andi Wijaya", "initials": "AW", "role": "Frontend", "standardHours": 40, "reserveHours": 5, "absenceHours": 5, "availableHours": 30, "developmentHours": 20, "testingHours": 4, "maintenanceHours": 4, "emergencyHours": 0, "actualLoggedHours": 18 },
+    { "name": "Dewi Lestari", "initials": "DL", "role": "Backend", "standardHours": 40, "reserveHours": 5, "absenceHours": 5, "availableHours": 30, "developmentHours": 22, "testingHours": 0, "maintenanceHours": 3, "emergencyHours": 6, "actualLoggedHours": 23 }
+  ],
+  "timeline": [
+    { "id": "PRJ-024/R1", "label": "Portal Cabang", "start": "2026-12-22", "end": "2027-01-05", "kind": "active", "note": "Komitmen 30 Des · Forecast 5 Jan" },
+    { "id": "PRJ-025/R1", "label": "Integrasi Kasir Cabang", "start": "2027-01-06", "end": "2027-01-15", "kind": "demand", "note": "Estimasi; scope approval pending" },
+    { "id": "PRJ-026/R1", "label": "Otomasi Rekonsiliasi", "start": "2027-01-18", "end": "2027-01-27", "kind": "ready", "note": "Ready; menunggu slot setelah lock dilepas" }
+  ],
+  "attention": [
+    { "id": "INC-409", "title": "Timeout sinkronisasi API cabang", "detail": "Insiden mendesak mengganggu uji coba", "kind": "danger" },
+    { "id": "FB-018", "title": "Feedback trial menunggu triase", "detail": "Keputusan Business PIC diperlukan sebelum deadline", "kind": "warning" },
+    { "id": "PRJ-025/R1", "title": "Scope approval belum selesai", "detail": "Tidak dapat diberi label Ready", "kind": "warning" },
+    { "id": "REQ-1042", "title": "Permintaan melewati target tinjauan", "detail": "Umur 5 hari kerja, perlu keputusan reviewer", "kind": "danger" }
+  ],
+  "upcoming": [
+    { "id": "PRJ-025/R1", "title": "Integrasi Kasir Cabang", "status": "Menunggu scope approval", "dateLabel": "Estimasi mulai 6 Jan 2027", "detail": "Dependency: closure PRJ-024/R1; belum Ready atau committed" },
+    { "id": "PRJ-026/R1", "title": "Otomasi Rekonsiliasi Harian", "status": "Ready Backlog", "dateLabel": "Estimasi mulai 18 Jan 2027", "detail": "Scope disetujui; start tetap perlu jadwal, kapasitas, dan lock" }
+  ],
+  "inbox": [
+    { "id": "REQ-1042", "title": "Integrasi QRIS dinamis untuk kasir cabang", "status": "Perlu triase", "age": "5 hari kerja" },
+    { "id": "REQ-1045", "title": "Filter cabang pada dashboard eksekutif", "status": "Perlu triase", "age": "2 hari kerja" },
+    { "id": "REQ-1038", "title": "Peningkatan Layanan Kasir Cabang", "status": "Dalam Review IT", "age": "6 hari kerja" }
+  ],
+  "backlog": [
+    { "id": "PRJ-026/R1", "title": "Otomasi Rekonsiliasi Harian", "status": "Ready Backlog", "detail": "Scope dan gate perencanaan lengkap; belum dijadwalkan aktif" },
+    { "id": "PRJ-025/R1", "title": "Integrasi Kasir Cabang", "status": "Demand · belum Ready", "detail": "Scope approval v2 masih pending" },
+    { "id": "DMD-089", "title": "Portal Vendor Self-Service", "status": "Demand Backlog", "detail": "Konsep bisnis masih dilengkapi" }
+  ],
+  "operations": [
+    { "id": "INC-409", "title": "Timeout Sinkronisasi", "status": "Darurat", "detail": "6 jam interupsi Backend; dampak forecast perlu review" },
+    { "id": "MNT-214", "title": "Pembaruan Sertifikat SSL", "status": "Rutin", "detail": "Dijadwalkan; estimasi 2 jam" },
+    { "id": "MNT-215", "title": "Optimasi Indeks Database", "status": "Selesai", "detail": "4 jam work log, bukan kapasitas kalender" }
+  ],
+  "activity": [
+    { "actor": "Siti Rahma", "initials": "SR", "action": "mengirim feedback FB-018 pada trial PRJ-024/R1", "at": "2026-12-22T09:42:00+07:00" },
+    { "actor": "Dewi Lestari", "initials": "DL", "action": "mencatat 6 jam penanganan darurat INC-409", "at": "2026-12-22T08:55:00+07:00" },
+    { "actor": "Andi Wijaya", "initials": "AW", "action": "menyelesaikan 24/24 tes wajib Internal Testing", "at": "2026-12-21T17:20:00+07:00" },
+    { "actor": "Budi Santoso", "initials": "BS", "action": "meminta persetujuan scope v2 PRJ-025/R1", "at": "2026-12-21T14:10:00+07:00" }
+  ]
+}

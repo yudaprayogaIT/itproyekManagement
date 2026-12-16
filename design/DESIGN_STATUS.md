@@ -143,3 +143,17 @@ Satu percobaan edit korektif tambahan untuk shell S04 menghasilkan dua screen St
 
 Semua komponen Batch 03 yang baru tetap **Proposed** di `DESIGN_SYSTEM.md`. Tidak ada perubahan PRD, aturan bisnis, atau source code aplikasi.
 
+## Tahap 4A/4B — Frontend Foundation & Dashboard S02
+
+**Status visual S02:** IT Dashboard V6 tetap **Approved** sebagai referensi. **Status implementasi S02:** pratinjau frontend berbasis fixture sintetis **selesai untuk Tahap 4A/4B, perlu review pengguna**. Keduanya adalah status terpisah; implementasi ini tidak mengubah approval visual V6 atau status Proposed komponen lain. Route `/dashboard` tampil di `localhost:3000` tanpa backend saat `npm run dev`.
+
+| Area | Hasil implementasi | Sisa gap / batas |
+|---|---|---|
+| Fondasi | Token semantik V6, Plus Jakarta Sans, light/dark foundation, shadcn button existing, card/badge/avatar/input/status, loading/empty/error, satu shell untuk workspace. | Dark mode belum Approved sebagai desain. Kontras mikrocopy dan audit screen reader lebih lanjut diperlukan. |
+| Shell & navigasi | Sidebar desktop terpisah dari main, collapse; drawer mobile dengan Escape; active route; menu lain berlabel Segera dan non-interaktif. | Grant/permission bukan disimpulkan dari role demo; integrasi sesi backend belum dilakukan. |
+| Dashboard | Summary, trial, active delivery, lifecycle, progress, internal testing, lock, jadwal, next action, FE/BE workload, timeline, perhatian, upcoming, inbox, backlog, operasi, aktivitas. | Drilldown/tindakan nyata menunggu halaman dan API tahap berikutnya; data berizin harus berasal dari backend. |
+| Perbaikan gap V6 | Hari contoh dikoreksi ke Selasa; trial 14 hari kerja dari kalender fixture dengan deadline absolut; acceptance/release/closure eksplisit; baseline awal, committed, forecast terpisah; PRJ-025/R1 tidak diberi status Ready; resource lock terpisah dari utilisasi. | Kalender kerja, deadline, gate, lock, kapasitas, dan status otoritatif harus dihitung/divalidasi backend. Filter periode/tim hanya mencakup satu snapshot fixture. |
+| Verifikasi | TypeScript, lint, build production lulus. HTTP `/dashboard` 200. Chrome CDP: desktop 1440px sidebar 256px dan main mulai x=256; collapse 78px; mobile 360px `scrollWidth=360`, drawer tertutup di x=-280 dan dapat dibuka/ditutup dengan Escape; dark background berubah; tidak ada browser error. | Pemeriksaan browser adalah visual/layout desktop dan mobile pada fixture ini, belum pengujian end-to-end atau lint aksesibilitas otomatis. |
+
+Struktur, cara menjalankan, mekanisme fixture development-only, rencana integrasi REST, deviasi visual, dan batasan diuraikan di `frontend/README.md`. V6 Stitch HTML tidak disalin menjadi halaman statis; implementasi memakai komponen React yang dapat dipakai ulang. Tidak ada implementasi Login, Request Management, atau business logic backend pada tahap ini.
+

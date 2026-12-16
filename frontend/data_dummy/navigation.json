@@ -1,0 +1,19 @@
+[
+  { "label": "WORKSPACE", "items": [
+    { "label": "Dashboard", "href": "/dashboard", "icon": "dashboard", "available": true },
+    { "label": "Pekerjaan Saya", "href": "/my-work", "icon": "work", "available": false },
+    { "label": "Permintaan", "href": "/requests", "icon": "requests", "available": false },
+    { "label": "Notifikasi", "href": "/notifications", "icon": "notifications", "available": false }
+  ]},
+  { "label": "PROJECT", "items": [
+    { "label": "Proyek", "href": "/projects", "icon": "projects", "available": false },
+    { "label": "Backlog", "href": "/it/backlog", "icon": "backlog", "available": false },
+    { "label": "Timeline", "href": "/timeline", "icon": "timeline", "available": false },
+    { "label": "Change Request", "href": "/changes/[id]", "icon": "changes", "available": false }
+  ]},
+  { "label": "OPERATIONS", "items": [
+    { "label": "Testing & UAT", "href": "/quality", "icon": "quality", "available": false },
+    { "label": "Maintenance", "href": "/operations", "icon": "maintenance", "available": false },
+    { "label": "Insiden", "href": "/operations", "icon": "incident", "available": false }
+  ]}
+]
