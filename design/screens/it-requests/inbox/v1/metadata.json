@@ -1,0 +1,22 @@
+{
+  "screenKey": "S07",
+  "name": "IT Request Inbox",
+  "route": "/it/requests",
+  "version": "V1",
+  "status": "Draft",
+  "projectId": "8806546518692614361",
+  "screenId": "da58c776c64b47a1a407b1c3516971ba",
+  "referenceScreenId": "970368a9a41e42de9e00593622582c27",
+  "designSystemId": "assets/4809880688079782755",
+  "htmlResource": "projects/8806546518692614361/files/f6cfa33983e94578a4077ca980dbaabc",
+  "screenshotResource": "projects/8806546518692614361/files/2d40febeb1114170b84a222bcf8c1a40",
+  "files": {
+    "html": "it-request-inbox-v1.html",
+    "screenshot": "it-request-inbox-v1.png"
+  },
+  "reviewGaps": [
+    "KPI threshold >3 hari is illustrative and not a confirmed policy; derive any overdue label from effective policy.",
+    "Static screen cannot prove claim, decision, authorization or revision guards.",
+    "Desktop shell visually non-overlapping; mobile, dark mode and empty/loading/error states not reviewed."
+  ]
+}

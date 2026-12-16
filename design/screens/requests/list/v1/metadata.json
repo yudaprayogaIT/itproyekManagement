@@ -1,0 +1,31 @@
+﻿{
+  "screenKey": "S04",
+  "route": "/requests",
+  "batch": "02 — Request Management",
+  "version": "V1",
+  "status": "Draft",
+  "projectId": "8806546518692614361",
+  "screenId": "8eacd097520b44dbb18e7721bd97f447",
+  "title": "Daftar Permintaan — Draft V1",
+  "approvedVisualReference": {
+    "screenId": "970368a9a41e42de9e00593622582c27",
+    "designSystemBaseline": "design/DESIGN_SYSTEM.md v1.0"
+  },
+  "stitchDesignSystemId": "assets/4809880688079782755",
+  "screenResource": "projects/8806546518692614361/screens/8eacd097520b44dbb18e7721bd97f447",
+  "deviceType": "DESKTOP",
+  "canvasWidth": "2560",
+  "canvasHeight": "2556",
+  "htmlResource": "projects/8806546518692614361/files/07b6da47ad124af7a5bb1858bce71724",
+  "screenshotResource": "projects/8806546518692614361/files/5f587731c3e54714b582feafb31bdd43",
+  "files": {
+    "html": "request-list-v1.html",
+    "screenshot": "request-list-v1.png"
+  },
+  "cssNote": "Stitch supplied HTML with embedded styles/Tailwind setup; no standalone CSS asset.",
+  "reviewGaps": [
+    "Sidebar terlihat menutupi judul/filter dan kolom awal tabel pada screenshot; layout perlu review sebelum approval.",
+    "Contoh REQ-1038 tidak konsisten dengan S06 (judul, requester, tahap administratif, dan ringkasan delivery).",
+    "Beberapa tindakan daftar seperti Tarik perlu gate dan izin per objek; HTML statis tidak membuktikan guard."
+  ]
+}

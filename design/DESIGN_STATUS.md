@@ -1,17 +1,17 @@
 ﻿# Design Status
 
-Baseline visual: **IT Dashboard V6 Approved** dan **DESIGN_SYSTEM.md Baseline v1.0**. Project Stitch: `8806546518692614361`. Approval pengguna berlaku untuk referensi visual; gap kesesuaian produk tetap tercatat. Halaman lain belum didesain.
+Baseline visual: **IT Dashboard V6 Approved** dan **DESIGN_SYSTEM.md Baseline v1.0**. Project Stitch: `8806546518692614361`. Approval pengguna berlaku untuk referensi visual; gap kesesuaian produk tetap tercatat. S01 Login Draft V1; S02 Dashboard V6 Approved; S04–S06 Request Management Draft V2; S07–S08 Draft V1. Halaman lain belum didesain.
 
 | ID | Status | Versi/artefak | Review/approval | Catatan |
 |---|---|---|---|---|
-| S01 | Belum dimulai | — | — | — |
+| S01 | Draft V1 (menunggu review) | screens/auth/login/v1/ (Screen 0face9cd7a95443a9dad2a65b4b3936d) | Belum disetujui | Batch 01 Authentication; komponen baru Proposed di DESIGN_SYSTEM.md |
 | S02 | Approved visual: V6 | screens/dashboard/v6/ | Disetujui pengguna pada 16 Des 2026 | Gap konten/perilaku di bawah tetap terbuka |
 | S03 | Belum dimulai | — | — | — |
-| S04 | Belum dimulai | — | — | — |
-| S05 | Belum dimulai | — | — | — |
-| S06 | Belum dimulai | — | — | — |
-| S07 | Belum dimulai | — | — | — |
-| S08 | Belum dimulai | — | — | — |
+| S04 | Draft V2 (revisi layout diperlukan) | screens/requests/list/v2/ (Screen `d60c365fca4c483cb93159c17efd6f57`) | Belum disetujui | Konten membaik; sidebar masih menutupi konten pada screenshot |
+| S05 | Draft V2 (revisi layout diperlukan) | screens/requests/create/v2/ (Screen `0a4990c723cf482fbcde69e2ab7aca39`) | Belum disetujui | Aturan lampiran dan identitas membaik; sidebar masih menutupi bagian form |
+| S06 | Draft V2 (menunggu review) | screens/requests/detail/v2/ (Screen `6d6be53b6c83448396894775ef45c00d`) | Belum disetujui | Tindakan item dibatasi; riwayat Item C perlu koreksi |
+| S07 | Draft V1 (menunggu review) | screens/it-requests/inbox/v1/ (Screen `da58c776c64b47a1a407b1c3516971ba`) | Belum disetujui | Kotak Masuk IT; terpisah dari S04 |
+| S08 | Draft V1 (menunggu review) | screens/it-requests/backlog/v1/ (Screen `551d8811284347f6b5dbac22041ec0ea`) | Belum disetujui | Demand dan Ready dalam dua tab resmi |
 | S09 | Belum dimulai | — | — | — |
 | S10 | Belum dimulai | — | — | — |
 | S11 | Belum dimulai | — | — | — |
@@ -74,4 +74,72 @@ Gap di atas adalah catatan dokumentasi, bukan permintaan mengubah PRD, business 
 1. Konfirmasi pemetaan arsip V4 bila diperlukan untuk traceability; V1–V5 tetap berstatus Archived.
 2. Saat mendesain halaman berikutnya, gunakan komponen Approved V6 dan review komponen Proposed pada DESIGN_SYSTEM.md.
 3. Saat ada instruksi desain/implementasi terpisah, selesaikan gap bisnis dan aksesibilitas di atas berdasarkan PRD dan spesifikasi; jangan menafsirkan dummy data V6 sebagai aturan.
+
+
+## Batch 01 — Authentication
+
+| Halaman | Versi | Status | Screen ID | Referensi |
+|---|---|---|---|---|
+| S01 Login | V1 | Draft, menunggu review | 0face9cd7a95443a9dad2a65b4b3936d | Dashboard V6 Approved; Design System v1.0 |
+
+Komponen autentikasi baru dicatat sebagai Proposed pada DESIGN_SYSTEM.md. HTML Stitch hanya artefak desain; validasi, loading nyata, error generik, dan redirect aman perlu diuji pada tahap yang berwenang.
+
+## Batch 02 — Request Management
+
+Tiga screen berikut dihasilkan **masing-masing satu Draft V1** dalam project Stitch `8806546518692614361`, memakai Dashboard V6 (`970368a9a41e42de9e00593622582c27`) sebagai referensi visual. Tiap direktori memuat screenshot PNG, HTML dengan CSS tersemat, dan `metadata.json` berisi resource Stitch serta catatan review. Belum ada approval untuk ketiganya.
+
+| Screen | Rute resmi | Screen ID Stitch | Artefak |
+|---|---|---|---|
+| S04 Daftar Permintaan | `/requests` | `8eacd097520b44dbb18e7721bd97f447` | `screens/requests/list/v1/` |
+| S05 Buat Permintaan | `/requests/new` | `4684edf774e7409284e5b3818232aee2` | `screens/requests/create/v1/` |
+| S06 Detail Permintaan | `/requests/[id]` | `fd1302a39ddb4506a949476006bd6633` | `screens/requests/detail/v1/` |
+
+**Perbedaan scope/IA:** Istilah “Request Inbox” pada instruksi batch dipetakan ke S04 karena dipasangkan dengan “Daftar Permintaan.” `SCREEN_LIST.md` menetapkan S04 sebagai **My/Department Requests**, sedangkan **IT Request Inbox** adalah S07 (`/it/requests`) dengan izin/tindakan triase yang berbeda. S07 tetap Belum dimulai dan tidak dibuat pada batch ini. S06 menunjukkan contoh tindakan reviewer untuk menjelaskan detail sesuai permission, bukan pengganti S07.
+
+### Gap dan pemeriksaan sebelum approval
+
+| Area | Temuan pada Draft V1 | Acuan/tindak lanjut |
+|---|---|---|
+| Layout S04/S05 | Sidebar menutupi judul/filter/kolom awal S04 dan sisi kiri form S05 pada screenshot ekspor. | Perbaiki komposisi dan uji viewport desktop/mobile sebelum approval. |
+| Data contoh antarhalaman | `REQ-1038` memiliki judul, pemohon, status administratif, dan ringkasan delivery berbeda pada S04 dan S06. | Samakan dataset sintetis; jangan jadikan contoh Stitch sebagai business rule. |
+| Kebijakan lampiran S05 | Tampilan menyatakan batas **10 MB per file** dan format tertentu sebagai aturan tetap. | Batas/format harus mengikuti kebijakan resmi; jangan mengunci angka dari draft. |
+| Izin dan gate tindakan | S04 menampilkan Tarik; S06 menampilkan Catat keputusan/Kembalikan item yang sudah mempunyai keputusan. | Periksa izin per objek, status, versi, dan konsekuensi sebelum tindakan aktif. Approval departemen dan scope/development tidak boleh terlewati. |
+| Kebutuhan S05 | Contoh memakai profil IT Manager pada form requester, salah satu item belum lengkap, dan tanggal format AS. | Pastikan konteks role/grant, validasi submit server (≥1 item lengkap sesuai tipe), dan format tanggal Indonesia. Draft boleh belum lengkap. |
+| State dan perilaku S06 | Footer HTML mengklaim loading/empty/error/stale-version aktif, tetapi screen statis tidak membuktikan perilaku itu. | Review state interaktif dan respons server pada tahap desain/implementasi yang berwenang. |
+| Identitas visual | Draft memakai wordmark “IT Nexus” sementara baseline V6 menggunakan ITPM. | Selaraskan brand sebelum approval tanpa mengganti token visual V6. |
+
+Komponen baru Batch 02 dicatat sebagai **Proposed** di `DESIGN_SYSTEM.md`. Gap di atas adalah hasil review desain, bukan perubahan PRD atau business rules.
+
+### Revisi terarah Batch 02
+
+V1 S04–S06 dipertahankan sebagai **arsip draft**. V2 masing-masing adalah revisi baru dan tetap **Draft**, bukan Approved. Semua direktori V2 berisi screenshot Stitch, HTML/CSS tersemat, dan metadata. Hasil verifikasi mengutamakan screenshot aktual, bukan klaim tekstual Stitch.
+
+| Screen | V2 Stitch ID | Perbaikan terverifikasi | Gap tersisa |
+|---|---|---|---|
+| S04 `/requests` | `d60c365fca4c483cb93159c17efd6f57` | Wordmark ITPM.; judul, pemohon, status administratif dan keputusan REQ-1038 diselaraskan sebagian dengan S06. | Sidebar masih menutupi judul/filter/kolom awal pada screenshot. Aplikasi terkait REQ-1038 masih berbeda dari S06; tindakan Tarik dan izin objek perlu validasi. |
+| S05 `/requests/new` | `0a4990c723cf482fbcde69e2ab7aca39` | Aturan lampiran 10 MB/format tetap dihapus; identitas pemohon dan format tanggal Indonesia; Draft dan Submit dibedakan; wordmark ITPM. | Sidebar masih menutupi bagian kiri atas form pada screenshot. Upload/validasi tetap contoh statis dan memerlukan guard server. |
+| S06 `/requests/[id]` | `6d6be53b6c83448396894775ef45c00d` | Wordmark ITPM.; shell tidak overlap; Item A/B read-only, tindakan reviewer pada Item C pending; klaim footer tentang state otomatis dihapus. | Aktivitas terbaru masih menyebut keputusan “Perlu Revisi” untuk Item C yang pada panel utama berstatus Pending; riwayat revisinya belum dijelaskan. Izin/versi belum dapat dibuktikan oleh HTML. |
+
+Satu percobaan edit korektif tambahan untuk shell S04 menghasilkan dua screen Stitch yang rusak (`5dc8cb764d32457e95ad837df74d9c24`, `4ff8d3a6db94409ea1061326b2793d35`). Keduanya **tidak diadopsi sebagai versi, tidak diekspor**, dan tidak dipakai sebagai referensi. Pola shell yang tampak benar pada S06/S07/S08 dicatat sebagai Proposed untuk diterapkan dan diuji lagi pada S04/S05; baseline V6 tidak diubah.
+
+## Batch 03 — IT Request Inbox & Demand Management
+
+`SCREEN_LIST.md` menetapkan **dua screen resmi** pada cakupan ini: S07 `/it/requests` dan S08 `/it/backlog`. Triase, analisis requirement, scope approval, dan readiness ditampilkan sebagai panel/tab/alur pada S07/S08 atau tautan ke detail S06 dan persetujuan S28 yang sudah ada di IA; tidak dibuat route/screen tambahan. S28 tetap Belum dimulai. S04 adalah daftar pemohon/departemen dan tidak digabung dengan S07. Keduanya dibuat satu Draft V1 per screen memakai project Stitch `8806546518692614361`, Dashboard V6 sebagai referensi visual, dan design system asset `assets/4809880688079782755`.
+
+| Screen resmi | Nama | Route | Stitch Screen ID | Export | Status |
+|---|---|---|---|---|---|
+| S07 | IT Request Inbox / Kotak Masuk IT | `/it/requests` | `da58c776c64b47a1a407b1c3516971ba` | `screens/it-requests/inbox/v1/` | Draft V1 |
+| S08 | Demand/Ready Backlog | `/it/backlog` | `551d8811284347f6b5dbac22041ec0ea` | `screens/it-requests/backlog/v1/` | Draft V1 |
+
+### Pemeriksaan Batch 03 terhadap PRD dan spesifikasi
+
+| Area | Hasil visual | Gap/tindak lanjut |
+|---|---|---|
+| S07 triase, claim, klasifikasi, keputusan per item, alasan, umur, riwayat dan tautan S06 | Tercakup; REQ-1038 memakai identitas inti yang selaras dengan S06. Sidebar tidak overlap. | Ambang KPI “>3 hari” adalah contoh, belum kebijakan resmi. Claim, akses lampiran, keputusan, dan konflik versi wajib dijaga server sesuai grant/status/versi. |
+| S07 routing maintenance/emergency | Jalur dan alasan terlihat; penjelasan tidak otomatis membuat fitur/proyek/tugas. | Pastikan routing aktual mengikuti policy; darurat tidak menjadi bypass gate atau lock. |
+| S08 Demand/Ready, analisis requirement, in/out scope, dependency, estimasi FE/BE, sign-off dan readiness gate | Tercakup pada tab Demand/panel evaluasi; Item A REQ-1038 diberi label belum Ready; sidebar tidak overlap. | Tab Ready dan seluruh transisi gate tidak tampak pada screenshot statis. Angka umur salah satu contoh tidak selaras dengan tanggal as-of; hitung dari kalender/policy efektif. |
+| Persetujuan dan kapasitas | S08 menunjukkan Business Owner dan IT Manager menunggu persetujuan versi v2; estimasi awal FE/BE berupa rentang, tanpa committed date. | Keputusan approval harus untuk versi tepat dan persetujuan tidak dapat dibuktikan oleh HTML. Ketersediaan 1 FE/1 BE, dependency, WBS dan lock harus diverifikasi sebelum Ready/start. |
+| Pola bersama | S07/S08 memakai shell desktop yang terlihat tidak overlap. | Dark mode, mobile 360px, empty/loading/error, keyboard, dan respons API belum ditampilkan atau diuji. |
+
+Semua komponen Batch 03 yang baru tetap **Proposed** di `DESIGN_SYSTEM.md`. Tidak ada perubahan PRD, aturan bisnis, atau source code aplikasi.
 

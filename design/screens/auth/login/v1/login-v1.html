@@ -1,0 +1,298 @@
+﻿<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Masuk ke ITPM — IT Project &amp; Request Management</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-container": "#4a6a67",
+            "surface-container-high": "#e8e8ea",
+            "error": "#ba1a1a",
+            "surface-dim": "#d9dadc",
+            "on-primary": "#ffffff",
+            "on-tertiary-container": "#676c6a",
+            "on-error-container": "#93000a",
+            "surface-container": "#eeeef0",
+            "surface": "#f9f9fb",
+            "secondary": "#446461",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed-variant": "#2d4c49",
+            "surface-container-highest": "#e2e2e4",
+            "tertiary-container": "#eaefeb",
+            "on-primary-container": "#5f7300",
+            "on-secondary-fixed": "#00201e",
+            "surface-tint": "#536500",
+            "surface-bright": "#f9f9fb",
+            "inverse-on-surface": "#f0f0f2",
+            "on-background": "#1a1c1d",
+            "inverse-primary": "#b3d42a",
+            "on-tertiary-fixed-variant": "#434845",
+            "error-container": "#ffdad6",
+            "primary-fixed-dim": "#b3d42a",
+            "primary": "#536500",
+            "on-primary-fixed": "#171e00",
+            "on-primary-fixed-variant": "#3e4c00",
+            "on-surface": "#1a1c1d",
+            "tertiary-fixed": "#dfe4e0",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#2f3132",
+            "tertiary": "#5a5f5d",
+            "background": "#f9f9fb",
+            "secondary-container": "#c7eae5",
+            "surface-container-low": "#f3f3f5",
+            "primary-container": "#d9fc52",
+            "secondary-fixed-dim": "#abcdc9",
+            "secondary-fixed": "#c7eae5",
+            "tertiary-fixed-dim": "#c3c8c4",
+            "outline": "#757963",
+            "outline-variant": "#c5c9af",
+            "on-error": "#ffffff",
+            "on-surface-variant": "#454935",
+            "on-tertiary": "#ffffff",
+            "surface-variant": "#e2e2e4",
+            "primary-fixed": "#cef147",
+            "on-tertiary-fixed": "#181d1b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Plus Jakarta Sans"
+            ],
+            "display": [
+              "Plus Jakarta Sans"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "Plus Jakarta Sans"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-fixed">
+<main class="min-h-screen w-full flex flex-col md:flex-row">
+<!-- LEFT PANEL: Authentication Surface -->
+<section class="w-full md:w-1/2 lg:w-[48%] min-h-screen bg-surface-container-lowest flex flex-col justify-center items-center px-6 py-12 sm:px-12">
+<div class="w-full max-w-[400px] flex flex-col">
+<!-- Brand Mark -->
+<div class="flex items-center gap-3 mb-10">
+<div aria-hidden="true" class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center shrink-0 shadow-sm">
+<svg fill="none" height="20" viewbox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#181d1b" height="7" rx="2" width="7" x="2" y="2"></rect>
+<rect fill="#181d1b" height="7" rx="3.5" width="7" x="11" y="2"></rect>
+<rect fill="#181d1b" height="7" rx="3.5" width="16" x="2" y="11"></rect>
+</svg>
+</div>
+<span class="font-headline text-2xl font-extrabold tracking-tight text-on-surface">ITPM.</span>
+</div>
+<!-- Headline & Supporting Text -->
+<div class="mb-7">
+<h1 class="font-headline text-3xl font-extrabold tracking-tight text-on-surface mb-2.5">
+            Masuk ke ITPM
+          </h1>
+<p class="font-body text-sm leading-relaxed text-on-surface-variant">
+            Masuk dengan akun lokal Anda untuk mengakses ruang kerja manajemen proyek dan permintaan TI.
+          </p>
+</div>
+<!-- Generic Inline Session/Error Alert Banner -->
+<div class="mb-6 flex items-start gap-3 rounded-xl bg-error-container/60 border border-error/20 px-4 py-3 text-on-error-container" id="auth-alert" role="alert">
+<span aria-hidden="true" class="material-symbols-outlined text-error text-[20px] shrink-0 mt-0.5">info</span>
+<p class="text-xs font-medium leading-relaxed">
+            Sesi Anda telah berakhir. Silakan masuk kembali untuk melanjutkan.
+          </p>
+</div>
+<!-- Login Form -->
+<form action="/login" class="flex flex-col gap-5" id="login-form" method="POST" novalidate="">
+<!-- Email Field -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label text-sm font-semibold text-on-surface" for="email">
+              Email
+            </label>
+<input autocomplete="email" class="w-full rounded-xl border border-outline-variant/60 bg-surface px-4 py-3 text-sm text-on-surface placeholder:text-tertiary/60 transition-colors focus:border-on-surface focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary-container" id="email" name="email" placeholder="nama@perusahaan.internal" required="" type="email"/>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label text-sm font-semibold text-on-surface" for="password">
+              Kata Sandi
+            </label>
+<div class="relative flex items-center">
+<input autocomplete="current-password" class="w-full rounded-xl border border-outline-variant/60 bg-surface pl-4 pr-12 py-3 text-sm text-on-surface placeholder:text-tertiary/60 transition-colors focus:border-on-surface focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary-container" id="password" name="password" placeholder="••••••••••••" required="" type="password"/>
+<button aria-label="Tampilkan kata sandi" aria-pressed="false" class="absolute right-2.5 p-1.5 rounded-lg text-tertiary hover:text-on-surface hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-primary-container" id="toggle-password" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] block" id="toggle-password-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="mt-2 w-full rounded-xl bg-on-tertiary-fixed px-5 py-3.5 text-sm font-bold text-on-primary shadow-sm transition-all hover:bg-inverse-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2" id="submit-btn" type="submit">
+<span id="submit-text">Masuk</span>
+<span aria-hidden="true" class="w-2 h-2 rounded-full bg-primary-container" id="submit-accent"></span>
+</button>
+</form>
+<!-- Quiet Authorization Note -->
+<p class="mt-6 text-center text-xs font-medium text-tertiary">
+          Akses hanya untuk pengguna yang diberi wewenang.
+        </p>
+</div>
+</section>
+<!-- RIGHT PANEL: Abstract V6 Visual Panel (Hidden on mobile <768px) -->
+<aside class="hidden md:flex md:w-1/2 lg:w-[52%] min-h-screen bg-on-tertiary-fixed text-inverse-on-surface flex-col justify-between p-12 lg:p-16 relative overflow-hidden">
+<!-- Top Subtle Brand Pill -->
+<div class="relative z-10 flex items-center justify-between">
+<div class="inline-flex items-center gap-2 rounded-full bg-inverse-surface px-3.5 py-1.5 border border-on-tertiary-fixed-variant/40">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="text-xs font-semibold tracking-wide text-inverse-on-surface/90">ITPM Workspace</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary-container/40"></span>
+<span class="w-2 h-2 rounded-full bg-secondary-container/20"></span>
+<span class="w-6 h-2 rounded-full bg-primary-container"></span>
+</div>
+</div>
+<!-- Center Abstract Project Management Illustration -->
+<div class="relative z-10 my-auto py-8 flex flex-col gap-6 max-w-lg mx-auto w-full">
+<!-- Abstract Lifecycle Stepper Card -->
+<div class="rounded-[20px] bg-inverse-surface/90 border border-on-tertiary-fixed-variant/40 p-6 shadow-sm">
+<div class="flex items-center justify-between mb-5">
+<div class="h-3 w-28 rounded-full bg-inverse-on-surface/20"></div>
+<div class="h-6 w-16 rounded-full bg-primary-container/15 border border-primary-container/30 flex items-center justify-center">
+<div class="h-2 w-8 rounded-full bg-primary-container"></div>
+</div>
+</div>
+<!-- Horizontal Stepper Motifs -->
+<div class="flex items-center gap-2">
+<div class="flex-1 flex flex-col gap-2">
+<div class="h-2.5 w-full rounded-full bg-primary-container"></div>
+<div class="h-2 w-12 rounded-full bg-inverse-on-surface/30"></div>
+</div>
+<div class="w-2 h-2 rounded-full bg-primary-container shrink-0"></div>
+<div class="flex-1 flex flex-col gap-2">
+<div class="h-2.5 w-full rounded-full bg-secondary-container"></div>
+<div class="h-2 w-14 rounded-full bg-inverse-on-surface/30"></div>
+</div>
+<div class="w-2 h-2 rounded-full bg-secondary-container shrink-0"></div>
+<div class="flex-1 flex flex-col gap-2">
+<div class="h-2.5 w-full rounded-full bg-secondary/60"></div>
+<div class="h-2 w-10 rounded-full bg-inverse-on-surface/20"></div>
+</div>
+<div class="w-2 h-2 rounded-full bg-on-tertiary-fixed-variant shrink-0"></div>
+<div class="flex-1 flex flex-col gap-2">
+<div class="h-2.5 w-full rounded-full bg-on-tertiary-fixed-variant/60"></div>
+<div class="h-2 w-12 rounded-full bg-inverse-on-surface/15"></div>
+</div>
+</div>
+</div>
+<!-- Segmented Workload & Capacity Bars -->
+<div class="grid grid-cols-5 gap-4">
+<div class="col-span-3 rounded-[20px] bg-inverse-surface/90 border border-on-tertiary-fixed-variant/40 p-5 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="h-2.5 w-20 rounded-full bg-inverse-on-surface/25"></div>
+<div class="h-2.5 w-8 rounded-full bg-secondary-container/70"></div>
+</div>
+<div class="flex flex-col gap-3">
+<div class="h-3 w-full rounded-full bg-on-tertiary-fixed-variant/40 overflow-hidden flex gap-1 p-0.5">
+<div class="h-full w-[45%] rounded-full bg-primary-container"></div>
+<div class="h-full w-[30%] rounded-full bg-secondary-container"></div>
+</div>
+<div class="h-3 w-full rounded-full bg-on-tertiary-fixed-variant/40 overflow-hidden flex gap-1 p-0.5">
+<div class="h-full w-[25%] rounded-full bg-secondary-container"></div>
+<div class="h-full w-[40%] rounded-full bg-secondary"></div>
+<div class="h-full w-[15%] rounded-full bg-primary-container"></div>
+</div>
+<div class="h-3 w-full rounded-full bg-on-tertiary-fixed-variant/40 overflow-hidden flex gap-1 p-0.5">
+<div class="h-full w-[60%] rounded-full bg-primary-container"></div>
+<div class="h-full w-[20%] rounded-full bg-secondary"></div>
+</div>
+</div>
+</div>
+<!-- Rounded Timeline Pill Motifs -->
+<div class="col-span-2 rounded-[20px] bg-inverse-surface/90 border border-on-tertiary-fixed-variant/40 p-5 flex flex-col justify-between">
+<div class="h-2.5 w-14 rounded-full bg-inverse-on-surface/25"></div>
+<div class="flex flex-col gap-2.5 my-2">
+<div class="h-5 w-full rounded-full bg-primary-container/20 border border-primary-container/40 flex items-center px-2">
+<div class="h-2 w-2 rounded-full bg-primary-container"></div>
+</div>
+<div class="h-5 w-4/5 self-end rounded-full bg-secondary-container/20 border border-secondary-container/40 flex items-center px-2">
+<div class="h-2 w-2 rounded-full bg-secondary-container"></div>
+</div>
+<div class="h-5 w-full rounded-full bg-secondary/25 border border-secondary/40 flex items-center px-2">
+<div class="h-2 w-2 rounded-full bg-secondary-fixed-dim"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Product Value Statement -->
+<div class="relative z-10 max-w-md">
+<p class="font-headline text-xl font-bold leading-snug text-inverse-on-surface">
+          Visibilitas terpadu untuk pengiriman proyek, kapasitas tim, dan triase permintaan TI.
+        </p>
+</div>
+</aside>
+</main>
+<script>
+    (function () {
+      const toggleBtn = document.getElementById('toggle-password');
+      const passwordInput = document.getElementById('password');
+      const toggleIcon = document.getElementById('toggle-password-icon');
+
+      if (toggleBtn && passwordInput && toggleIcon) {
+        toggleBtn.addEventListener('click', function () {
+          const isPassword = passwordInput.type === 'password';
+          passwordInput.type = isPassword ? 'text' : 'password';
+          toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+          toggleBtn.setAttribute('aria-pressed', isPassword ? 'true' : 'false');
+        });
+      }
+
+      const form = document.getElementById('login-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const submitText = document.getElementById('submit-text');
+
+      if (form && submitBtn && submitText) {
+        form.addEventListener('submit', function (e) {
+          if (!form.checkValidity()) {
+            return;
+          }
+          e.preventDefault();
+          submitBtn.disabled = true;
+          submitText.textContent = 'Memproses...';
+          setTimeout(function () {
+            submitBtn.disabled = false;
+            submitText.textContent = 'Masuk';
+          }, 1200);
+        });
+      }
+    })();
+  </script>
+</body></html>

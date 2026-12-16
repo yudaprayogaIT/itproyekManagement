@@ -1,0 +1,22 @@
+{
+  "screenKey": "S05",
+  "route": "/requests/new",
+  "version": "V2",
+  "status": "Draft",
+  "projectId": "8806546518692614361",
+  "screenId": "0a4990c723cf482fbcde69e2ab7aca39",
+  "previousScreenId": "4684edf774e7409284e5b3818232aee2",
+  "referenceScreenId": "970368a9a41e42de9e00593622582c27",
+  "designSystemId": "assets/4809880688079782755",
+  "htmlResource": "projects/8806546518692614361/files/3165e740b98948ef8d6e94fd09075bf5",
+  "screenshotResource": "projects/8806546518692614361/files/b2c266678091467dbf4c974b6356b204",
+  "files": {
+    "html": "create-request-v2.html",
+    "screenshot": "create-request-v2.png"
+  },
+  "reviewGaps": [
+    "Sidebar still overlays top and first form section in Stitch screenshot.",
+    "Fixed 10 MB upload rule removed; policy-neutral guidance used.",
+    "Requester profile, Indonesian date, draft-versus-submit distinction improved; server behavior unverified."
+  ]
+}

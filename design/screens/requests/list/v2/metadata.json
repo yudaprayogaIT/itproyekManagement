@@ -1,0 +1,22 @@
+{
+  "screenKey": "S04",
+  "route": "/requests",
+  "version": "V2",
+  "status": "Draft",
+  "projectId": "8806546518692614361",
+  "screenId": "d60c365fca4c483cb93159c17efd6f57",
+  "previousScreenId": "8eacd097520b44dbb18e7721bd97f447",
+  "referenceScreenId": "970368a9a41e42de9e00593622582c27",
+  "designSystemId": "assets/4809880688079782755",
+  "htmlResource": "projects/8806546518692614361/files/492ba99788bd48968a91be7a42ac6831",
+  "screenshotResource": "projects/8806546518692614361/files/2305cd3d27124aec985e2166df2598cf",
+  "files": {
+    "html": "request-list-v2.html",
+    "screenshot": "request-list-v2.png"
+  },
+  "reviewGaps": [
+    "Sidebar still overlays first content columns in Stitch screenshot, despite generated HTML claiming desktop flex layout.",
+    "REQ-1038 core title/requester/status match S06, but application label and some surrounding sample data remain inconsistent.",
+    "Stitch corrective retry produced two extra damaged screens 5dc8cb764d32457e95ad837df74d9c24 and 4ff8d3a6db94409ea1061326b2793d35; neither adopted or exported."
+  ]
+}

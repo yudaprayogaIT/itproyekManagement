@@ -1,0 +1,32 @@
+﻿{
+  "screenKey": "S05",
+  "route": "/requests/new",
+  "batch": "02 — Request Management",
+  "version": "V1",
+  "status": "Draft",
+  "projectId": "8806546518692614361",
+  "screenId": "4684edf774e7409284e5b3818232aee2",
+  "title": "Buat Permintaan — Draft V1",
+  "approvedVisualReference": {
+    "screenId": "970368a9a41e42de9e00593622582c27",
+    "designSystemBaseline": "design/DESIGN_SYSTEM.md v1.0"
+  },
+  "stitchDesignSystemId": "assets/4809880688079782755",
+  "screenResource": "projects/8806546518692614361/screens/4684edf774e7409284e5b3818232aee2",
+  "deviceType": "DESKTOP",
+  "canvasWidth": "2560",
+  "canvasHeight": "6232",
+  "htmlResource": "projects/8806546518692614361/files/9221e582d6d2466c8c3533bf2473617e",
+  "screenshotResource": "projects/8806546518692614361/files/412d64b02f2a45b3ae1fafa5492adc54",
+  "files": {
+    "html": "create-request-v1.html",
+    "screenshot": "create-request-v1.png"
+  },
+  "cssNote": "Stitch supplied HTML with embedded styles/Tailwind setup; no standalone CSS asset.",
+  "reviewGaps": [
+    "Sidebar menutupi konten kiri pada screenshot; responsif dan layout perlu review.",
+    "Contoh menetapkan batas upload 10 MB/format file sebagai fakta, padahal kebijakan belum ditetapkan resmi.",
+    "Profil menampilkan IT Manager pada form requester; penugasan role/grant perlu disesuaikan.",
+    "Satu item contoh memiliki validasi kurang; draft boleh disimpan, submit harus ditolak server sampai lengkap."
+  ]
+}

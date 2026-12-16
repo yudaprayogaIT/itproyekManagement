@@ -1,0 +1,23 @@
+{
+  "screenKey": "S08",
+  "name": "Demand/Ready Backlog",
+  "route": "/it/backlog",
+  "version": "V1",
+  "status": "Draft",
+  "projectId": "8806546518692614361",
+  "screenId": "551d8811284347f6b5dbac22041ec0ea",
+  "referenceScreenId": "970368a9a41e42de9e00593622582c27",
+  "designSystemId": "assets/4809880688079782755",
+  "htmlResource": "projects/8806546518692614361/files/754faa413a9c415493e3184577fe0e4f",
+  "screenshotResource": "projects/8806546518692614361/files/0fe12235d9734c5f97fc4e2b4146a67a",
+  "files": {
+    "html": "demand-backlog-v1.html",
+    "screenshot": "demand-backlog-v1.png"
+  },
+  "reviewGaps": [
+    "Ready tab example and full gate behavior are not visible in the static screenshot; inspect before approval.",
+    "One sample accepted-for-analysis date and age appears inconsistent with as-of date.",
+    "FE/BE ranges are dummy estimates, not committed capacity or schedule; actual gate and signoff are server-enforced.",
+    "Desktop shell visually non-overlapping; mobile, dark mode and state variants not reviewed."
+  ]
+}

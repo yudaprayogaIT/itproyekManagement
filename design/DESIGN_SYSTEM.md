@@ -74,3 +74,58 @@ The HTML uses `md:flex-row` for shell, `lg:grid-cols-12` for content, `grid-cols
 
 Every subsequent screen must start from V6's visual language and these approved tokens/patterns, while taking its own content, permission, states and business rules from the relevant specifications. Proposed components must be reviewed and promoted only after a screen demonstrating them is approved. Do not copy V6 sample data as product truth.
 
+
+## S01 Login — komponen baru untuk review (Proposed)
+
+Login Draft V1 di [screens/auth/login/v1/](screens/auth/login/v1/) memperkenalkan pola berikut. Seluruhnya **Proposed** sampai halaman S01 disetujui; approval Dashboard V6 tidak otomatis berlaku pada komponen autentikasi.
+
+| Komponen | Rujukan Draft V1 | Status / pemeriksaan berikutnya |
+|---|---|---|
+| Split-screen auth shell | Form putih di kiri, panel ilustrasi charcoal di kanan; `md:flex-row`, panel kanan tersembunyi di bawah `md` | Proposed; verifikasi tampilan 360px dan pembacaan layar |
+| Brand mark di halaman publik | Logo lime dan wordmark ITPM. dengan Plus Jakarta Sans | Proposed; cocokkan dengan identitas V6, ukur proporsi mobile |
+| Auth input | Email dan kata sandi berlabel, `rounded-xl`, fokus ring, autocomplete; form lebar terkontrol | Proposed; uji label, kontras, required/error per field |
+| Password visibility | Tombol ikon mata dengan `aria-label` dan `aria-pressed` | Proposed; uji keyboard, fokus dan pembacaan layar |
+| Auth alert | Pesan sesi berakhir generik dengan `role=alert` pada surface merah muda | Proposed; pesan invalid credentials harus tetap generik dan tidak membocorkan keberadaan akun |
+| Submit/loading | Tombol charcoal dengan aksen lime; HTML demo mengubah teks ke “Memproses...” sementara | Proposed; ganti simulasi timer dengan state request nyata, cegah submit berulang dan beri pengumuman aksesibel |
+| Ilustrasi proyek abstrak | Motif stepper, timeline, dan bar kapasitas tanpa data perusahaan | Proposed; dekoratif, tersembunyi dari assistive technology bila tidak informatif |
+| Redirect setelah login | Tidak divisualkan dalam screenshot | Proposed behavior; hanya ke workspace atau return destination yang sah setelah otorisasi server |
+
+HTML Stitch adalah artefak desain, bukan implementasi autentikasi. Validasi field dan redirect aman belum dibuktikan oleh artefak ini.
+
+## Batch 02 — komponen Request Management untuk review (Proposed)
+
+S04–S06 Draft V1 memakai identitas dan token **Approved** Dashboard V6. Pola di bawah baru muncul pada draft Request Management dan tetap **Proposed** sampai mendapat approval. Pola ini tidak mengubah Baseline v1.0 maupun aturan bisnis.
+
+| Komponen | Pola Draft V1 / kebutuhan review | Status |
+|---|---|---|
+| Daftar permintaan dan filter | Pencarian, filter administratif dan cakupan sendiri/departemen, baris dengan keputusan item serta ringkasan delivery terpisah. Tabel perlu kolom dan tindakan sesuai izin objek; pola baris mobile belum terlihat. | Proposed |
+| Tiga dimensi status | Bedakan status administratif, agregasi keputusan item, dan ringkasan delivery. Label teks wajib menyertai warna; jangan menyamakan penerimaan analisis dengan persetujuan scope/development. | Proposed |
+| Form permintaan bertahap | Pengelompokan identitas/konteks, konsep, item berulang, dan lampiran dengan required marker, helper text, validasi per field serta ringkasan error. Simpan Draft dan Submit memiliki gate berbeda. | Proposed |
+| Item permintaan berulang | Kontrol jenis, aplikasi yang ada atau nama usulan, origin, owner/PIC, kebutuhan dan kriteria penerimaan mengikuti tipe dan PRD. Tambah/hapus item harus menjaga data yang belum tersimpan. | Proposed |
+| Lampiran dan bukti | Area unggah, nama file, progres/gagal unggah, dan akses sesuai izin. Batas ukuran/format tidak boleh ditetapkan dari contoh Stitch sebelum kebijakan resmi diputuskan. | Proposed |
+| Readiness dan routing preview | Checklist kelengkapan dan petunjuk jalur approval departemen bila kebijakan memerlukannya; preview tidak berarti approval sudah terjadi. | Proposed |
+| Detail bertab | Overview, Items, Concept, Approval, Related Delivery, Discussion, History; pertahankan konteks request saat berpindah tab dan tampilkan state kosong/loading/error. | Proposed |
+| Keputusan per item | Kartu keputusan dan alasan dengan reviewer, versi, serta tindakan yang muncul hanya saat status, izin, dan versi mengizinkan. Keputusan setiap item tetap independen. | Proposed |
+| Riwayat approval dan aktivitas | Timeline aktor, waktu, keputusan, alasan dan versi objek. Aksi approval/return/reject perlu konfirmasi dan validasi server sebelum status berubah. | Proposed |
+
+S04 dan S05 memperlihatkan sidebar yang menimpa konten utama pada screenshot. Perbaikan layout dan pemeriksaan responsive diperlukan sebelum komponen tersebut dapat diangkat menjadi Approved. HTML hasil Stitch adalah artefak visual statis; izin, state, unggah, dan gate server belum terbukti.
+
+## Batch 03 — komponen IT Request Inbox dan Demand (Proposed)
+
+S07 dan S08 Draft V1 memakai token **Approved** V6. Komponen dan perilaku berikut **Proposed**; belum ada approval visual baru. Pola ini tidak mengganti baseline v1.0.
+
+| Komponen | Pola dan batas pemakaian | Status |
+|---|---|---|
+| Shell halaman kerja reusable | S06/S07/S08 menunjukkan sidebar putih di kolom tersendiri dan konten kanan `minmax(0,1fr)` tanpa overlap pada screenshot desktop. Menu aktif dan akses mengikuti grant. Terapkan pada S04/S05 setelah diuji pada viewport yang relevan. | Proposed untuk reuse; visual sidebar V6 tetap Approved |
+| Inbox triase split view | Daftar permintaan berumur/status klaim di kiri dan panel review item terpilih di kanan; paginasi, pencarian, dan filter tidak menyamakan S07 dengan daftar pemohon S04. Pada layar sempit panel menjadi alur detail berurutan. | Proposed |
+| Claim dan keputusan per item | Klaim hanya bila belum diklaim dan reviewer berwenang. Item yang sudah diputuskan read-only; tindakan item pending memerlukan alasan dan pemeriksaan status/versi server. | Proposed |
+| Klasifikasi jalur | Pilihan jalur pengembangan standar, tugas cepat, internal IT, maintenance, atau emergency dengan alasan dan riwayat. Pilihan hanya routing triase; tidak memulai developer atau melewati gate. | Proposed |
+| Ringkasan umur permintaan | Tanggal absolut, zona waktu, dan umur dengan label hari kerja/kalender. Ambang overdue mengikuti policy efektif, bukan angka contoh pada draft. | Proposed |
+| Tab Demand/Ready | Demand berisi item diterima untuk analisis; Ready hanya untuk item yang memenuhi gerbang. Keduanya tetap terpisah dari jadwal committed dan unit development aktif. | Proposed |
+| Panel kelengkapan requirement dan scope | Checklist konsep, ID requirement, alur, aturan bisnis, in/out scope, acceptance criteria, impact, dependency dan pemetaan fitur; kekurangan bukti ditampilkan sebagai tindakan berikutnya. | Proposed |
+| Persetujuan versi tepat | Ringkasan Business Owner dan IT Manager untuk versi scope yang sama; tautan ke S28; status keputusan dan alasan ditampilkan dengan audit trail. Tidak ada update optimistis. | Proposed |
+| Estimasi beban awal FE/BE | Rentang jam per satu developer FE dan satu developer BE dengan ketidakpastian, terpisah dari kapasitas tersedia dan committed schedule. | Proposed |
+| Readiness gate | Status terkunci menjelaskan bukti yang belum lengkap, dependency, WBS/estimasi dan approval yang kurang. Warna Ready hanya setelah gate server lulus. | Proposed |
+
+S04/S05 V2 masih menunjukkan overlap pada screenshot Stitch meskipun revisi HTML mengklaim shell yang benar. Jadikan screenshot dan pengujian viewport sebagai syarat review, dan jangan menaikkan shell reusable ke Approved berdasarkan klaim generator saja. Perilaku mobile, dark mode, fokus keyboard, state kosong/loading/error, serta guard server masih perlu desain/pemeriksaan terpisah.
+

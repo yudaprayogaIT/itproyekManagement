@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>S08 Demand &amp; Backlog — ITPM.</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2.�ן�w�family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary": "#ffffff",
+            "tertiary": "#5a5f5d",
+            "error": "#ba1a1a",
+            "on-surface-variant": "#454935",
+            "on-error-container": "#93000a",
+            "on-primary-fixed-variant": "#3e4c00",
+            "surface-container-highest": "#e2e2e4",
+            "surface-bright": "#f9f9fb",
+            "on-primary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#676c6a",
+            "on-secondary-fixed": "#00201e",
+            "secondary-fixed-dim": "#abcdc9",
+            "inverse-surface": "#2f3132",
+            "tertiary-fixed-dim": "#c3c8c4",
+            "inverse-on-surface": "#f0f0f2",
+            "tertiary-fixed": "#dfe4e0",
+            "on-background": "#1a1c1d",
+            "on-secondary-fixed-variant": "#2d4c49",
+            "tertiary-container": "#eaefeb",
+            "on-primary-fixed": "#171e00",
+            "surface-variant": "#e2e2e4",
+            "secondary": "#446461",
+            "on-error": "#ffffff",
+            "outline-variant": "#c5c9af",
+            "inverse-primary": "#b3d42a",
+            "primary-container": "#d9fc52",
+            "surface-container-low": "#f3f3f5",
+            "on-primary-container": "#5f7300",
+            "surface-container-high": "#e8e8ea",
+            "surface-container": "#eeeef0",
+            "primary": "#536500",
+            "on-secondary-container": "#4a6a67",
+            "on-tertiary-fixed-variant": "#434845",
+            "background": "#f9f9fb",
+            "secondary-container": "#c7eae5",
+            "on-tertiary-fixed": "#181d1b",
+            "error-container": "#ffdad6",
+            "secondary-fixed": "#c7eae5",
+            "surface": "#f9f9fb",
+            "primary-fixed-dim": "#b3d42a",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#cef147",
+            "outline": "#757963",
+            "on-surface": "#1a1c1d",
+            "surface-dim": "#d9dadc",
+            "surface-tint": "#536500"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Plus Jakarta Sans"
+            ],
+            "display": [
+              "Plus Jakarta Sans"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "Plus Jakarta Sans"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F5F5F7;
+      color: #1a1c1d;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    @media (min-width: 1024px) {
+      .desktop-shell-grid {
+        display: grid;
+        grid-template-columns: 256px minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased text-on-surface bg-surface-container-low">
+<!-- Mobile Drawer Overlay (Closed by default) -->
+<div class="fixed inset-0 z-40 bg-on-surface/40 backdrop-blur-xs hidden lg:hidden" id="mobile-drawer-overlay" onclick="toggleMobileDrawer()"></div>
+<!-- Mobile Drawer (Closed by default) -->
+<aside class="fixed inset-y-0 left-0 z-50 w-64 bg-surface-container-lowest border-r border-surface-container-high transform -translate-x-full transition-transform duration-200 ease-in-out lg:hidden flex flex-col justify-between p-4 overflow-y-auto" id="mobile-drawer">
+<div>
+<div class="flex items-center justify-between px-2 py-2 mb-6">
+<span class="text-2xl font-extrabold tracking-tight text-on-surface">ITPM<span class="text-primary">.</span></span>
+<button class="p-1.5 rounded-lg text-tertiary hover:bg-surface-container-low" onclick="toggleMobileDrawer()" type="button">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+</div>
+<nav class="space-y-6 text-sm">
+<div>
+<p class="px-3 mb-2 text-xs font-semibold tracking-wider text-tertiary uppercase">Workspace</p>
+<ul class="space-y-1">
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium" href="#"><span class="material-symbols-outlined text-lg">dashboard</span>Dashboard</a></li>
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium" href="#"><span class="material-symbols-outlined text-lg">check_circle</span>Pekerjaan Saya</a></li>
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium" href="#"><span class="material-symbols-outlined text-lg">inbox</span>Kotak Masuk IT</a></li>
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium" href="#"><span class="material-symbols-outlined text-lg">assignment</span>Permintaan</a></li>
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium" href="#"><span class="material-symbols-outlined text-lg">notifications</span>Notifikasi</a></li>
+</ul>
+</div>
+<div>
+<p class="px-3 mb-2 text-xs font-semibold tracking-wider text-tertiary uppercase">Project</p>
+<ul class="space-y-1">
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium" href="#"><span class="material-symbols-outlined text-lg">folder_managed</span>Proyek</a></li>
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl bg-inverse-surface text-inverse-on-surface font-semibold" href="/it/backlog"><span class="material-symbols-outlined text-lg text-primary-container" style="font-variation-settings: 'FILL' 1;">layers</span>Demand &amp; Backlog</a></li>
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium" href="#"><span class="material-symbols-outlined text-lg">calendar_month</span>Timeline</a></li>
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium" href="#"><span class="material-symbols-outlined text-lg">published_with_changes</span>Change Request</a></li>
+</ul>
+</div>
+<div>
+<p class="px-3 mb-2 text-xs font-semibold tracking-wider text-tertiary uppercase">Operations</p>
+<ul class="space-y-1">
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium" href="#"><span class="material-symbols-outlined text-lg">verified</span>Testing &amp; UAT</a></li>
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium" href="#"><span class="material-symbols-outlined text-lg">build</span>Maintenance</a></li>
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium" href="#"><span class="material-symbols-outlined text-lg">warning</span>Insiden</a></li>
+</ul>
+</div>
+</nav>
+</div>
+<div class="pt-4 mt-6 border-t border-surface-container-high space-y-1 text-sm">
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium" href="#"><span class="material-symbols-outlined text-lg">settings</span>Pengaturan</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-error hover:bg-error-container/40 font-medium" href="#"><span class="material-symbols-outlined text-lg">logout</span>Keluar</a>
+</div>
+</aside>
+<!-- Main Desktop CSS Grid Container: grid-template-columns: 256px minmax(0, 1fr) -->
+<div class="desktop-shell-grid min-h-screen w-full">
+<!-- Column 1: 256px White Sidebar (Non-overlapping, static in grid) -->
+<aside class="hidden lg:flex flex-col justify-between w-[256px] bg-surface-container-lowest border-r border-surface-container-high px-4 py-5 min-h-screen">
+<div>
+<!-- Wordmark -->
+<div class="flex items-center justify-between px-3 mb-7">
+<a class="text-2xl font-extrabold tracking-tight text-on-surface" href="#">ITPM<span class="text-primary">.</span></a>
+<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-primary-container text-on-primary-fixed">V6</span>
+</div>
+<!-- Grouped Navigation -->
+<nav class="space-y-6 text-sm">
+<div>
+<p class="px-3 mb-2 text-[11px] font-bold tracking-wider text-tertiary uppercase">Workspace</p>
+<ul class="space-y-1">
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium transition-colors" href="#"><span class="material-symbols-outlined text-[19px]">dashboard</span>Dashboard</a></li>
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium transition-colors" href="#"><span class="material-symbols-outlined text-[19px]">check_circle</span>Pekerjaan Saya</a></li>
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium transition-colors" href="#"><span class="material-symbols-outlined text-[19px]">inbox</span>Kotak Masuk IT</a></li>
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium transition-colors" href="#"><span class="material-symbols-outlined text-[19px]">assignment</span>Permintaan</a></li>
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium transition-colors" href="#"><span class="material-symbols-outlined text-[19px]">notifications</span>Notifikasi</a></li>
+</ul>
+</div>
+<div>
+<p class="px-3 mb-2 text-[11px] font-bold tracking-wider text-tertiary uppercase">Project</p>
+<ul class="space-y-1">
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium transition-colors" href="#"><span class="material-symbols-outlined text-[19px]">folder_managed</span>Proyek</a></li>
+<li>
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-inverse-surface text-inverse-on-surface font-semibold shadow-sm transition-colors" href="/it/backlog">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[19px] text-primary-container" style="font-variation-settings: 'FILL' 1;">layers</span>
+                    Demand &amp; Backlog
+                  </span>
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+</a>
+</li>
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium transition-colors" href="#"><span class="material-symbols-outlined text-[19px]">calendar_month</span>Timeline</a></li>
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium transition-colors" href="#"><span class="material-symbols-outlined text-[19px]">published_with_changes</span>Change Request</a></li>
+</ul>
+</div>
+<div>
+<p class="px-3 mb-2 text-[11px] font-bold tracking-wider text-tertiary uppercase">Operations</p>
+<ul class="space-y-1">
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium transition-colors" href="#"><span class="material-symbols-outlined text-[19px]">verified</span>Testing &amp; UAT</a></li>
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium transition-colors" href="#"><span class="material-symbols-outlined text-[19px]">build</span>Maintenance</a></li>
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium transition-colors" href="#"><span class="material-symbols-outlined text-[19px]">warning</span>Insiden</a></li>
+</ul>
+</div>
+</nav>
+</div>
+<!-- Bottom Navigation -->
+<div class="pt-4 mt-6 border-t border-surface-container-high space-y-1 text-sm">
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-tertiary hover:bg-surface-container-low hover:text-on-surface font-medium transition-colors" href="#"><span class="material-symbols-outlined text-[19px]">settings</span>Pengaturan</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-error hover:bg-error-container/40 font-medium transition-colors" href="#"><span class="material-symbols-outlined text-[19px]">logout</span>Keluar</a>
+</div>
+</aside>
+<!-- Column 2: Right Content Column (minmax(0, 1fr)) -->
+<div class="min-w-0 flex flex-col">
+<!-- Topbar -->
+<header class="bg-surface-container-lowest/95 backdrop-blur-sm border-b border-surface-container-high px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4 sticky top-0 z-30">
+<div class="flex items-center gap-3 min-w-0">
+<button class="lg:hidden p-2 rounded-xl text-on-surface hover:bg-surface-container-low" onclick="toggleMobileDrawer()" type="button">
+<span class="material-symbols-outlined text-xl">menu</span>
+</button>
+<div class="flex items-center gap-2 text-xs sm:text-sm text-tertiary truncate">
+<span class="font-medium">Project</span>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+<span class="font-bold text-on-surface">Demand &amp; Backlog</span>
+<span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-surface-container-low text-tertiary font-mono text-[11px]">/it/backlog</span>
+</div>
+</div>
+<div class="flex items-center gap-3 sm:gap-4 shrink-0">
+<!-- Quick Search -->
+<div class="relative hidden md:block w-64">
+<span class="material-symbols-outlined text-lg text-tertiary absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 text-sm bg-surface-container-low border border-surface-container-high rounded-full focus:outline-none focus:ring-2 focus:ring-primary/40 text-on-surface placeholder:text-tertiary" placeholder="Cari REQ, fitur, atau pemohon..." type="text"/>
+</div>
+<!-- Notifications -->
+<button aria-label="Notifikasi" class="relative p-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-xl">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span>
+</button>
+<!-- User Profile -->
+<div class="flex items-center gap-2.5 pl-2 border-l border-surface-container-high">
+<div class="w-8 h-8 rounded-full bg-inverse-surface text-primary-container flex items-center justify-center text-xs font-bold shrink-0">
+              BS
+            </div>
+<div class="hidden sm:block text-left leading-tight">
+<p class="text-xs font-bold text-on-surface">Budi Santoso</p>
+<p class="text-[11px] text-tertiary">IT Reviewer / IT Manager</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-[1600px] w-full mx-auto">
+<!-- 1. Page Header -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div class="space-y-1.5 max-w-3xl">
+<h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-on-surface">Demand &amp; Backlog</h1>
+<p class="text-sm text-tertiary leading-relaxed">
+              Evaluasi demand yang diterima untuk analisis, kelengkapan kebutuhan, persetujuan ruang lingkup (scope approval), dan kesiapan perencanaan — tanpa konversi otomatis ke tugas aktif atau proyek.
+            </p>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-surface-container-high text-xs font-semibold text-on-surface shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+              Pra-Komitmen &amp; Tata Kelola
+            </span>
+</div>
+</section>
+<!-- 2. Ringkasan Kompak (4 Kartu) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<div class="bg-surface-container-lowest rounded-[20px] p-5 border border-surface-container-high/70 shadow-sm flex items-center justify-between">
+<div>
+<p class="text-xs font-semibold text-tertiary">Demand Perlu Analisis</p>
+<p class="text-2xl font-extrabold text-on-surface mt-1">4 <span class="text-sm font-semibold text-tertiary">item</span></p>
+</div>
+<div class="w-11 h-11 rounded-2xl bg-surface-container-low flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-xl">analytics</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-[20px] p-5 border border-surface-container-high/70 shadow-sm flex items-center justify-between">
+<div>
+<p class="text-xs font-semibold text-tertiary">Menunggu Persetujuan Scope</p>
+<p class="text-2xl font-extrabold text-on-surface mt-1">2 <span class="text-sm font-semibold text-tertiary">item</span></p>
+</div>
+<div class="w-11 h-11 rounded-2xl bg-primary-container/40 flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-xl">approval</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-[20px] p-5 border border-surface-container-high/70 shadow-sm flex items-center justify-between">
+<div>
+<p class="text-xs font-semibold text-tertiary">Siap / Ready</p>
+<p class="text-2xl font-extrabold text-on-surface mt-1">1 <span class="text-sm font-semibold text-tertiary">item</span></p>
+</div>
+<div class="w-11 h-11 rounded-2xl bg-secondary-container/60 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-xl">task_alt</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-[20px] p-5 border border-surface-container-high/70 shadow-sm flex items-center justify-between">
+<div>
+<p class="text-xs font-semibold text-tertiary">Terblokir</p>
+<p class="text-2xl font-extrabold text-error mt-1">1 <span class="text-sm font-semibold text-tertiary">item</span></p>
+</div>
+<div class="w-11 h-11 rounded-2xl bg-error-container/60 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-xl">block</span>
+</div>
+</div>
+</section>
+<!-- 3. Tab & Filter -->
+<section class="bg-surface-container-lowest rounded-[20px] p-4 sm:p-5 border border-surface-container-high/70 shadow-sm space-y-4">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-surface-container-high pb-4">
+<!-- Tabs -->
+<div class="flex items-center gap-2">
+<button class="px-4 py-2 rounded-full text-sm font-bold bg-inverse-surface text-primary-container transition-colors" id="tab-demand" onclick="switchTab('demand')" type="button">
+                Demand
+              </button>
+<button class="px-4 py-2 rounded-full text-sm font-semibold bg-surface-container-low text-tertiary hover:text-on-surface transition-colors" id="tab-ready" onclick="switchTab('ready')" type="button">
+                Ready
+              </button>
+</div>
+<div class="text-xs text-tertiary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-secondary">info</span>
+<span>Tab <strong>Ready</strong> berisi demand terpisah yang seluruh persetujuan &amp; prasyaratnya telah selesai (bukan PRJ-025/R1).</span>
+</div>
+</div>
+<!-- Filter Row -->
+<div class="flex flex-wrap items-center gap-2">
+<span class="text-xs font-bold text-tertiary mr-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-base">filter_list</span>
+              Filter:
+            </span>
+<select class="text-xs font-medium bg-surface-container-low border border-surface-container-high rounded-full px-3 py-1.5 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30">
+<option>Prioritas: Semua</option>
+<option>Tinggi</option>
+<option>Sedang</option>
+<option>Rendah</option>
+</select>
+<select class="text-xs font-medium bg-surface-container-low border border-surface-container-high rounded-full px-3 py-1.5 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30">
+<option>Umur (Aging): Semua</option>
+<option>&lt; 3 hari</option>
+<option>3–7 hari</option>
+</select>
+<select class="text-xs font-medium bg-surface-container-low border border-surface-container-high rounded-full px-3 py-1.5 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30">
+<option>Aplikasi: Semua</option>
+<option>POS-CAB</option>
+<option>ERP Keuangan</option>
+<option>e-Faktur</option>
+</select>
+<select class="text-xs font-medium bg-surface-container-low border border-surface-container-high rounded-full px-3 py-1.5 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30">
+<option>Asal (Origin): Semua</option>
+<option>Permintaan Bisnis</option>
+<option>Regulasi</option>
+</select>
+<select class="text-xs font-medium bg-surface-container-low border border-surface-container-high rounded-full px-3 py-1.5 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30">
+<option>Tipe: Semua</option>
+<option>Fitur Baru</option>
+<option>Peningkatan</option>
+</select>
+<select class="text-xs font-medium bg-surface-container-low border border-surface-container-high rounded-full px-3 py-1.5 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30">
+<option>Gerbang (Gate): Semua</option>
+<option>Analisis</option>
+<option>Scope Sign-off</option>
+</select>
+<select class="text-xs font-medium bg-surface-container-low border border-surface-container-high rounded-full px-3 py-1.5 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30">
+<option>Pemilik (Owner): Semua</option>
+<option>Budi Santoso</option>
+<option>Rina Kusuma</option>
+</select>
+</div>
+</section>
+<!-- Main Workspace: Table (Left/Top) + Evaluation Panel (Right) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start" id="demand-view">
+<!-- 4. Daftar / Tabel Utama Demand (7 cols on xl) -->
+<div class="xl:col-span-7 space-y-4 min-w-0">
+<div class="bg-surface-container-lowest rounded-[20px] border border-surface-container-high/70 shadow-sm overflow-hidden">
+<div class="px-5 py-4 border-b border-surface-container-high flex items-center justify-between">
+<h2 class="text-base font-bold text-on-surface">Daftar Demand Masuk Analisis</h2>
+<span class="text-xs font-semibold text-tertiary">Menampilkan 3 item prioritas</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse text-xs">
+<thead>
+<tr class="bg-surface-container-low text-tertiary font-bold border-b border-surface-container-high">
+<th class="py-3 px-4">Item REQ / Fitur</th>
+<th class="py-3 px-3">Pemohon</th>
+<th class="py-3 px-3">Dampak Bisnis</th>
+<th class="py-3 px-3">Tgl Diterima Analisis</th>
+<th class="py-3 px-3">Umur</th>
+<th class="py-3 px-3">Reviewer</th>
+<th class="py-3 px-3">Celah Kesiapan (Readiness Gap)</th>
+<th class="py-3 px-3">Dependensi</th>
+<th class="py-3 px-4">Estimasi Kasar FE/BE</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high">
+<!-- Row 1 (TERPILIH / HIGHLIGHT) -->
+<tr class="cursor-pointer bg-primary-container/20 border-l-4 border-l-primary transition-colors" onclick="selectRow(this)">
+<td class="py-3.5 px-4 font-bold text-on-surface min-w-[200px]">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded bg-inverse-surface text-primary-container text-[10px] font-bold">TERPILIH</span>
+<span>REQ-1038 Item A</span>
+</div>
+<p class="font-semibold text-on-surface mt-1">Validasi Otomatis Kupon Member (POS-F12)</p>
+</td>
+<td class="py-3.5 px-3 text-on-surface font-medium whitespace-nowrap">Siti Rahmawati</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-bold text-[11px]">Tinggi</span>
+</td>
+<td class="py-3.5 px-3 text-tertiary whitespace-nowrap">22 Des 2026</td>
+<td class="py-3.5 px-3 font-semibold text-on-surface whitespace-nowrap">2 hari</td>
+<td class="py-3.5 px-3 text-on-surface whitespace-nowrap">Budi Santoso</td>
+<td class="py-3.5 px-3 text-on-surface-variant font-medium min-w-[150px]">Menunggu Scope Sign-off &amp; WBS</td>
+<td class="py-3.5 px-3 text-secondary font-semibold whitespace-nowrap">API Membership Pusat</td>
+<td class="py-3.5 px-4 text-on-surface min-w-[150px]">
+<span class="font-semibold">FE 12–16j, BE 16–24j</span>
+<span class="block text-[10px] text-tertiary">(belum committed)</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="cursor-pointer hover:bg-surface-container-low/70 transition-colors" onclick="selectRow(this)">
+<td class="py-3.5 px-4 font-bold text-on-surface min-w-[200px]">
+<span>REQ-1042 Item A</span>
+<p class="font-medium text-tertiary mt-1">Otomatisasi Rekonsiliasi Mutasi Bank Harian</p>
+</td>
+<td class="py-3.5 px-3 text-on-surface font-medium whitespace-nowrap">Andi Pratama</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container/50 text-on-primary-fixed font-bold text-[11px]">Sedang</span>
+</td>
+<td class="py-3.5 px-3 text-tertiary whitespace-nowrap">20 Des 2026</td>
+<td class="py-3.5 px-3 font-semibold text-on-surface whitespace-nowrap">4 hari</td>
+<td class="py-3.5 px-3 text-on-surface whitespace-nowrap">Rina Kusuma</td>
+<td class="py-3.5 px-3 text-on-surface-variant min-w-[150px]">Aturan bisnis &amp; dependensi bank</td>
+<td class="py-3.5 px-3 text-secondary font-semibold whitespace-nowrap">Gateway Mutasi Bank</td>
+<td class="py-3.5 px-4 text-tertiary italic whitespace-nowrap">Belum diketahui</td>
+</tr>
+<!-- Row 3 -->
+<tr class="cursor-pointer hover:bg-surface-container-low/70 transition-colors" onclick="selectRow(this)">
+<td class="py-3.5 px-4 font-bold text-on-surface min-w-[200px]">
+<span>REQ-1045 Item A</span>
+<p class="font-medium text-tertiary mt-1">Penyesuaian Format Faktur Pajak Elektronik 2027</p>
+</td>
+<td class="py-3.5 px-3 text-on-surface font-medium whitespace-nowrap">Dewi Lestari</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-bold text-[11px]">Tinggi</span>
+</td>
+<td class="py-3.5 px-3 text-tertiary whitespace-nowrap">19 Des 2026</td>
+<td class="py-3.5 px-3 font-semibold text-on-surface whitespace-nowrap">5 hari</td>
+<td class="py-3.5 px-3 text-on-surface whitespace-nowrap">Rina Kusuma</td>
+<td class="py-3.5 px-3 text-on-surface-variant min-w-[150px]">Menunggu Persetujuan Scope</td>
+<td class="py-3.5 px-3 text-secondary font-semibold whitespace-nowrap">Modul Pajak DJP</td>
+<td class="py-3.5 px-4 text-on-surface whitespace-nowrap font-semibold">FE 8–12j, BE 14–18j</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Governance Note -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 border border-surface-container-high/80 flex items-start gap-3 text-xs text-tertiary leading-relaxed">
+<span class="material-symbols-outlined text-lg text-secondary shrink-0 mt-0.5">gavel</span>
+<p>
+<strong class="text-on-surface">Catatan Tata Kelola:</strong> Permintaan Maintenance &amp; Darurat diarahkan ke antrean Operations melalui triase dan tidak masuk ke Development Ready secara diam-diam. Pemisahan tegas antara <em>Demand</em>, <em>Ready</em>, <em>Terjadwal/Committed</em>, dan <em>Pengembangan Aktif / Resource Lock</em>.
+              </p>
+</div>
+</div>
+<!-- 5. Panel Evaluasi Demand Terpilih (5 cols on xl) -->
+<aside class="xl:col-span-5 bg-surface-container-lowest rounded-[20px] border border-surface-container-high/70 shadow-sm p-5 sm:p-6 space-y-5">
+<!-- Header Panel -->
+<div class="space-y-2 border-b border-surface-container-high pb-4">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="text-xs font-extrabold tracking-wide text-secondary uppercase">Evaluasi Demand Terpilih</span>
+<!-- Status Badge: Kuning/Netral, BUKAN hijau Ready -->
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-fixed text-xs font-bold">
+<span class="w-2 h-2 rounded-full bg-on-primary-fixed"></span>
+                  Diterima untuk Analisis — BELUM READY
+                </span>
+</div>
+<h3 class="text-lg font-extrabold text-on-surface leading-snug">
+                REQ-1038 Item A: Validasi Otomatis Kupon Member
+              </h3>
+<p class="text-xs text-tertiary">
+                ID Kebutuhan: <span class="font-mono font-semibold text-on-surface">FR-POS-012-A</span>, <span class="font-mono font-semibold text-on-surface">FR-POS-012-B</span>
+</p>
+</div>
+<!-- Daftar Periksa Kelengkapan -->
+<div class="space-y-3">
+<h4 class="text-xs font-bold uppercase tracking-wider text-tertiary">Daftar Periksa Kelengkapan &amp; Kebutuhan</h4>
+<div class="grid grid-cols-1 gap-2.5 text-xs">
+<div class="p-3 rounded-xl bg-surface-container-low space-y-1">
+<div class="flex items-center justify-between font-bold text-on-surface">
+<span>Konsep &amp; Alur Proses</span>
+<span class="text-secondary font-bold">Lengkap</span>
+</div>
+<p class="text-tertiary">Scan QR → Cek API Membership Pusat → Potong Otomatis</p>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low space-y-1">
+<div class="font-bold text-on-surface">Aturan Bisnis</div>
+<p class="text-tertiary">1 kupon/transaksi/hari, tidak digabung promo bank.</p>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low space-y-1">
+<div class="font-bold text-on-surface">Ruang Lingkup (In / Out)</div>
+<p class="text-tertiary"><strong class="text-on-surface">In:</strong> Validasi kupon POS-CAB • <strong class="text-on-surface">Out:</strong> Poin loyalitas mitra eksternal</p>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low space-y-1">
+<div class="font-bold text-on-surface">Kriteria Penerimaan Awal &amp; Dampak</div>
+<p class="text-tertiary">&lt; 2 detik, pesan error jelas. Dampak: Nol selisih rekonsiliasi harian.</p>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<span class="font-bold text-on-surface block">Pemetaan Fitur Kanonik</span>
+<span class="text-tertiary">POS-F12 Validasi Kupon</span>
+</div>
+<div class="sm:text-right">
+<span class="font-bold text-on-surface block">Dependensi</span>
+<span class="text-error font-semibold">API Membership Pusat (menunggu konfirmasi endpoint)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Estimasi Beban Kerja -->
+<div class="p-4 rounded-2xl bg-surface-container-low border border-surface-container-high space-y-2">
+<div class="flex items-center justify-between">
+<h4 class="text-xs font-bold uppercase tracking-wider text-on-surface">Estimasi Beban Kerja</h4>
+<span class="text-[11px] font-semibold text-tertiary">1 Dev FE &amp; 1 Dev BE</span>
+</div>
+<div class="grid grid-cols-2 gap-3 pt-1">
+<div class="bg-surface-container-lowest p-2.5 rounded-xl border border-surface-container-high">
+<span class="text-[11px] text-tertiary block">Frontend (FE)</span>
+<span class="text-sm font-extrabold text-on-surface">12–16 jam</span>
+</div>
+<div class="bg-surface-container-lowest p-2.5 rounded-xl border border-surface-container-high">
+<span class="text-[11px] text-tertiary block">Backend (BE)</span>
+<span class="text-sm font-extrabold text-on-surface">16–24 jam</span>
+</div>
+</div>
+<p class="text-[11px] text-tertiary italic">Estimasi awal dengan ketidakpastian eksplisit, bukan jadwal committed.</p>
+</div>
+<!-- Persetujuan Versi Aktif (v2 Sign-offs) -->
+<div class="space-y-2.5">
+<div class="flex items-center justify-between">
+<h4 class="text-xs font-bold uppercase tracking-wider text-tertiary">Persetujuan Versi Aktif (v2)</h4>
+<a class="text-xs font-bold text-primary hover:underline flex items-center gap-1" href="#">
+                  S28 Persetujuan Saya
+                  <span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+</div>
+<div class="space-y-2 text-xs">
+<div class="flex items-center justify-between p-2.5 rounded-xl bg-surface-container-low">
+<div>
+<p class="font-bold text-on-surface">Business Owner</p>
+<p class="text-tertiary">Hendra Wijaya</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-highest text-on-surface font-semibold text-[11px]">Menunggu Persetujuan</span>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-xl bg-surface-container-low">
+<div>
+<p class="font-bold text-on-surface">IT Manager</p>
+<p class="text-tertiary">Budi Santoso</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-highest text-on-surface font-semibold text-[11px]">Menunggu Persetujuan</span>
+</div>
+</div>
+</div>
+<!-- Gerbang Kesiapan (Readiness Gate) -->
+<div class="p-4 rounded-2xl bg-inverse-surface text-inverse-on-surface space-y-2.5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-primary-container flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">lock</span>
+                  Gerbang Kesiapan (Readiness Gate)
+                </span>
+<span class="text-[11px] font-semibold text-inverse-on-surface/80">Terkunci</span>
+</div>
+<p class="text-xs text-inverse-on-surface/90 leading-relaxed">
+                Bukti yang masih kurang: <strong>Scope Sign-off v2</strong>, <strong>konfirmasi endpoint API Membership Pusat</strong>, dan <strong>WBS/estimasi final</strong>. Status Ready hijau terkunci hingga seluruh gerbang (Konsep, Kebutuhan, Scope, Persetujuan, WBS/Estimasi, Kapasitas/Dependensi) lulus.
+              </p>
+<div class="pt-1 flex items-center justify-between">
+<span class="text-[11px] text-primary-container font-semibold">Tindakan berikutnya: Lengkapi Sign-off v2</span>
+</div>
+</div>
+<!-- Riwayat Audit & Status (Read-only) -->
+<div class="space-y-2 pt-1 border-t border-surface-container-high">
+<h4 class="text-xs font-bold uppercase tracking-wider text-tertiary">Riwayat Audit &amp; Status (Read-only)</h4>
+<ul class="space-y-2 text-xs text-tertiary">
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-on-surface mt-1.5 shrink-0"></span>
+<span><strong class="text-on-surface">22 Des 2026:</strong> Budi Santoso menerima Item A untuk analisis.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary mt-1.5 shrink-0"></span>
+<span><strong class="text-on-surface">21 Des 2026:</strong> Siti Rahma mengunggah <span class="font-mono text-on-surface">alur-proses-kasir-v2.pdf</span>.</span>
+</li>
+</ul>
+</div>
+</aside>
+</div>
+<!-- Ready Tab View (Hidden by default) -->
+<div class="hidden bg-surface-container-lowest rounded-[20px] p-8 border border-surface-container-high/70 shadow-sm text-center space-y-3" id="ready-view">
+<div class="w-12 h-12 rounded-2xl bg-secondary-container/60 text-secondary flex items-center justify-center mx-auto">
+<span class="material-symbols-outlined text-2xl">task_alt</span>
+</div>
+<h3 class="text-lg font-extrabold text-on-surface">Antrean Ready (1 Item Terpisah)</h3>
+<p class="text-sm text-tertiary max-w-xl mx-auto">
+            Tab Ready berisi demand terpisah yang seluruh persetujuan &amp; prasyaratnya telah selesai (bukan PRJ-025/R1). Item di sini siap dijadwalkan pada siklus perencanaan berikutnya.
+          </p>
+</div>
+</main>
+</div>
+</div>
+<script>
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById('mobile-drawer');
+      const overlay = document.getElementById('mobile-drawer-overlay');
+      const isClosed = drawer.classList.contains('-translate-x-full');
+      if (isClosed) {
+        drawer.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function switchTab(tab) {
+      const demandTab = document.getElementById('tab-demand');
+      const readyTab = document.getElementById('tab-ready');
+      const demandView = document.getElementById('demand-view');
+      const readyView = document.getElementById('ready-view');
+
+      if (tab === 'demand') {
+        demandTab.className = 'px-4 py-2 rounded-full text-sm font-bold bg-inverse-surface text-primary-container transition-colors';
+        readyTab.className = 'px-4 py-2 rounded-full text-sm font-semibold bg-surface-container-low text-tertiary hover:text-on-surface transition-colors';
+        demandView.classList.remove('hidden');
+        readyView.classList.add('hidden');
+      } else {
+        readyTab.className = 'px-4 py-2 rounded-full text-sm font-bold bg-inverse-surface text-primary-container transition-colors';
+        demandTab.className = 'px-4 py-2 rounded-full text-sm font-semibold bg-surface-container-low text-tertiary hover:text-on-surface transition-colors';
+        readyView.classList.remove('hidden');
+        demandView.classList.add('hidden');
+      }
+    }
+
+    function selectRow(row) {
+      const rows = row.parentElement.querySelectorAll('tr');
+      rows.forEach(r => {
+        r.classList.remove('bg-primary-container/20', 'border-l-4', 'border-l-primary');
+        r.classList.add('hover:bg-surface-container-low/70');
+      });
+      row.classList.add('bg-primary-container/20', 'border-l-4', 'border-l-primary');
+      row.classList.remove('hover:bg-surface-container-low/70');
+    }
+  </script>
+</body></html>

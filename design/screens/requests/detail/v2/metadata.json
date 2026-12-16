@@ -1,0 +1,22 @@
+{
+  "screenKey": "S06",
+  "route": "/requests/[id]",
+  "version": "V2",
+  "status": "Draft",
+  "projectId": "8806546518692614361",
+  "screenId": "6d6be53b6c83448396894775ef45c00d",
+  "previousScreenId": "fd1302a39ddb4506a949476006bd6633",
+  "referenceScreenId": "970368a9a41e42de9e00593622582c27",
+  "designSystemId": "assets/4809880688079782755",
+  "htmlResource": "projects/8806546518692614361/files/29fb0a21517448ff8df38f0ad133128d",
+  "screenshotResource": "projects/8806546518692614361/files/3ca07f2d4f8d4fbab974907a708aed3b",
+  "files": {
+    "html": "request-detail-v2.html",
+    "screenshot": "request-detail-v2.png"
+  },
+  "reviewGaps": [
+    "Selected pending Item C shows a prior Perlu Revisi decision in recent activity, conflicting with current pending state without explained revision history.",
+    "Reviewer actions visually limited to pending item, but server permission/version gates unverified.",
+    "Related delivery sample must not imply scope approval, committed schedule, or active work."
+  ]
+}

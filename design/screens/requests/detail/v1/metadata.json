@@ -1,0 +1,32 @@
+﻿{
+  "screenKey": "S06",
+  "route": "/requests/[id]",
+  "batch": "02 — Request Management",
+  "version": "V1",
+  "status": "Draft",
+  "projectId": "8806546518692614361",
+  "screenId": "fd1302a39ddb4506a949476006bd6633",
+  "title": "Detail Permintaan — Draft V1",
+  "approvedVisualReference": {
+    "screenId": "970368a9a41e42de9e00593622582c27",
+    "designSystemBaseline": "design/DESIGN_SYSTEM.md v1.0"
+  },
+  "stitchDesignSystemId": "assets/4809880688079782755",
+  "screenResource": "projects/8806546518692614361/screens/fd1302a39ddb4506a949476006bd6633",
+  "deviceType": "DESKTOP",
+  "canvasWidth": "2560",
+  "canvasHeight": "3916",
+  "htmlResource": "projects/8806546518692614361/files/12509e457bee4a9fb6e969a6f4a5909f",
+  "screenshotResource": "projects/8806546518692614361/files/0c23d1b5fd0545a7b94fcd5741733be7",
+  "files": {
+    "html": "request-detail-v1.html",
+    "screenshot": "request-detail-v1.png"
+  },
+  "cssNote": "Stitch supplied HTML with embedded styles/Tailwind setup; no standalone CSS asset.",
+  "reviewGaps": [
+    "Data REQ-1038 berbeda dari S04; gunakan satu dataset sintetis konsisten saat review.",
+    "Keputusan item sudah dicatat tetapi tombol Catat keputusan item tetap tampil pada tiap item; izin dan state action perlu diverifikasi.",
+    "Footer mengklaim perilaku loading/empty/error/stale-version otomatis, padahal desain statis belum membuktikannya.",
+    "Ringkasan status dan delivery perlu memakai nilai terbitan server; HTML statis tidak membuktikan permission/approval guard."
+  ]
+}

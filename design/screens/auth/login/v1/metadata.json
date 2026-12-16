@@ -1,0 +1,32 @@
+﻿{
+  "screenKey": "S01",
+  "route": "/login",
+  "batch": "01 — Authentication",
+  "version": "V1",
+  "status": "Draft",
+  "projectId": "8806546518692614361",
+  "screenId": "0face9cd7a95443a9dad2a65b4b3936d",
+  "title": "Login — Draft V1",
+  "approvedVisualReference": {
+    "screenId": "970368a9a41e42de9e00593622582c27",
+    "title": "IT Dashboard V6",
+    "designSystemBaseline": "design/DESIGN_SYSTEM.md v1.0"
+  },
+  "stitchDesignSystemId": "assets/4809880688079782755",
+  "screenResource": "projects/8806546518692614361/screens/0face9cd7a95443a9dad2a65b4b3936d",
+  "deviceType": "DESKTOP",
+  "canvasWidth": "2560",
+  "canvasHeight": "2048",
+  "htmlResource": "projects/8806546518692614361/files/2efd4e3eef104eeabead42008c43e914",
+  "screenshotResource": "projects/8806546518692614361/files/ec25aa45247249d5bf8adc97622261d3",
+  "files": {
+    "html": "login-v1.html",
+    "screenshot": "login-v1.png"
+  },
+  "cssNote": "Stitch supplied HTML with Tailwind configuration and styles, not a standalone CSS file.",
+  "reviewNotes": [
+    "Local email/password only; no SSO, MFA, registration or password reset UI.",
+    "Screenshot shows a generic expired-session alert. Field validation, safe redirect, real session state and loading require implementation/review; HTML demo behavior is not production logic.",
+    "Authentication input, alert, split illustration and mobile behavior remain Proposed until approved."
+  ]
+}

@@ -1,0 +1,660 @@
+﻿<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Buat Permintaan — IT Project &amp; Request Management</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#b3d42a",
+            "inverse-on-surface": "#f0f0f2",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#536500",
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "surface-container-highest": "#e2e2e4",
+            "outline": "#757963",
+            "tertiary": "#5a5f5d",
+            "surface-container-low": "#f3f3f5",
+            "tertiary-fixed-dim": "#c3c8c4",
+            "on-secondary-fixed-variant": "#2d4c49",
+            "outline-variant": "#c5c9af",
+            "primary": "#536500",
+            "on-background": "#1a1c1d",
+            "on-tertiary-fixed-variant": "#434845",
+            "on-primary-fixed": "#171e00",
+            "surface-variant": "#e2e2e4",
+            "surface-dim": "#d9dadc",
+            "tertiary-fixed": "#dfe4e0",
+            "inverse-surface": "#2f3132",
+            "on-secondary": "#ffffff",
+            "inverse-primary": "#b3d42a",
+            "on-tertiary-fixed": "#181d1b",
+            "secondary-fixed": "#c7eae5",
+            "on-primary-fixed-variant": "#3e4c00",
+            "surface-container-high": "#e8e8ea",
+            "surface": "#f9f9fb",
+            "on-secondary-container": "#4a6a67",
+            "surface-container": "#eeeef0",
+            "on-surface": "#1a1c1d",
+            "on-error": "#ffffff",
+            "error": "#ba1a1a",
+            "on-tertiary": "#ffffff",
+            "primary-fixed": "#cef147",
+            "on-tertiary-container": "#676c6a",
+            "tertiary-container": "#eaefeb",
+            "primary-container": "#d9fc52",
+            "surface-bright": "#f9f9fb",
+            "secondary-container": "#c7eae5",
+            "secondary-fixed-dim": "#abcdc9",
+            "on-primary-container": "#5f7300",
+            "background": "#f9f9fb",
+            "on-secondary-fixed": "#00201e",
+            "on-surface-variant": "#454935",
+            "secondary": "#446461",
+            "error-container": "#ffdad6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body": ["Plus Jakarta Sans"],
+            "label": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    .icon-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-container selection:text-on-primary-fixed">
+<div class="flex min-h-screen w-full">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 z-40 bg-inverse-surface/40 backdrop-blur-xs hidden lg:hidden" id="mobile-backdrop" onclick="toggleMobileMenu()"></div>
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed inset-y-0 left-0 z-50 lg:sticky lg:top-0 flex flex-col h-screen w-64 shrink-0 px-3 py-4 bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline -translate-x-full lg:translate-x-0 transition-transform duration-200" id="sidebar">
+<!-- Brand Header -->
+<div class="flex items-center justify-between px-3 py-2 mb-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-inverse-surface flex items-center justify-center shrink-0">
+<span class="text-primary-container font-extrabold text-sm tracking-tight">IN</span>
+</div>
+<div>
+<div class="text-base font-bold text-on-surface dark:text-inverse-on-surface leading-tight">IT Nexus</div>
+<div class="text-xs text-on-surface-variant dark:text-inverse-on-surface/70">Enterprise Operations</div>
+</div>
+</div>
+<button aria-label="Tutup menu" class="lg:hidden p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container" onclick="toggleMobileMenu()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Navigasi Utama" class="flex-1 overflow-y-auto space-y-1 font-body text-sm text-on-surface dark:text-inverse-on-surface">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Workspace</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-primary-container/60 text-primary dark:text-inverse-primary font-semibold transition-colors duration-150" href="#">
+<span class="material-symbols-outlined icon-filled">inbox</span>
+<span>Permintaan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">lightbulb</span>
+<span>Demand</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">rocket_launch</span>
+<span>Delivery</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">verified</span>
+<span>Quality</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">dns</span>
+<span>Operations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">folder_managed</span>
+<span>Portfolio</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Registry</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<!-- Sidebar Footer Profile -->
+<div class="pt-4 mt-4 border-t border-outline-variant/60 px-2">
+<div class="flex items-center gap-3 p-2 rounded-xl bg-surface-container-lowest border border-outline-variant/40">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container font-bold text-xs flex items-center justify-center shrink-0">
+            BS
+          </div>
+<div class="min-w-0">
+<div class="text-xs font-semibold text-on-surface truncate">Budi Santoso</div>
+<div class="text-[11px] text-on-surface-variant truncate">IT Manager profile avatar</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Column -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar (Shared Component) -->
+<header class="sticky top-0 z-30 flex justify-between items-center w-full px-6 py-3 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline font-headline text-sm text-on-surface dark:text-inverse-on-surface">
+<div class="flex items-center gap-4">
+<button aria-label="Buka menu" class="lg:hidden p-2 -ml-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low" onclick="toggleMobileMenu()" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-lg font-semibold text-on-surface dark:text-inverse-on-surface tracking-tight hidden sm:inline">IT Project &amp; Request Management</span>
+<!-- Search Bar on Left -->
+<div class="relative hidden md:block ml-2">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="pl-9 pr-4 py-1.5 w-64 lg:w-72 rounded-full bg-surface-container-low border border-outline-variant/60 text-sm text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all" placeholder="Cari permintaan, proyek, atau aplikasi..." type="search"/>
+</div>
+</div>
+<!-- Navigation Links & Trailing Icon Actions -->
+<div class="flex items-center gap-5">
+<nav aria-label="Navigasi Sekunder" class="hidden md:flex items-center gap-5">
+<a class="text-primary dark:text-inverse-primary font-semibold border-b-2 border-primary dark:border-inverse-primary pb-1 transition-colors duration-150" href="#">Workspace</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface px-2 py-1 rounded-lg transition-colors duration-150" href="#">Overview</a>
+</nav>
+<div class="flex items-center gap-2">
+<button aria-label="Notifikasi" class="relative p-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container ring-2 ring-surface"></span>
+</button>
+<button aria-label="Bantuan" class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="flex items-center gap-2.5 pl-2 ml-1 border-l border-outline-variant/60">
+<div class="w-8 h-8 rounded-full bg-inverse-surface text-primary-container font-bold text-xs flex items-center justify-center" title="IT Manager profile avatar">
+                BS
+              </div>
+<span class="hidden sm:inline text-sm font-semibold text-on-surface">Budi Santoso</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace Canvas -->
+<main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-6xl w-full mx-auto space-y-6">
+<!-- Page Header -->
+<section class="space-y-4">
+<div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+<div class="space-y-1.5">
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs font-medium text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Permintaan</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-semibold">Buat Permintaan</span>
+</nav>
+<h1 class="text-2xl sm:text-3xl font-extrabold text-on-surface tracking-tight">Buat Permintaan</h1>
+<p class="text-sm text-on-surface-variant max-w-3xl leading-relaxed">
+                Simpan sebagai draf kapan saja untuk dilanjutkan nanti, atau kirim secara resmi setelah seluruh kolom wajib dan minimal satu item kebutuhan terisi.
+              </p>
+</div>
+<!-- Unsaved-change / draft-save status indicator pill -->
+<div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline-variant/70 shadow-sm shrink-0 self-start">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim animate-pulse"></span>
+<span class="text-xs font-semibold text-on-surface">Draf belum disimpan • Perubahan terbaru</span>
+</div>
+</div>
+<!-- 4-step UI grouping indicator (UI grouping only, not workflow states) -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+<a class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-lowest border border-primary/40 shadow-sm hover:border-primary transition-colors" href="#section-identitas">
+<span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-fixed font-bold text-xs flex items-center justify-center shrink-0">1</span>
+<span class="text-xs sm:text-sm font-bold text-on-surface truncate">Identitas &amp; asal</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/60 shadow-sm hover:border-primary/60 transition-colors" href="#section-latar-belakang">
+<span class="w-7 h-7 rounded-full bg-surface-container text-on-surface-variant font-bold text-xs flex items-center justify-center shrink-0">2</span>
+<span class="text-xs sm:text-sm font-semibold text-on-surface-variant truncate">Latar belakang &amp; konsep</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/60 shadow-sm hover:border-primary/60 transition-colors" href="#section-item-kebutuhan">
+<span class="w-7 h-7 rounded-full bg-surface-container text-on-surface-variant font-bold text-xs flex items-center justify-center shrink-0">3</span>
+<span class="text-xs sm:text-sm font-semibold text-on-surface-variant truncate">Item kebutuhan</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/60 shadow-sm hover:border-primary/60 transition-colors" href="#section-tinjau-kirim">
+<span class="w-7 h-7 rounded-full bg-surface-container text-on-surface-variant font-bold text-xs flex items-center justify-center shrink-0">4</span>
+<span class="text-xs sm:text-sm font-semibold text-on-surface-variant truncate">Tinjau &amp; kirim</span>
+</a>
+</div>
+</section>
+<!-- Form Container -->
+<form class="space-y-6" id="request-form" onsubmit="return false;">
+<!-- SECTION 1: Identitas & asal -->
+<section class="bg-surface-container-lowest rounded-2xl border border-outline-variant/50 shadow-sm p-6 space-y-6" id="section-identitas">
+<div class="flex items-center justify-between border-b border-outline-variant/40 pb-4">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-xl bg-primary-container text-on-primary-fixed font-bold text-sm flex items-center justify-center">1</span>
+<div>
+<h2 class="text-lg font-bold text-on-surface">Identitas &amp; asal</h2>
+<p class="text-xs text-on-surface-variant">Informasi dasar permintaan, aplikasi terkait, serta unit pemohon.</p>
+</div>
+</div>
+<span class="text-xs text-on-surface-variant"><span class="text-error font-bold">*</span> Wajib diisi untuk pengajuan</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Judul Permintaan -->
+<div class="md:col-span-2 space-y-1.5">
+<label class="block text-sm font-semibold text-on-surface" for="judul-permintaan">
+                  Judul Permintaan <span class="text-error">*</span>
+</label>
+<input class="w-full px-4 py-2.5 rounded-xl bg-surface-container-low/60 border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all" id="judul-permintaan" required="" type="text" value="Penambahan Validasi Diskon Member pada Kasir Cabang"/>
+</div>
+<!-- Jenis Permintaan -->
+<div class="md:col-span-2 space-y-2.5">
+<span class="block text-sm font-semibold text-on-surface">
+                  Jenis Permintaan <span class="text-error">*</span>
+</span>
+<div aria-label="Jenis Permintaan" class="inline-flex p-1 rounded-xl bg-surface-container border border-outline-variant/50" role="radiogroup">
+<button class="px-4 py-2 rounded-lg text-sm font-semibold bg-inverse-surface text-primary-container shadow-sm transition-all" id="btn-app-existing" onclick="setRequestType('existing')" type="button">
+                    Aplikasi yang Ada
+                  </button>
+<button class="px-4 py-2 rounded-lg text-sm font-semibold text-on-surface-variant hover:text-on-surface transition-all" id="btn-app-new" onclick="setRequestType('new')" type="button">
+                    Aplikasi Baru
+                  </button>
+</div>
+<p class="text-xs text-on-surface-variant">
+                  Catatan: Memilih <span class="font-semibold text-on-surface">"Aplikasi Baru"</span> akan meminta <span class="font-semibold">Nama Aplikasi Usulan</span> dan <span class="font-semibold">Pengguna Sasaran</span> tanpa memerlukan ID aplikasi yang sudah ada.
+                </p>
+<!-- Conditional: Aplikasi yang Ada -->
+<div class="pt-2" id="existing-app-fields">
+<label class="block text-sm font-semibold text-on-surface mb-1.5" for="pilih-aplikasi">
+                    Pilih Aplikasi Terotorisasi <span class="text-error">*</span>
+</label>
+<select class="w-full md:w-1/2 px-4 py-2.5 rounded-xl bg-surface-container-low/60 border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest" id="pilih-aplikasi">
+<option selected="" value="POS-CAB">Portal Kasir Cabang (POS-CAB)</option>
+<option value="ERP-FIN">Sistem Keuangan Terpadu (ERP-FIN)</option>
+<option value="CRM-MEM">Portal Membership Pusat (CRM-MEM)</option>
+</select>
+</div>
+<!-- Conditional: Aplikasi Baru (Hidden by default) -->
+<div class="hidden pt-2 grid grid-cols-1 md:grid-cols-2 gap-4" id="new-app-fields">
+<div>
+<label class="block text-sm font-semibold text-on-surface mb-1.5" for="nama-aplikasi-usulan">
+                      Nama Aplikasi Usulan <span class="text-error">*</span>
+</label>
+<input class="w-full px-4 py-2.5 rounded-xl bg-surface-container-low/60 border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest" id="nama-aplikasi-usulan" placeholder="Contoh: Aplikasi Audit Stok Gudang" type="text"/>
+</div>
+</div>
+</div>
+<!-- Departemen Pemohon -->
+<div class="space-y-1.5">
+<label class="block text-sm font-semibold text-on-surface" for="departemen-pemohon">
+                  Departemen Pemohon <span class="text-error">*</span>
+</label>
+<select class="w-full px-4 py-2.5 rounded-xl bg-surface-container-low/60 border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest" id="departemen-pemohon">
+<option selected="" value="Operasional Ritel">Operasional Ritel</option>
+<option value="Keuangan &amp; Akuntansi">Keuangan &amp; Akuntansi</option>
+<option value="Logistik &amp; Gudang">Logistik &amp; Gudang</option>
+</select>
+</div>
+<!-- Cabang / Departemen Asal (Multi-select chips) -->
+<div class="space-y-1.5">
+<span class="block text-sm font-semibold text-on-surface">Cabang / Departemen Asal</span>
+<div class="flex flex-wrap items-center gap-2 p-2 rounded-xl bg-surface-container-low/60 border border-outline-variant min-h-[44px]">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">
+                    Cabang Jakarta Selatan
+                    <button aria-label="Hapus Cabang Jakarta Selatan" class="hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">
+                    Cabang Bandung
+                    <button aria-label="Hapus Cabang Bandung" class="hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</span>
+<button class="text-xs font-semibold text-primary hover:underline px-2" type="button">+ Tambah cabang</button>
+</div>
+</div>
+<!-- Business Owner & Business PIC -->
+<div class="space-y-1.5">
+<label class="block text-sm font-semibold text-on-surface" for="business-owner">Business Owner</label>
+<input class="w-full px-4 py-2.5 rounded-xl bg-surface-container-low/60 border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest" id="business-owner" type="text" value="Rina Wijaya"/>
+</div>
+<div class="space-y-1.5">
+<label class="block text-sm font-semibold text-on-surface" for="business-pic">Business PIC</label>
+<input class="w-full px-4 py-2.5 rounded-xl bg-surface-container-low/60 border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest" id="business-pic" type="text" value="Budi Santoso"/>
+</div>
+<!-- Pengguna Sasaran -->
+<div class="space-y-1.5">
+<label class="block text-sm font-semibold text-on-surface" for="pengguna-sasaran">Pengguna Sasaran</label>
+<input class="w-full px-4 py-2.5 rounded-xl bg-surface-container-low/60 border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest" id="pengguna-sasaran" type="text" value="Kasir &amp; Supervisor Toko Cabang"/>
+</div>
+<!-- Tanggal Diharapkan -->
+<div class="space-y-1.5">
+<label class="block text-sm font-semibold text-on-surface" for="tanggal-diharapkan">
+                  Tanggal diharapkan — <span class="font-normal text-on-surface-variant">bukan komitmen jadwal</span>
+</label>
+<input class="w-full px-4 py-2.5 rounded-xl bg-surface-container-low/60 border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest" id="tanggal-diharapkan" type="date" value="2027-01-15"/>
+</div>
+<!-- Urgensi Pengguna & Alasan Urgensi -->
+<div class="space-y-1.5">
+<label class="block text-sm font-semibold text-on-surface" for="urgensi-pengguna">Urgensi Pengguna</label>
+<select class="w-full px-4 py-2.5 rounded-xl bg-surface-container-low/60 border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest" id="urgensi-pengguna">
+<option selected="" value="Tinggi">Tinggi</option>
+<option value="Sedang">Sedang</option>
+<option value="Rendah">Rendah</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="block text-sm font-semibold text-on-surface" for="alasan-urgensi">Alasan Urgensi</label>
+<input class="w-full px-4 py-2.5 rounded-xl bg-surface-container-low/60 border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest" id="alasan-urgensi" type="text" value="Mengurangi selisih rekonsiliasi diskon member pada penutupan kasir harian."/>
+</div>
+</div>
+</section>
+<!-- SECTION 2: Latar belakang & konsep -->
+<section class="bg-surface-container-lowest rounded-2xl border border-outline-variant/50 shadow-sm p-6 space-y-6" id="section-latar-belakang">
+<div class="flex items-center gap-3 border-b border-outline-variant/40 pb-4">
+<span class="w-8 h-8 rounded-xl bg-surface-container text-on-surface font-bold text-sm flex items-center justify-center">2</span>
+<div>
+<h2 class="text-lg font-bold text-on-surface">Latar belakang &amp; konsep</h2>
+<p class="text-xs text-on-surface-variant">Jelaskan kebutuhan bisnis dengan bahasa sederhana agar mudah dipahami tim peninjau.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Masalah Bisnis (Required) -->
+<div class="md:col-span-2 space-y-1.5">
+<label class="block text-sm font-semibold text-on-surface" for="masalah-bisnis">
+                  Masalah Bisnis <span class="text-error">*</span>
+</label>
+<p class="text-xs text-on-surface-variant">Apa kendala utama yang terjadi saat ini dan siapa yang terdampak?</p>
+<textarea class="w-full px-4 py-2.5 rounded-xl bg-surface-container-low/60 border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest" id="masalah-bisnis" required="" rows="3">Saat ini kasir memasukkan kode diskon member secara manual tanpa validasi status keanggotaan aktif, sehingga sering terjadi penggunaan kupon kedaluwarsa yang memicu selisih laporan harian.</textarea>
+</div>
+<!-- Proses Saat Ini -->
+<div class="space-y-1.5">
+<label class="block text-sm font-semibold text-on-surface" for="proses-saat-ini">Proses Saat Ini</label>
+<textarea class="w-full px-4 py-2.5 rounded-xl bg-surface-container-low/60 border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest" id="proses-saat-ini" rows="3">Kasir menanyakan nomor member, lalu memilih nominal diskon secara manual pada layar POS tanpa pengecekan otomatis ke server pusat.</textarea>
+</div>
+<!-- Tujuan / Manfaat -->
+<div class="space-y-1.5">
+<label class="block text-sm font-semibold text-on-surface" for="tujuan-manfaat">Tujuan / Manfaat</label>
+<textarea class="w-full px-4 py-2.5 rounded-xl bg-surface-container-low/60 border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest" id="tujuan-manfaat" rows="3">Memastikan hanya member aktif yang berhak menerima potongan harga dan mempercepat proses antrean kasir hingga 20%.</textarea>
+</div>
+<!-- Konsep / Alur Bisnis -->
+<div class="space-y-1.5">
+<label class="block text-sm font-semibold text-on-surface" for="konsep-alur">Konsep / Alur Bisnis</label>
+<textarea class="w-full px-4 py-2.5 rounded-xl bg-surface-container-low/60 border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest" id="konsep-alur" rows="3">Kasir memindai QR member -&gt; sistem POS memanggil API Membership Pusat -&gt; diskon otomatis diterapkan jika status aktif.</textarea>
+</div>
+<!-- Aturan Bisnis (Required - intentionally empty to match readiness checklist) -->
+<div class="space-y-1.5">
+<label class="block text-sm font-semibold text-on-surface" for="aturan-bisnis">
+                  Aturan Bisnis <span class="text-error">*</span>
+</label>
+<textarea class="w-full px-4 py-2.5 rounded-xl bg-error-container/20 border border-error text-sm text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-error focus:bg-surface-container-lowest" id="aturan-bisnis" placeholder="Tuliskan batasan atau syarat khusus (misal: kupon tidak dapat digabung dengan promo bank)..." rows="3"></textarea>
+<p class="text-xs font-medium text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">error</span>
+                  Wajib diisi sebelum mengirim permintaan.
+                </p>
+</div>
+<!-- Hasil Keseluruhan yang Diharapkan -->
+<div class="md:col-span-2 space-y-1.5">
+<label class="block text-sm font-semibold text-on-surface" for="hasil-diharapkan">Hasil Keseluruhan yang Diharapkan</label>
+<input class="w-full px-4 py-2.5 rounded-xl bg-surface-container-low/60 border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest" id="hasil-diharapkan" type="text" value="Nol selisih diskon member pada laporan tutup kasir di seluruh cabang."/>
+</div>
+<!-- Lampiran Pendukung -->
+<div class="md:col-span-2 space-y-3 pt-2">
+<label class="block text-sm font-semibold text-on-surface">Lampiran Pendukung</label>
+<div class="border-2 border-dashed border-outline-variant rounded-2xl p-6 bg-surface-container-low/40 text-center hover:border-primary/60 transition-colors">
+<span class="material-symbols-outlined text-3xl text-secondary mb-2">cloud_upload</span>
+<p class="text-sm font-semibold text-on-surface">Seret &amp; lepas file ke sini, atau <button class="text-primary underline hover:text-on-primary-container" type="button">pilih file</button></p>
+<p class="text-xs text-on-surface-variant mt-1">Format didukung: PDF, DOCX, XLSX, PNG (Maks. 10 MB per file)</p>
+</div>
+<!-- File List with Status -->
+<div class="space-y-2">
+<!-- Uploaded File -->
+<div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-secondary-container/40 border border-secondary/20">
+<div class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-secondary">description</span>
+<div class="min-w-0">
+<p class="text-sm font-semibold text-on-surface truncate">alur-proses-kasir-v1.pdf • <span class="text-secondary">Terunggah</span></p>
+</div>
+</div>
+<button aria-label="Hapus lampiran alur-proses-kasir-v1.pdf" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-lowest" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<!-- Error Attachment State -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-error-container/40 border border-error/40" id="attachment-error">
+<div class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-error">warning</span>
+<div class="min-w-0">
+<p class="text-sm font-semibold text-on-error-container truncate">lampiran-besar.xlsx • Gagal: Ukuran file melebihi batas 10 MB</p>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="px-3 py-1 rounded-lg bg-surface-container-lowest text-xs font-semibold text-on-surface border border-outline-variant hover:bg-surface-container" type="button">Coba lagi</button>
+<button class="px-3 py-1 rounded-lg text-xs font-semibold text-error hover:bg-error-container/60" type="button">Hapus</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: Item kebutuhan -->
+<section class="bg-surface-container-lowest rounded-2xl border border-outline-variant/50 shadow-sm p-6 space-y-5" id="section-item-kebutuhan">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-outline-variant/40 pb-4">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-xl bg-surface-container text-on-surface font-bold text-sm flex items-center justify-center">3</span>
+<div>
+<h2 class="text-lg font-bold text-on-surface">Item kebutuhan</h2>
+<p class="text-xs text-on-surface-variant">Draf boleh belum lengkap atau kosong, namun pengajuan resmi memerlukan minimal satu item kebutuhan yang valid.</p>
+</div>
+</div>
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary-container text-on-primary-fixed font-bold text-xs hover:bg-primary-fixed transition-colors shrink-0 self-start sm:self-auto" onclick="addRequestItem()" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                + Tambah item
+              </button>
+</div>
+<!-- Repeatable Items Container -->
+<div class="space-y-4" id="items-container">
+<!-- Item #1 -->
+<div class="rounded-2xl border border-outline-variant/70 bg-surface-container-low/40 p-5 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="px-2.5 py-1 rounded-full bg-inverse-surface text-primary-container text-xs font-bold">Item #1</span>
+<h3 class="text-sm font-bold text-on-surface">Validasi Otomatis Kupon Member</h3>
+</div>
+<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container">Prioritas: Tinggi</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="md:col-span-2 space-y-1">
+<label class="block text-xs font-semibold text-on-surface">Judul Item</label>
+<input class="w-full px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" type="text" value="Validasi Otomatis Kupon Member"/>
+</div>
+<div class="space-y-1">
+<label class="block text-xs font-semibold text-on-surface">Masalah / Tujuan Spesifik</label>
+<textarea class="w-full px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" rows="2">Mencegah penggunaan kupon member yang sudah kedaluwarsa di kasir.</textarea>
+</div>
+<div class="space-y-1">
+<label class="block text-xs font-semibold text-on-surface">Alur yang Diharapkan</label>
+<textarea class="w-full px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" rows="2">Scan QR -&gt; cek API -&gt; tampilkan status valid/tidak valid beserta nominal diskon.</textarea>
+</div>
+<div class="space-y-1">
+<label class="block text-xs font-semibold text-on-surface">Aturan Bisnis Relevan</label>
+<input class="w-full px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" type="text" value="1 kupon hanya berlaku untuk 1 transaksi per hari."/>
+</div>
+<div class="space-y-1">
+<label class="block text-xs font-semibold text-on-surface">Output yang Diharapkan</label>
+<input class="w-full px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" type="text" value="Potongan harga otomatis terhitung pada struk belanja."/>
+</div>
+<div class="md:col-span-2 space-y-1">
+<label class="block text-xs font-semibold text-on-surface">Kriteria Penerimaan Awal (Initial Acceptance Criteria)</label>
+<input class="w-full px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" type="text" value="Kupon tidak aktif ditolak dengan pesan error jelas dalam waktu &lt; 2 detik."/>
+</div>
+<div class="space-y-1">
+<label class="block text-xs font-semibold text-on-surface">Prioritas Pengguna</label>
+<select class="w-full px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary">
+<option selected="" value="Tinggi">Tinggi</option>
+<option value="Sedang">Sedang</option>
+<option value="Rendah">Rendah</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="block text-xs font-semibold text-on-surface">Dependensi yang Diketahui</label>
+<input class="w-full px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" type="text" value="API Membership Pusat"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: Tinjau & kirim -->
+<section class="rounded-2xl bg-inverse-surface text-inverse-on-surface p-6 space-y-5 shadow-sm" id="section-tinjau-kirim">
+<div class="flex items-center justify-between border-b border-outline/30 pb-4">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-xl bg-primary-container text-on-primary-fixed font-bold text-sm flex items-center justify-center">4</span>
+<div>
+<h2 class="text-lg font-bold text-inverse-on-surface">Tinjau &amp; kirim</h2>
+<p class="text-xs text-inverse-on-surface/70">Periksa kesiapan pengajuan sebelum mengirim permintaan secara resmi.</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-error-container text-on-error-container text-xs font-bold">Belum siap dikirim</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+<!-- Missing Required Fields / Error Summary -->
+<div class="rounded-xl bg-surface-container-lowest/10 border border-outline/30 p-4 space-y-3">
+<h3 class="text-sm font-bold text-primary-container flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">fact_check</span>
+                  Ringkasan Kesiapan Pengajuan
+                </h3>
+<ul class="space-y-2 text-xs">
+<li>
+<a class="flex items-center gap-2 text-error-container hover:underline" href="#aturan-bisnis">
+<span class="material-symbols-outlined text-[16px]">error</span>
+<span>1 kolom wajib belum diisi: <strong>Aturan Bisnis</strong></span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-2 text-error-container hover:underline" href="#attachment-error">
+<span class="material-symbols-outlined text-[16px]">error</span>
+<span>1 lampiran gagal diunggah (<strong>lampiran-besar.xlsx</strong>)</span>
+</a>
+</li>
+<li class="flex items-center gap-2 text-secondary-container">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Minimal 1 item kebutuhan valid terpenuhi (Item #1)</span>
+</li>
+</ul>
+</div>
+<!-- Approval Route & Notice -->
+<div class="rounded-xl bg-surface-container-lowest/10 border border-outline/30 p-4 space-y-3">
+<h3 class="text-sm font-bold text-secondary-container flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">account_tree</span>
+                  Pratinjau Rute Persetujuan
+                </h3>
+<p class="text-xs text-inverse-on-surface/90 font-medium">
+                  Rute persetujuan mengikuti departemen dan jenis permintaan
+                </p>
+<p class="text-xs text-inverse-on-surface/70 leading-relaxed border-t border-outline/30 pt-2.5">
+                  Pengajuan hanya diproses setelah validasi server dan persetujuan departemen yang diperlukan; pengajuan ini <strong>TIDAK</strong> otomatis membuat proyek atau mengikat tanggal pengiriman.
+                </p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-2">
+<button class="px-5 py-2.5 rounded-xl bg-surface-container-lowest/15 text-inverse-on-surface font-semibold text-sm hover:bg-surface-container-lowest/25 transition-colors" type="button">
+                Simpan draf
+              </button>
+<button class="px-6 py-2.5 rounded-xl bg-primary-container/40 text-inverse-on-surface/50 font-bold text-sm cursor-not-allowed flex items-center justify-center gap-2" disabled="" title="Lengkapi kolom wajib dan perbaiki lampiran terlebih dahulu" type="button">
+<span>Kirim permintaan</span>
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</section>
+</form>
+</main>
+</div>
+</div>
+<script>
+    function toggleMobileMenu() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function setRequestType(type) {
+      const btnExisting = document.getElementById('btn-app-existing');
+      const btnNew = document.getElementById('btn-app-new');
+      const existingFields = document.getElementById('existing-app-fields');
+      const newFields = document.getElementById('new-app-fields');
+
+      if (type === 'existing') {
+        btnExisting.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-inverse-surface text-primary-container shadow-sm transition-all';
+        btnNew.className = 'px-4 py-2 rounded-lg text-sm font-semibold text-on-surface-variant hover:text-on-surface transition-all';
+        existingFields.classList.remove('hidden');
+        newFields.classList.add('hidden');
+      } else {
+        btnNew.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-inverse-surface text-primary-container shadow-sm transition-all';
+        btnExisting.className = 'px-4 py-2 rounded-lg text-sm font-semibold text-on-surface-variant hover:text-on-surface transition-all';
+        newFields.classList.remove('hidden');
+        existingFields.classList.add('hidden');
+      }
+    }
+
+    let itemCount = 1;
+    function addRequestItem() {
+      itemCount++;
+      const container = document.getElementById('items-container');
+      const newItem = document.createElement('div');
+      newItem.className = 'rounded-2xl border border-outline-variant/70 bg-surface-container-low/40 p-5 space-y-4';
+      newItem.innerHTML = `
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-full bg-inverse-surface text-primary-container text-xs font-bold">Item #${itemCount}</span>
+            <h3 class="text-sm font-bold text-on-surface">Item Kebutuhan Baru</h3>
+          </div>
+          <button type="button" onclick="this.closest('.rounded-2xl').remove()" class="text-xs font-semibold text-error hover:underline">Hapus draf item</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="md:col-span-2 space-y-1">
+            <label class="block text-xs font-semibold text-on-surface">Judul Item</label>
+            <input type="text" placeholder="Masukkan judul item kebutuhan..." class="w-full px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary">
+          </div>
+          <div class="space-y-1">
+            <label class="block text-xs font-semibold text-on-surface">Masalah / Tujuan Spesifik</label>
+            <textarea rows="2" placeholder="Jelaskan tujuan spesifik item ini..." class="w-full px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+          </div>
+          <div class="space-y-1">
+            <label class="block text-xs font-semibold text-on-surface">Alur yang Diharapkan</label>
+            <textarea rows="2" placeholder="Jelaskan alur penggunaan yang diharapkan..." class="w-full px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+          </div>
+        </div>
+      `;
+      container.appendChild(newItem);
+    }
+  </script>
+</body></html>
