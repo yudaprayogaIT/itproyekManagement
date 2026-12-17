@@ -2,8 +2,10 @@
 
 ## Project Structure
 
-- `frontend/`: Next.js frontend application.
-- `backend/`: Next.js REST API backend.
+- `src/app/`: Fullstack Next.js App Router pages and future `/api/v1` Route Handlers.
+- `src/server/`: Future server-only domain modules, database access, and security.
+- `data_dummy/`: Development-only synthetic fixtures.
+- `prisma/`: Future PostgreSQL schema and migrations.
 - `docs/phase-1/`: Product requirements and business rules.
 - `docs/phase-2/`: Design and technical specification.
 - `docs/phase-3/`: Implementation specification.
@@ -21,7 +23,7 @@ Do not change existing business rules without explicit approval.
 
 ## Current Development Phase
 
-The project is in frontend implementation. Tahap 4D.1 implements the Request Management foundation and S04 list. Login S01 V1 and Dashboard S02 V6 remain approved visual baselines. S04 V2 remains Draft until user review.
+Tahap 4D.0 consolidates the completed frontend foundation into one fullstack Next.js application at the repository root. Tahap 4D.1 implements the Request Management foundation and S04 list. Login S01 V1 and Dashboard S02 V6 remain approved visual baselines. S04 V2 remains Draft until user review.
 
 Use Google Stitch Skills and Stitch MCP only for explicitly requested UI/UX design tasks. Do not use Stitch for frontend foundation work.
 
@@ -48,21 +50,27 @@ Implement only the frontend scope explicitly requested for each stage. Do not im
 - TanStack Query.
 - Reusable components.
 - Separate mock JSON data from UI components.
-- Keep synthetic fixture data in `frontend/data_dummy/`; read it through the frontend data access boundary in development mode only.
+- Keep synthetic fixture data in `data_dummy/`; read it through the data access boundary in development mode only.
 - Use one AppShell and shared route configuration for workspace pages.
 - Preview authentication is development-only. Production identity, session and authorization must be provided by the backend; do not ship a production bypass.
-- Request preview data belongs in one shared fixture and flows through `frontend/src/lib/data-access.ts`. Keep administrative state, item decision, and delivery summary separate.
+- Request preview data belongs in one shared fixture and flows through `src/lib/data-access.ts`. Keep administrative state, item decision, and delivery summary separate.
 - Frontend must communicate with backend through REST API.
 - Frontend must never access PostgreSQL directly.
 
 ## Backend Rules
 
-- Next.js Route Handlers.
+- Next.js Route Handlers under `src/app/api/v1/` in the same application. Keep `/api/v1` usable by mobile and external integrations.
 - TypeScript.
 - PostgreSQL and Prisma.
 - Modular monolith architecture.
+- Put future domain logic in `src/server/modules/`, database access in `src/server/database/`, security in `src/server/security/`, and Prisma schema and migrations in `prisma/`. Create directories only when needed.
+- Keep server-only modules out of client bundles. Frontend data access must use REST APIs for backend data.
 - Business logic must not be placed directly inside route handlers.
 - Authorization and workflow validation must be enforced on the backend.
+
+## Next.js Version Guidance
+
+- Before changing Next.js APIs or conventions, read the relevant guide in `node_modules/next/dist/docs/` for the installed version and heed upgrade reminders emitted by the CLI.
 
 ## Token Efficiency
 
@@ -73,3 +81,21 @@ Implement only the frontend scope explicitly requested for each stage. Do not im
 - Do not implement unapproved designs.
 - Reuse approved design tokens and existing components.
 - Stop after completing the explicitly requested scope.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

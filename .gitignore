@@ -29,3 +29,8 @@ Thumbs.db
 # Local credentials
 *.pem
 *.key
+
+# TypeScript and local tooling
+*.tsbuildinfo
+next-env.d.ts
+.vercel/

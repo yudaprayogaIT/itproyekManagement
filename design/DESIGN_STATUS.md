@@ -1,4 +1,4 @@
-﻿# Design Status
+# Design Status
 
 Baseline visual: **IT Dashboard V6 Approved**, **S01 Login V1 Approved**, dan **DESIGN_SYSTEM.md Baseline v1.0**. Project Stitch: `8806546518692614361`. Approval pengguna berlaku untuk referensi visual; gap kesesuaian produk tetap tercatat. S02 Dashboard V6 Approved; S04–S06 Request Management Draft V2; S07–S08 Draft V1. Halaman lain belum didesain.
 
@@ -155,5 +155,5 @@ Semua komponen Batch 03 yang baru tetap **Proposed** di `DESIGN_SYSTEM.md`. Tida
 | Perbaikan gap V6 | Hari contoh dikoreksi ke Selasa; trial 14 hari kerja dari kalender fixture dengan deadline absolut; acceptance/release/closure eksplisit; baseline awal, committed, forecast terpisah; PRJ-025/R1 tidak diberi status Ready; resource lock terpisah dari utilisasi. | Kalender kerja, deadline, gate, lock, kapasitas, dan status otoritatif harus dihitung/divalidasi backend. Filter periode/tim hanya mencakup satu snapshot fixture. |
 | Verifikasi | TypeScript, lint, build production lulus. HTTP `/dashboard` 200. Chrome CDP: desktop 1440px sidebar 256px dan main mulai x=256; collapse 78px; mobile 360px `scrollWidth=360`, drawer tertutup di x=-280 dan dapat dibuka/ditutup dengan Escape; dark background berubah; tidak ada browser error. | Pemeriksaan browser adalah visual/layout desktop dan mobile pada fixture ini, belum pengujian end-to-end atau lint aksesibilitas otomatis. |
 
-Struktur, cara menjalankan, mekanisme fixture development-only, rencana integrasi REST, deviasi visual, dan batasan diuraikan di `frontend/README.md`. V6 Stitch HTML tidak disalin menjadi halaman statis; implementasi memakai komponen React yang dapat dipakai ulang. Tidak ada implementasi Login, Request Management, atau business logic backend pada tahap ini.
+Struktur, cara menjalankan, mekanisme fixture development-only, rencana integrasi REST, deviasi visual, dan batasan diuraikan di `README.md`. V6 Stitch HTML tidak disalin menjadi halaman statis; implementasi memakai komponen React yang dapat dipakai ulang. Tidak ada implementasi Login, Request Management, atau business logic backend pada tahap ini.
 

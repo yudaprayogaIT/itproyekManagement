@@ -1,6 +1,6 @@
 # 15 — REST API Specification
 
-API served by `backend/` Next.js Node Route Handlers at `/api/v1`. Frontend consumes REST only. This is design-level contract (not generated executable OpenAPI); implement OpenAPI 3.1 and schema validation before coding integrations. Paths below relative to `/api/v1`. `:id` denotes UUID path parameter (Next folder `[id]`). FR references numeric to Tahap 1 v1.1. All endpoints default deny; role and scope according to 06, security 16. No public anonymous business data. Read DTO different per permission. Mutations use explicit commands, not `PATCH status`.
+API served by fullstack Next.js Node Route Handlers in `src/app/api/v1/`. Frontend consumes REST only. This is design-level contract (not generated executable OpenAPI); implement OpenAPI 3.1 and schema validation before coding integrations. Paths below relative to `/api/v1`. `:id` denotes UUID path parameter (Next folder `[id]`). FR references numeric to Tahap 1 v1.1. All endpoints default deny; role and scope according to 06, security 16. No public anonymous business data. Read DTO different per permission. Mutations use explicit commands, not `PATCH status`.
 
 ## 1. Conventions
 
