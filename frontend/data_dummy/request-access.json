@@ -1,0 +1,6 @@
+{
+  "user_id": "demo-it-manager",
+  "department_ids": ["dept-ops", "dept-fin"],
+  "can_view_department": true,
+  "can_create_draft": false
+}

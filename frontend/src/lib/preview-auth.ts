@@ -1,5 +1,6 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { io } from "next/cache";
 import { getPreviewUserById } from "@/lib/data-access";
 
 const cookieName = "itpm_preview_session";
@@ -32,6 +33,7 @@ export async function readPreviewSession() {
   try {
     const session = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as { userId?: string; expiresAt?: number };
     if (typeof session.userId !== "string" || typeof session.expiresAt !== "number") return { user: null, expired: false };
+    await io();
     if (session.expiresAt <= Date.now()) return { user: null, expired: true };
     return { user: await getPreviewUserById(session.userId), expired: false };
   } catch {
@@ -54,7 +56,7 @@ export function safeWorkspaceRedirect(value?: string) {
   if (!value || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) return "/dashboard";
   try {
     const parsed = new URL(value, "http://itpm.preview");
-    return parsed.origin === "http://itpm.preview" && parsed.pathname === "/dashboard" ? `${parsed.pathname}${parsed.search}` : "/dashboard";
+    return parsed.origin === "http://itpm.preview" && ["/dashboard", "/requests"].includes(parsed.pathname) ? `${parsed.pathname}${parsed.search}` : "/dashboard";
   } catch {
     return "/dashboard";
   }

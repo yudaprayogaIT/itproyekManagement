@@ -1,0 +1,403 @@
+{
+  "catalog": {
+    "people": {
+      "p-siti": "Jaka Sembungwati",
+      "p-rina": "Rina Prasetyo",
+      "p-doni": "Doni Saputra"
+    },
+    "departments": { "dept-ops": "Operasional Cabang", "dept-fin": "Keuangan" },
+    "branches": {
+      "branch-jkt": "Cabang Jakarta Selatan",
+      "branch-bdg": "Cabang Bandung"
+    },
+    "applications": {
+      "app-pos": "POS Kasir Cabang (POS-CAB)",
+      "app-portal": "Portal Layanan",
+      "app-fin": "Portal Keuangan"
+    }
+  },
+  "requests": [
+    {
+      "id": "00000000-0000-4000-8000-000000001052",
+      "code": "REQ-1052",
+      "type": "EXISTING_APPLICATION",
+      "title": "Penambahan Modul Rekonsiliasi Kasir Harian",
+      "application_id": "app-pos",
+      "proposed_application_name": null,
+      "submitted_by": "demo-it-manager",
+      "requesting_department_id": "dept-ops",
+      "origins": [{ "branch_id": "branch-jkt", "department_id": "dept-ops" }],
+      "state": "DRAFT",
+      "row_version": 1,
+      "current_version_id": "10000000-0000-4000-8000-000000001052",
+      "current_version": {
+        "id": "10000000-0000-4000-8000-000000001052",
+        "version_no": 1,
+        "submitted_at": null,
+        "updated_at": "2026-12-22T09:00:00+07:00",
+        "items": [],
+        "approvals": []
+      },
+      "delivery_summary": { "state": "NOT_PLANNED", "committed_date": null }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000001051",
+      "code": "REQ-1051",
+      "type": "EXISTING_APPLICATION",
+      "title": "Penyederhanaan Alur Persetujuan Diskon",
+      "application_id": "app-pos",
+      "proposed_application_name": null,
+      "submitted_by": "demo-it-manager",
+      "requesting_department_id": "dept-ops",
+      "origins": [{ "branch_id": "branch-jkt", "department_id": "dept-ops" }],
+      "state": "DEPT_APPROVAL",
+      "row_version": 2,
+      "current_version_id": "10000000-0000-4000-8000-000000001051",
+      "current_version": {
+        "id": "10000000-0000-4000-8000-000000001051",
+        "version_no": 1,
+        "submitted_at": "2026-12-21T14:10:00+07:00",
+        "updated_at": "2026-12-21T14:10:00+07:00",
+        "items": [
+          {
+            "id": "20000000-0000-4000-8000-000000001051",
+            "item_version_id": "30000000-0000-4000-8000-000000001051",
+            "title": "Alur persetujuan diskon cabang",
+            "decision": "PENDING"
+          }
+        ],
+        "approvals": [
+          {
+            "target_type": "REQUEST_VERSION",
+            "target_version_id": "10000000-0000-4000-8000-000000001051",
+            "state": "PENDING",
+            "decided_at": null
+          }
+        ]
+      },
+      "delivery_summary": { "state": "NOT_PLANNED", "committed_date": null }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000001049",
+      "code": "REQ-1049",
+      "type": "EXISTING_APPLICATION",
+      "title": "Ringkasan Antrian Layanan Cabang",
+      "application_id": "app-portal",
+      "proposed_application_name": null,
+      "submitted_by": "demo-it-manager",
+      "requesting_department_id": "dept-ops",
+      "origins": [{ "branch_id": "branch-bdg", "department_id": "dept-ops" }],
+      "state": "REVIEW",
+      "row_version": 3,
+      "current_version_id": "10000000-0000-4000-8000-000000001049",
+      "current_version": {
+        "id": "10000000-0000-4000-8000-000000001049",
+        "version_no": 1,
+        "submitted_at": "2026-12-19T08:30:00+07:00",
+        "updated_at": "2026-12-22T08:20:00+07:00",
+        "items": [
+          {
+            "id": "20000000-0000-4000-8000-000000001049",
+            "item_version_id": "30000000-0000-4000-8000-000000001049",
+            "title": "Ringkasan antrian per loket",
+            "decision": "UNDER_REVIEW"
+          }
+        ],
+        "approvals": []
+      },
+      "delivery_summary": { "state": "NOT_PLANNED", "committed_date": null }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000001047",
+      "code": "REQ-1047",
+      "type": "EXISTING_APPLICATION",
+      "title": "Perbaikan Alur Pembatalan Transaksi",
+      "application_id": "app-pos",
+      "proposed_application_name": null,
+      "submitted_by": "p-siti",
+      "requesting_department_id": "dept-ops",
+      "origins": [{ "branch_id": "branch-jkt", "department_id": "dept-ops" }],
+      "state": "NEED_REVISION",
+      "row_version": 4,
+      "current_version_id": "10000000-0000-4000-8000-000000001047",
+      "current_version": {
+        "id": "10000000-0000-4000-8000-000000001047",
+        "version_no": 1,
+        "submitted_at": "2026-12-18T10:00:00+07:00",
+        "updated_at": "2026-12-20T15:40:00+07:00",
+        "items": [
+          {
+            "id": "20000000-0000-4000-8000-000000001047",
+            "item_version_id": "30000000-0000-4000-8000-000000001047",
+            "title": "Pembatalan transaksi kasir",
+            "decision": "NEED_REVISION"
+          }
+        ],
+        "approvals": []
+      },
+      "delivery_summary": { "state": "NOT_PLANNED", "committed_date": null }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000001042",
+      "code": "REQ-1042",
+      "type": "NEW_APPLICATION",
+      "title": "Aplikasi Pencatatan Kunjungan Cabang",
+      "application_id": null,
+      "proposed_application_name": "Pencatatan Kunjungan Cabang",
+      "submitted_by": "p-siti",
+      "requesting_department_id": "dept-ops",
+      "origins": [{ "branch_id": "branch-bdg", "department_id": "dept-ops" }],
+      "state": "SUBMITTED",
+      "row_version": 2,
+      "current_version_id": "10000000-0000-4000-8000-000000001042",
+      "current_version": {
+        "id": "10000000-0000-4000-8000-000000001042",
+        "version_no": 1,
+        "submitted_at": "2026-12-17T11:10:00+07:00",
+        "updated_at": "2026-12-17T11:10:00+07:00",
+        "items": [
+          {
+            "id": "20000000-0000-4000-8000-000000001042",
+            "item_version_id": "30000000-0000-4000-8000-000000001042",
+            "title": "Pencatatan kunjungan pengguna",
+            "decision": "PENDING"
+          }
+        ],
+        "approvals": []
+      },
+      "delivery_summary": { "state": "NOT_PLANNED", "committed_date": null }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000001040",
+      "code": "REQ-1040",
+      "type": "EXISTING_APPLICATION",
+      "title": "Ekspor Laporan Rekonsiliasi",
+      "application_id": "app-fin",
+      "proposed_application_name": null,
+      "submitted_by": "p-rina",
+      "requesting_department_id": "dept-fin",
+      "origins": [{ "branch_id": "branch-jkt", "department_id": "dept-fin" }],
+      "state": "REVIEWED",
+      "row_version": 4,
+      "current_version_id": "10000000-0000-4000-8000-000000001040",
+      "current_version": {
+        "id": "10000000-0000-4000-8000-000000001040",
+        "version_no": 1,
+        "submitted_at": "2026-12-16T08:25:00+07:00",
+        "updated_at": "2026-12-20T16:00:00+07:00",
+        "items": [
+          {
+            "id": "20000000-0000-4000-8000-000000001040",
+            "item_version_id": "30000000-0000-4000-8000-000000001040",
+            "title": "Ekspor rekonsiliasi bulanan",
+            "decision": "ACCEPTED_FOR_ANALYSIS"
+          }
+        ],
+        "approvals": []
+      },
+      "delivery_summary": { "state": "NOT_PLANNED", "committed_date": null }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000001038",
+      "code": "REQ-1038",
+      "type": "EXISTING_APPLICATION",
+      "title": "Peningkatan Layanan Kasir Cabang",
+      "application_id": "app-pos",
+      "proposed_application_name": null,
+      "submitted_by": "p-siti",
+      "requesting_department_id": "dept-ops",
+      "origins": [
+        { "branch_id": "branch-jkt", "department_id": "dept-ops" },
+        { "branch_id": "branch-bdg", "department_id": "dept-ops" }
+      ],
+      "state": "REVIEW",
+      "row_version": 5,
+      "current_version_id": "10000000-0000-4000-8000-000000001038",
+      "current_version": {
+        "id": "10000000-0000-4000-8000-000000001038",
+        "version_no": 2,
+        "submitted_at": "2026-12-14T09:10:00+07:00",
+        "updated_at": "2026-12-22T14:30:00+07:00",
+        "items": [
+          {
+            "id": "20000000-0000-4000-8000-000000001381",
+            "item_version_id": "30000000-0000-4000-8000-000000001381",
+            "title": "Validasi Otomatis Kupon Member",
+            "decision": "ACCEPTED_FOR_ANALYSIS"
+          },
+          {
+            "id": "20000000-0000-4000-8000-000000001382",
+            "item_version_id": "30000000-0000-4000-8000-000000001382",
+            "title": "Pemisahan Struk Transaksi Tunai & QRIS",
+            "decision": "ACCEPTED_FOR_ANALYSIS"
+          },
+          {
+            "id": "20000000-0000-4000-8000-000000001383",
+            "item_version_id": "30000000-0000-4000-8000-000000001383",
+            "title": "Integrasi Poin Loyalitas Mitra Eksternal",
+            "decision": "PENDING"
+          }
+        ],
+        "approvals": []
+      },
+      "delivery_summary": { "state": "NOT_PLANNED", "committed_date": null }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000001037",
+      "code": "REQ-1037",
+      "type": "EXISTING_APPLICATION",
+      "title": "Sinkronisasi Data Pelanggan Kasir",
+      "application_id": "app-pos",
+      "proposed_application_name": null,
+      "submitted_by": "demo-it-manager",
+      "requesting_department_id": "dept-fin",
+      "origins": [{ "branch_id": "branch-jkt", "department_id": "dept-fin" }],
+      "state": "REVIEWED",
+      "row_version": 3,
+      "current_version_id": "10000000-0000-4000-8000-000000001037",
+      "current_version": {
+        "id": "10000000-0000-4000-8000-000000001037",
+        "version_no": 1,
+        "submitted_at": "2026-12-13T10:00:00+07:00",
+        "updated_at": "2026-12-19T15:00:00+07:00",
+        "items": [
+          {
+            "id": "20000000-0000-4000-8000-000000001037",
+            "item_version_id": "30000000-0000-4000-8000-000000001037",
+            "title": "Sinkronisasi profil pelanggan",
+            "decision": "LINKED_EXISTING"
+          }
+        ],
+        "approvals": []
+      },
+      "delivery_summary": { "state": "NOT_PLANNED", "committed_date": null }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000001035",
+      "code": "REQ-1035",
+      "type": "EXISTING_APPLICATION",
+      "title": "Penyesuaian Format Laporan Audit",
+      "application_id": "app-fin",
+      "proposed_application_name": null,
+      "submitted_by": "p-rina",
+      "requesting_department_id": "dept-fin",
+      "origins": [{ "branch_id": "branch-jkt", "department_id": "dept-fin" }],
+      "state": "REJECTED",
+      "row_version": 3,
+      "current_version_id": "10000000-0000-4000-8000-000000001035",
+      "current_version": {
+        "id": "10000000-0000-4000-8000-000000001035",
+        "version_no": 1,
+        "submitted_at": "2026-12-11T13:00:00+07:00",
+        "updated_at": "2026-12-17T09:30:00+07:00",
+        "items": [
+          {
+            "id": "20000000-0000-4000-8000-000000001035",
+            "item_version_id": "30000000-0000-4000-8000-000000001035",
+            "title": "Format laporan audit internal",
+            "decision": "REJECTED"
+          }
+        ],
+        "approvals": []
+      },
+      "delivery_summary": { "state": "NOT_PLANNED", "committed_date": null }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000001034",
+      "code": "REQ-1034",
+      "type": "EXISTING_APPLICATION",
+      "title": "Penanda Selisih Transaksi Harian",
+      "application_id": "app-fin",
+      "proposed_application_name": null,
+      "submitted_by": "p-rina",
+      "requesting_department_id": "dept-fin",
+      "origins": [{ "branch_id": "branch-jkt", "department_id": "dept-fin" }],
+      "state": "DEPT_APPROVAL",
+      "row_version": 2,
+      "current_version_id": "10000000-0000-4000-8000-000000001034",
+      "current_version": {
+        "id": "10000000-0000-4000-8000-000000001034",
+        "version_no": 1,
+        "submitted_at": "2026-12-10T08:00:00+07:00",
+        "updated_at": "2026-12-10T08:00:00+07:00",
+        "items": [
+          {
+            "id": "20000000-0000-4000-8000-000000001034",
+            "item_version_id": "30000000-0000-4000-8000-000000001034",
+            "title": "Penanda selisih kas masuk",
+            "decision": "PENDING"
+          }
+        ],
+        "approvals": [
+          {
+            "target_type": "REQUEST_VERSION",
+            "target_version_id": "10000000-0000-4000-8000-000000001034",
+            "state": "PENDING",
+            "decided_at": null
+          }
+        ]
+      },
+      "delivery_summary": { "state": "NOT_PLANNED", "committed_date": null }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000001032",
+      "code": "REQ-1032",
+      "type": "EXISTING_APPLICATION",
+      "title": "Pembaruan Tampilan Notifikasi Pelanggan",
+      "application_id": "app-portal",
+      "proposed_application_name": null,
+      "submitted_by": "p-doni",
+      "requesting_department_id": "dept-ops",
+      "origins": [{ "branch_id": "branch-bdg", "department_id": "dept-ops" }],
+      "state": "REVIEWED",
+      "row_version": 3,
+      "current_version_id": "10000000-0000-4000-8000-000000001032",
+      "current_version": {
+        "id": "10000000-0000-4000-8000-000000001032",
+        "version_no": 1,
+        "submitted_at": "2026-12-09T10:00:00+07:00",
+        "updated_at": "2026-12-15T11:00:00+07:00",
+        "items": [
+          {
+            "id": "20000000-0000-4000-8000-000000001032",
+            "item_version_id": "30000000-0000-4000-8000-000000001032",
+            "title": "Notifikasi status antrian",
+            "decision": "DEFERRED"
+          }
+        ],
+        "approvals": []
+      },
+      "delivery_summary": { "state": "NOT_PLANNED", "committed_date": null }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000001030",
+      "code": "REQ-1030",
+      "type": "EXISTING_APPLICATION",
+      "title": "Pencarian Cepat Transaksi Cabang",
+      "application_id": "app-pos",
+      "proposed_application_name": null,
+      "submitted_by": "demo-it-manager",
+      "requesting_department_id": "dept-ops",
+      "origins": [{ "branch_id": "branch-jkt", "department_id": "dept-ops" }],
+      "state": "CANCELLED",
+      "row_version": 3,
+      "current_version_id": "10000000-0000-4000-8000-000000001030",
+      "current_version": {
+        "id": "10000000-0000-4000-8000-000000001030",
+        "version_no": 1,
+        "submitted_at": "2026-12-05T09:30:00+07:00",
+        "updated_at": "2026-12-08T09:20:00+07:00",
+        "items": [
+          {
+            "id": "20000000-0000-4000-8000-000000001030",
+            "item_version_id": "30000000-0000-4000-8000-000000001030",
+            "title": "Pencarian transaksi berdasarkan nomor struk",
+            "decision": "PENDING"
+          }
+        ],
+        "approvals": []
+      },
+      "delivery_summary": { "state": "NOT_PLANNED", "committed_date": null }
+    }
+  ]
+}

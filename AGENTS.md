@@ -21,7 +21,7 @@ Do not change existing business rules without explicit approval.
 
 ## Current Development Phase
 
-The project is in frontend implementation. Tahap 4C.2 implements Login S01 on the approved V1 visual baseline. Dashboard V6 remains approved and must not be redesigned.
+The project is in frontend implementation. Tahap 4D.1 implements the Request Management foundation and S04 list. Login S01 V1 and Dashboard S02 V6 remain approved visual baselines. S04 V2 remains Draft until user review.
 
 Use Google Stitch Skills and Stitch MCP only for explicitly requested UI/UX design tasks. Do not use Stitch for frontend foundation work.
 
@@ -51,6 +51,7 @@ Implement only the frontend scope explicitly requested for each stage. Do not im
 - Keep synthetic fixture data in `frontend/data_dummy/`; read it through the frontend data access boundary in development mode only.
 - Use one AppShell and shared route configuration for workspace pages.
 - Preview authentication is development-only. Production identity, session and authorization must be provided by the backend; do not ship a production bypass.
+- Request preview data belongs in one shared fixture and flows through `frontend/src/lib/data-access.ts`. Keep administrative state, item decision, and delivery summary separate.
 - Frontend must communicate with backend through REST API.
 - Frontend must never access PostgreSQL directly.
 

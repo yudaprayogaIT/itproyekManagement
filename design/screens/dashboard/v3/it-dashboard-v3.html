@@ -1,851 +1,1582 @@
-﻿<!DOCTYPE html>
+﻿<!doctype html>
 
-<html class="light" lang="id"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>IT Dashboard — Draft V3 | IT Project &amp; Request Management</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          "colors": {
-            "surface": "#f7f9fb",
-            "on-tertiary-container": "#4f4964",
-            "secondary-container": "#e4e2e6",
-            "primary": "#0053db",
-            "on-surface": "#2a3439",
-            "surface-container": "#e8eff3",
-            "tertiary-container": "#dfd5f7",
-            "background": "#f7f9fb",
-            "surface-dim": "#cfdce3",
-            "tertiary-fixed-dim": "#d0c7e8",
-            "inverse-on-surface": "#9a9d9f",
-            "tertiary": "#625b77",
-            "error": "#9f403d",
-            "surface-container-lowest": "#ffffff",
-            "primary-fixed-dim": "#c7d3ff",
-            "secondary-fixed-dim": "#d5d3d8",
-            "secondary-dim": "#535356",
-            "on-background": "#2a3439",
-            "inverse-primary": "#618bff",
-            "outline": "#717c82",
-            "on-secondary-fixed-variant": "#5b5b5f",
-            "surface-container-low": "#f0f4f7",
-            "outline-variant": "#a9b4b9",
-            "on-tertiary-fixed": "#3c3650",
-            "primary-fixed": "#dbe1ff",
-            "tertiary-dim": "#564f6b",
-            "surface-container-high": "#e1e9ee",
-            "secondary-fixed": "#e4e2e6",
-            "on-secondary-fixed": "#3f3f43",
-            "surface-bright": "#f7f9fb",
-            "on-secondary": "#faf8fc",
-            "surface-tint": "#0053db",
-            "inverse-surface": "#0b0f10",
-            "on-primary-fixed-variant": "#0050d4",
-            "on-primary-fixed": "#003798",
-            "error-dim": "#4e0309",
-            "on-error-container": "#752121",
-            "on-secondary-container": "#515155",
-            "surface-variant": "#d9e4ea",
-            "on-surface-variant": "#566166",
-            "primary-dim": "#0048c1",
-            "error-container": "#fe8983",
-            "primary-container": "#dbe1ff",
-            "on-primary": "#f8f7ff",
-            "on-error": "#fff7f6",
-            "on-tertiary-fixed-variant": "#59526e",
-            "surface-container-highest": "#d9e4ea",
-            "tertiary-fixed": "#dfd5f7",
-            "on-tertiary": "#fdf7ff",
-            "on-primary-container": "#0048bf",
-            "secondary": "#5f5f62"
+<html class="light" lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>IT Dashboard — Draft V3 | IT Project &amp; Request Management</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              surface: "#f7f9fb",
+              "on-tertiary-container": "#4f4964",
+              "secondary-container": "#e4e2e6",
+              primary: "#0053db",
+              "on-surface": "#2a3439",
+              "surface-container": "#e8eff3",
+              "tertiary-container": "#dfd5f7",
+              background: "#f7f9fb",
+              "surface-dim": "#cfdce3",
+              "tertiary-fixed-dim": "#d0c7e8",
+              "inverse-on-surface": "#9a9d9f",
+              tertiary: "#625b77",
+              error: "#9f403d",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#c7d3ff",
+              "secondary-fixed-dim": "#d5d3d8",
+              "secondary-dim": "#535356",
+              "on-background": "#2a3439",
+              "inverse-primary": "#618bff",
+              outline: "#717c82",
+              "on-secondary-fixed-variant": "#5b5b5f",
+              "surface-container-low": "#f0f4f7",
+              "outline-variant": "#a9b4b9",
+              "on-tertiary-fixed": "#3c3650",
+              "primary-fixed": "#dbe1ff",
+              "tertiary-dim": "#564f6b",
+              "surface-container-high": "#e1e9ee",
+              "secondary-fixed": "#e4e2e6",
+              "on-secondary-fixed": "#3f3f43",
+              "surface-bright": "#f7f9fb",
+              "on-secondary": "#faf8fc",
+              "surface-tint": "#0053db",
+              "inverse-surface": "#0b0f10",
+              "on-primary-fixed-variant": "#0050d4",
+              "on-primary-fixed": "#003798",
+              "error-dim": "#4e0309",
+              "on-error-container": "#752121",
+              "on-secondary-container": "#515155",
+              "surface-variant": "#d9e4ea",
+              "on-surface-variant": "#566166",
+              "primary-dim": "#0048c1",
+              "error-container": "#fe8983",
+              "primary-container": "#dbe1ff",
+              "on-primary": "#f8f7ff",
+              "on-error": "#fff7f6",
+              "on-tertiary-fixed-variant": "#59526e",
+              "surface-container-highest": "#d9e4ea",
+              "tertiary-fixed": "#dfd5f7",
+              "on-tertiary": "#fdf7ff",
+              "on-primary-container": "#0048bf",
+              secondary: "#5f5f62",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {},
+            fontFamily: {
+              headline: ["Geist"],
+              display: ["Geist"],
+              body: ["Geist"],
+              label: ["Geist"],
+            },
+            fontSize: {},
           },
-          "borderRadius": {
-            "DEFAULT": "0.25rem",
-            "lg": "0.5rem",
-            "xl": "0.75rem",
-            "full": "9999px"
-          },
-          "spacing": {},
-          "fontFamily": {
-            "headline": ["Geist"],
-            "display": ["Geist"],
-            "body": ["Geist"],
-            "label": ["Geist"]
-          },
-          "fontSize": {}
         },
-      },
-    }
-  </script>
-<style>
-    body {
-      font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
-      font-size: 20px;
-      line-height: 1;
-      vertical-align: middle;
-    }
-    .sidebar-collapsed {
-      width: 4.5rem !important;
-    }
-    .sidebar-collapsed .nav-label,
-    .sidebar-collapsed .brand-text,
-    .sidebar-collapsed .nav-subitem,
-    .sidebar-collapsed .sidebar-footer-text {
-      display: none;
-    }
-  </style>
-</head>
-<body class="bg-background text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container">
-<div class="flex min-h-screen w-full">
-<!-- A. Application Shell: Collapsible Left Sidebar -->
-<aside class="bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant/40 dark:border-outline flex flex-col h-screen sticky top-0 w-64 shrink-0 px-3 py-4 transition-all duration-200 z-30" id="sidebar">
-<!-- Brand Header -->
-<div class="flex items-center justify-between px-2.5 mb-6">
-<div class="flex items-center gap-2.5 overflow-hidden">
-<div class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined" style="font-size: 18px;">hub</span>
-</div>
-<div class="brand-text truncate">
-<div class="text-base font-bold text-on-surface dark:text-inverse-on-surface leading-tight">IT Nexus</div>
-<div class="text-[11px] text-on-surface-variant font-medium">Enterprise Operations</div>
-</div>
-</div>
-<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" id="collapse-btn" title="Ciutkan sidebar" type="button">
-<span class="material-symbols-outlined" style="font-size: 18px;">dock_to_left</span>
-</button>
-</div>
-<!-- Navigation Links -->
-<nav aria-label="Navigasi Utama" class="flex-1 space-y-1 overflow-y-auto pr-0.5">
-<!-- Active: Workspace -->
-<div>
-<a class="flex items-center gap-3 px-2.5 py-2 rounded-lg text-primary dark:text-inverse-primary font-semibold bg-primary-container/50 transition-colors duration-150" href="#">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
-<span class="nav-label text-sm">Workspace</span>
-</a>
-<div class="nav-subitem ml-8 mt-1 pl-2.5 border-l border-outline-variant/50 space-y-0.5">
-<a class="block px-2 py-1.5 rounded text-xs font-semibold text-primary bg-surface-container-lowest shadow-xs" href="#">Dashboard</a>
-</div>
-</div>
-<a class="flex items-center justify-between px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#request-inbox">
-<div class="flex items-center gap-3">
-<span class="material-symbols-outlined">inbox</span>
-<span class="nav-label text-sm">Permintaan</span>
-</div>
-<span class="nav-label text-[11px] font-medium px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant">7</span>
-</a>
-<a class="flex items-center gap-3 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#backlog-section">
-<span class="material-symbols-outlined">lightbulb</span>
-<span class="nav-label text-sm">Demand</span>
-</a>
-<a class="flex items-center gap-3 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#active-delivery">
-<span class="material-symbols-outlined">rocket_launch</span>
-<span class="nav-label text-sm">Delivery</span>
-</a>
-<a class="flex items-center gap-3 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
-<span class="material-symbols-outlined">verified</span>
-<span class="nav-label text-sm">Quality</span>
-</a>
-<a class="flex items-center gap-3 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#maintenance-section">
-<span class="material-symbols-outlined">dns</span>
-<span class="nav-label text-sm">Operations</span>
-</a>
-<a class="flex items-center gap-3 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#upcoming-delivery">
-<span class="material-symbols-outlined">folder_managed</span>
-<span class="nav-label text-sm">Portfolio</span>
-</a>
-<a class="flex items-center gap-3 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
-<span class="material-symbols-outlined">inventory_2</span>
-<span class="nav-label text-sm">Registry</span>
-</a>
-<a class="flex items-center gap-3 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
-<span class="material-symbols-outlined">settings</span>
-<span class="nav-label text-sm">Settings</span>
-</a>
-</nav>
-<!-- Sidebar Footer -->
-<div class="pt-3 mt-3 border-t border-outline-variant/40 px-2">
-<div class="flex items-center gap-2.5">
-<img alt="IT Manager profile avatar" class="w-8 h-8 rounded-full object-cover shrink-0 bg-surface-container-high" data-alt="A clean, professional studio headshot portrait of an Indonesian IT Manager in smart business casual attire, soft neutral light-gray background, natural high-key lighting, crisp modern SaaS avatar aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE0VmKJBnlqpwbuJ8ivgefx0rurz0lWTajcEW3FPAttgND6hNaPCsRA8wN9JiZP_ietE99tbnuaZu1vuPMn0tULKT9nb9qRgqrecHJ88dO_-ecbSNxDHwILHEsPJC_po4pr2TOtVXu9-Y-C0nlIDbhY-16sGvtSfFn_umTynkaeUYFHcLBbCv43brWoKjWMF1gmudvvn5aF1-MIW7gfgbEQ5BK9Ec0JQ0SvjRixTL-2JymPq0g9UvKDlSClZ0A9Q"/>
-<div class="sidebar-footer-text min-w-0">
-<div class="text-xs font-semibold text-on-surface truncate">Budi Santoso</div>
-<div class="text-[11px] text-on-surface-variant truncate">IT Manager</div>
-</div>
-</div>
-</div>
-</aside>
-<!-- Main Content Column -->
-<div class="flex-1 flex flex-col min-w-0">
-<!-- Slim Top Bar (No border-b per Shell Border Ban; separated via tonal shift & subtle shadow) -->
-<header class="bg-surface/95 backdrop-blur-sm sticky top-0 z-20 flex justify-between items-center w-full px-8 py-3 shadow-[0_1px_2px_rgba(42,52,57,0.04)]">
-<div class="flex items-center gap-6">
-<!-- Breadcrumbs -->
-<div class="flex items-center gap-2 text-sm">
-<span class="text-on-surface-variant font-medium">Workspace</span>
-<span class="text-outline-variant">/</span>
-<span class="text-on-surface font-semibold">Dashboard</span>
-</div>
-<!-- Search / Command Entry -->
-<button class="hidden md:flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant text-xs transition-colors duration-150 w-64 justify-between" type="button">
-<span class="flex items-center gap-2">
-<span class="material-symbols-outlined" style="font-size: 16px;">search</span>
-<span>Cari proyek, permintaan, insiden...</span>
-</span>
-<kbd class="px-1.5 py-0.5 text-[10px] font-semibold bg-surface-container-lowest text-on-surface-variant rounded shadow-2xs">⌘K</kbd>
-</button>
-</div>
-<div class="flex items-center gap-2">
-<button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" title="Notifikasi" type="button">
-<span class="material-symbols-outlined">notifications</span>
-<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span>
-</button>
-<button class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" title="Bantuan" type="button">
-<span class="material-symbols-outlined">help</span>
-</button>
-<div class="h-5 w-px bg-outline-variant/40 mx-1"></div>
-<button class="flex items-center gap-2 pl-1 pr-2 py-1 rounded-lg hover:bg-surface-container-low transition-colors duration-150" type="button">
-<img alt="IT Manager profile avatar" class="w-7 h-7 rounded-full object-cover bg-surface-container-high" data-alt="A clean, professional studio headshot portrait of an Indonesian IT Manager in smart business casual attire, soft neutral light-gray background, natural high-key lighting, crisp modern SaaS avatar aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxQIwAZUNkJlNtKQGHnBjdXqaLYhVWN7F9AbeMQ9PNwvujKEF92SoqlF6NEMrxfhkJPQeBB9wGXIknGrlo-shyDUOk1NvcL9lzeyy7ZglEk7MVpTVHBrzmKDvUu8Cnz1n1ucXbS1tIetlHB_YVwYA8Gy6IC5xJ1nBbFNLeXeze7XLiIe_TutTifvYjMLnRxVZ2XlARvMRUZo6am-l0EeQgeKW3-KY97r9gP4vT-gZhw0BSB_FSQTWxpvp0gCE3ng"/>
-<span class="text-xs font-medium text-on-surface hidden sm:inline">Budi Santoso</span>
-</button>
-</div>
-</header>
-<!-- Main Canvas (1440px max-width, 24px section spacing) -->
-<main class="flex-1 w-full max-w-[1440px] mx-auto px-8 py-7 space-y-6">
-<!-- B. Page Introduction -->
-<section class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-<div class="space-y-1.5">
-<div class="flex items-center gap-3">
-<h1 class="text-[30px] font-bold tracking-tight text-on-surface leading-tight">IT Dashboard</h1>
-<span class="text-xs font-medium text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded">Draft V3</span>
-</div>
-<p class="text-sm text-on-surface-variant max-w-2xl">
-              Ringkasan eksekusi pengiriman aktif, kapasitas tim pengembang, dan triase permintaan operasional untuk periode berjalan.
-            </p>
-</div>
-<!-- Filter Controls -->
-<div class="flex flex-wrap items-center gap-2.5">
-<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/40 text-xs font-medium text-on-surface shadow-2xs">
-<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 16px;">calendar_today</span>
-<span class="text-on-surface-variant">Periode:</span>
-<span class="font-semibold">16–31 Des 2026</span>
-</div>
-<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/40 text-xs font-medium text-on-surface shadow-2xs">
-<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 16px;">groups</span>
-<span class="text-on-surface-variant">Tim:</span>
-<span class="font-semibold">Software Development</span>
-</div>
-</div>
-</section>
-<!-- C. Four KPI Cards -->
-<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-<!-- KPI 1 -->
-<a class="group bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 hover:border-primary/40 transition-all duration-150 flex flex-col justify-between" href="#active-delivery">
-<div class="flex items-center justify-between mb-3">
-<span class="text-xs font-medium text-on-surface-variant">Unit aktif</span>
-<span class="material-symbols-outlined text-primary" style="font-size: 20px;">rocket_launch</span>
-</div>
-<div class="flex items-baseline justify-between">
-<span class="text-[32px] font-bold tracking-tight text-on-surface leading-none">1</span>
-<span class="text-xs text-on-surface-variant group-hover:text-primary transition-colors flex items-center gap-0.5">
-                Lihat <span class="material-symbols-outlined" style="font-size: 14px;">arrow_forward</span>
-</span>
-</div>
-<p class="text-xs text-on-surface-variant mt-2.5">dari 1 proyek induk</p>
-</a>
-<!-- KPI 2 -->
-<a class="group bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 hover:border-primary/40 transition-all duration-150 flex flex-col justify-between" href="#request-inbox">
-<div class="flex items-center justify-between mb-3">
-<span class="text-xs font-medium text-on-surface-variant">Permintaan baru</span>
-<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 20px;">inbox</span>
-</div>
-<div class="flex items-baseline justify-between">
-<span class="text-[32px] font-bold tracking-tight text-on-surface leading-none">7</span>
-<span class="text-xs text-on-surface-variant group-hover:text-primary transition-colors flex items-center gap-0.5">
-                Triase <span class="material-symbols-outlined" style="font-size: 14px;">arrow_forward</span>
-</span>
-</div>
-<p class="text-xs text-on-surface-variant mt-2.5">2 perlu triase</p>
-</a>
-<!-- KPI 3 -->
-<a class="group bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 hover:border-primary/40 transition-all duration-150 flex flex-col justify-between" href="#upcoming-delivery">
-<div class="flex items-center justify-between mb-3">
-<span class="text-xs font-medium text-on-surface-variant">Backlog siap</span>
-<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 20px;">layers</span>
-</div>
-<div class="flex items-baseline justify-between">
-<span class="text-[32px] font-bold tracking-tight text-on-surface leading-none">2 <span class="text-lg font-semibold text-on-surface-variant">unit</span></span>
-<span class="text-xs text-on-surface-variant group-hover:text-primary transition-colors flex items-center gap-0.5">
-                Antrean <span class="material-symbols-outlined" style="font-size: 14px;">arrow_forward</span>
-</span>
-</div>
-<p class="text-xs text-on-surface-variant mt-2.5">estimasi mulai, bukan komitmen</p>
-</a>
-<!-- KPI 4 -->
-<a class="group bg-surface-container-lowest rounded-xl p-5 border border-error/30 hover:border-error/60 transition-all duration-150 flex flex-col justify-between" href="#maintenance-section">
-<div class="flex items-center justify-between mb-3">
-<span class="text-xs font-medium text-error">Insiden mendesak</span>
-<span class="material-symbols-outlined text-error" style="font-size: 20px;">warning</span>
-</div>
-<div class="flex items-baseline justify-between">
-<span class="text-[32px] font-bold tracking-tight text-error leading-none">1</span>
-<span class="text-xs text-error group-hover:underline flex items-center gap-0.5">
-                Tangani <span class="material-symbols-outlined" style="font-size: 14px;">arrow_forward</span>
-</span>
-</div>
-<p class="text-xs text-on-surface-variant mt-2.5">INC-409 timeout sinkronisasi</p>
-</a>
-</section>
-<!-- D. Featured Active Delivery (Distinctive Wide Editorial Section) -->
-<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-6 space-y-6" id="active-delivery">
-<!-- Top Header Row -->
-<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-outline-variant/25">
-<div class="space-y-1.5">
-<div class="flex flex-wrap items-center gap-2.5">
-<span class="text-xs font-semibold tracking-wide text-primary bg-primary-container/60 px-2 py-0.5 rounded">PRJ-024</span>
-<h2 class="text-xl font-bold text-on-surface">Portal Cabang — Rilis 1</h2>
-<span class="text-xs text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded">Scope baseline v1.4</span>
-</div>
-<div class="flex flex-wrap items-center gap-4 text-xs text-on-surface-variant">
-<span class="flex items-center gap-1.5">
-<span class="w-2 h-2 rounded-full bg-primary"></span>
-                  Fase: <strong class="text-on-surface font-semibold">User Trial</strong>
-</span>
-<span class="flex items-center gap-1.5">
-<span class="w-2 h-2 rounded-full bg-error"></span>
-                  Kesehatan: <strong class="text-error font-semibold">Perlu perhatian</strong>
-</span>
-<span class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 15px;">lock</span>
-                  Kunci sumber daya tim: <strong class="text-on-surface font-medium">Aktif sampai closure atau pengecualian resmi</strong>
-</span>
-</div>
-</div>
-<!-- Separate Dates: Komitmen vs Forecast -->
-<div class="flex items-center gap-6 shrink-0 bg-surface-container-low/70 px-4 py-2.5 rounded-lg">
-<div>
-<div class="text-[11px] text-on-surface-variant">Tanggal Komitmen</div>
-<div class="text-sm font-semibold text-on-surface">30 Des 2026</div>
-</div>
-<div class="h-7 w-px bg-outline-variant/40"></div>
-<div>
-<div class="text-[11px] text-on-surface-variant">Tanggal Prakiraan (Forecast)</div>
-<div class="flex items-center gap-2">
-<span class="text-sm font-bold text-on-surface">5 Jan 2027</span>
-<span class="text-[11px] font-semibold text-error">+4 hari kerja varians</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Horizontal 6-Step Lifecycle Stepper -->
-<div class="py-1">
-<div class="grid grid-cols-2 md:grid-cols-6 gap-3">
-<!-- Step 1 -->
-<div class="flex flex-col gap-2">
-<div class="flex items-center gap-2">
-<span class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined" style="font-size: 13px;">check</span>
-</span>
-<div class="h-0.5 flex-1 bg-primary"></div>
-</div>
-<div>
-<div class="text-xs font-semibold text-on-surface">Scope approved</div>
-<div class="text-[11px] text-on-surface-variant">Selesai</div>
-</div>
-</div>
-<!-- Step 2 -->
-<div class="flex flex-col gap-2">
-<div class="flex items-center gap-2">
-<span class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined" style="font-size: 13px;">check</span>
-</span>
-<div class="h-0.5 flex-1 bg-primary"></div>
-</div>
-<div>
-<div class="text-xs font-semibold text-on-surface">Development complete</div>
-<div class="text-[11px] text-on-surface-variant">Selesai</div>
-</div>
-</div>
-<!-- Step 3 -->
-<div class="flex flex-col gap-2">
-<div class="flex items-center gap-2">
-<span class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined" style="font-size: 13px;">check</span>
-</span>
-<div class="h-0.5 flex-1 bg-primary"></div>
-</div>
-<div>
-<div class="text-xs font-semibold text-on-surface">Internal testing passed</div>
-<div class="text-[11px] text-on-surface-variant">Selesai</div>
-</div>
-</div>
-<!-- Step 4 (Active) -->
-<div class="flex flex-col gap-2">
-<div class="flex items-center gap-2">
-<span class="w-5 h-5 rounded-full bg-primary-container border-2 border-primary flex items-center justify-center shrink-0">
-<span class="w-2 h-2 rounded-full bg-primary"></span>
-</span>
-<div class="h-0.5 flex-1 bg-outline-variant/40"></div>
-</div>
-<div>
-<div class="text-xs font-bold text-primary">User Trial active</div>
-<div class="text-[11px] text-primary font-medium">Aktif saat ini</div>
-</div>
-</div>
-<!-- Step 5 -->
-<div class="flex flex-col gap-2">
-<div class="flex items-center gap-2">
-<span class="w-5 h-5 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center shrink-0">
-<span class="text-[10px] font-semibold text-on-surface-variant">5</span>
-</span>
-<div class="h-0.5 flex-1 bg-outline-variant/40"></div>
-</div>
-<div>
-<div class="text-xs font-medium text-on-surface-variant">Acceptance pending</div>
-<div class="text-[11px] text-on-surface-variant/75">Menunggu</div>
-</div>
-</div>
-<!-- Step 6 -->
-<div class="flex flex-col gap-2">
-<div class="flex items-center gap-2">
-<span class="w-5 h-5 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center shrink-0">
-<span class="text-[10px] font-semibold text-on-surface-variant">6</span>
-</span>
-</div>
-<div>
-<div class="text-xs font-medium text-on-surface-variant">Closure pending</div>
-<div class="text-[11px] text-on-surface-variant/75">Menunggu</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Three Compact Progress Metrics + Next Action -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-2">
-<!-- Metric 1: Development -->
-<div class="lg:col-span-2 bg-surface-container-low/60 rounded-lg p-3.5 flex flex-col justify-between">
-<div class="text-xs font-medium text-on-surface-variant">Development</div>
-<div class="text-2xl font-bold text-on-surface mt-1">100%</div>
-<div class="w-full h-1.5 bg-surface-container-high rounded-full mt-2 overflow-hidden">
-<div class="h-full bg-primary w-full rounded-full"></div>
-</div>
-</div>
-<!-- Metric 2: Internal Testing -->
-<div class="lg:col-span-3 bg-surface-container-low/60 rounded-lg p-3.5 flex flex-col justify-between">
-<div class="flex items-center justify-between">
-<span class="text-xs font-medium text-on-surface-variant">Internal Testing</span>
-<span class="text-sm font-bold text-on-surface">100%</span>
-</div>
-<p class="text-xs text-on-surface-variant mt-1.5 leading-relaxed">
-                24 dari 24 tes wajib lulus pada build saat ini.
+      };
+    </script>
+    <style>
+      body {
+        font-family:
+          "Geist",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 20;
+        font-size: 20px;
+        line-height: 1;
+        vertical-align: middle;
+      }
+      .sidebar-collapsed {
+        width: 4.5rem !important;
+      }
+      .sidebar-collapsed .nav-label,
+      .sidebar-collapsed .brand-text,
+      .sidebar-collapsed .nav-subitem,
+      .sidebar-collapsed .sidebar-footer-text {
+        display: none;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"
+  >
+    <div class="flex min-h-screen w-full">
+      <!-- A. Application Shell: Collapsible Left Sidebar -->
+      <aside
+        class="bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant/40 dark:border-outline flex flex-col h-screen sticky top-0 w-64 shrink-0 px-3 py-4 transition-all duration-200 z-30"
+        id="sidebar"
+      >
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between px-2.5 mb-6">
+          <div class="flex items-center gap-2.5 overflow-hidden">
+            <div
+              class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0"
+            >
+              <span class="material-symbols-outlined" style="font-size: 18px"
+                >hub</span
+              >
+            </div>
+            <div class="brand-text truncate">
+              <div
+                class="text-base font-bold text-on-surface dark:text-inverse-on-surface leading-tight"
+              >
+                IT Nexus
+              </div>
+              <div class="text-[11px] text-on-surface-variant font-medium">
+                Enterprise Operations
+              </div>
+            </div>
+          </div>
+          <button
+            class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150"
+            id="collapse-btn"
+            title="Ciutkan sidebar"
+            type="button"
+          >
+            <span class="material-symbols-outlined" style="font-size: 18px"
+              >dock_to_left</span
+            >
+          </button>
+        </div>
+        <!-- Navigation Links -->
+        <nav
+          aria-label="Navigasi Utama"
+          class="flex-1 space-y-1 overflow-y-auto pr-0.5"
+        >
+          <!-- Active: Workspace -->
+          <div>
+            <a
+              class="flex items-center gap-3 px-2.5 py-2 rounded-lg text-primary dark:text-inverse-primary font-semibold bg-primary-container/50 transition-colors duration-150"
+              href="#"
+            >
+              <span
+                class="material-symbols-outlined"
+                style="font-variation-settings: &quot;FILL&quot; 1"
+                >dashboard</span
+              >
+              <span class="nav-label text-sm">Workspace</span>
+            </a>
+            <div
+              class="nav-subitem ml-8 mt-1 pl-2.5 border-l border-outline-variant/50 space-y-0.5"
+            >
+              <a
+                class="block px-2 py-1.5 rounded text-xs font-semibold text-primary bg-surface-container-lowest shadow-xs"
+                href="#"
+                >Dashboard</a
+              >
+            </div>
+          </div>
+          <a
+            class="flex items-center justify-between px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150"
+            href="#request-inbox"
+          >
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined">inbox</span>
+              <span class="nav-label text-sm">Permintaan</span>
+            </div>
+            <span
+              class="nav-label text-[11px] font-medium px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant"
+              >7</span
+            >
+          </a>
+          <a
+            class="flex items-center gap-3 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150"
+            href="#backlog-section"
+          >
+            <span class="material-symbols-outlined">lightbulb</span>
+            <span class="nav-label text-sm">Demand</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150"
+            href="#active-delivery"
+          >
+            <span class="material-symbols-outlined">rocket_launch</span>
+            <span class="nav-label text-sm">Delivery</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150"
+            href="#"
+          >
+            <span class="material-symbols-outlined">verified</span>
+            <span class="nav-label text-sm">Quality</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150"
+            href="#maintenance-section"
+          >
+            <span class="material-symbols-outlined">dns</span>
+            <span class="nav-label text-sm">Operations</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150"
+            href="#upcoming-delivery"
+          >
+            <span class="material-symbols-outlined">folder_managed</span>
+            <span class="nav-label text-sm">Portfolio</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150"
+            href="#"
+          >
+            <span class="material-symbols-outlined">inventory_2</span>
+            <span class="nav-label text-sm">Registry</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-2.5 py-2 rounded-lg text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container dark:hover:bg-surface-dim hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150"
+            href="#"
+          >
+            <span class="material-symbols-outlined">settings</span>
+            <span class="nav-label text-sm">Settings</span>
+          </a>
+        </nav>
+        <!-- Sidebar Footer -->
+        <div class="pt-3 mt-3 border-t border-outline-variant/40 px-2">
+          <div class="flex items-center gap-2.5">
+            <img
+              alt="IT Manager profile avatar"
+              class="w-8 h-8 rounded-full object-cover shrink-0 bg-surface-container-high"
+              data-alt="A clean, professional studio headshot portrait of an Indonesian IT Manager in smart business casual attire, soft neutral light-gray background, natural high-key lighting, crisp modern SaaS avatar aesthetic."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE0VmKJBnlqpwbuJ8ivgefx0rurz0lWTajcEW3FPAttgND6hNaPCsRA8wN9JiZP_ietE99tbnuaZu1vuPMn0tULKT9nb9qRgqrecHJ88dO_-ecbSNxDHwILHEsPJC_po4pr2TOtVXu9-Y-C0nlIDbhY-16sGvtSfFn_umTynkaeUYFHcLBbCv43brWoKjWMF1gmudvvn5aF1-MIW7gfgbEQ5BK9Ec0JQ0SvjRixTL-2JymPq0g9UvKDlSClZ0A9Q"
+            />
+            <div class="sidebar-footer-text min-w-0">
+              <div class="text-xs font-semibold text-on-surface truncate">
+                Budi Santoso
+              </div>
+              <div class="text-[11px] text-on-surface-variant truncate">
+                IT Manager
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <!-- Main Content Column -->
+      <div class="flex-1 flex flex-col min-w-0">
+        <!-- Slim Top Bar (No border-b per Shell Border Ban; separated via tonal shift & subtle shadow) -->
+        <header
+          class="bg-surface/95 backdrop-blur-sm sticky top-0 z-20 flex justify-between items-center w-full px-8 py-3 shadow-[0_1px_2px_rgba(42,52,57,0.04)]"
+        >
+          <div class="flex items-center gap-6">
+            <!-- Breadcrumbs -->
+            <div class="flex items-center gap-2 text-sm">
+              <span class="text-on-surface-variant font-medium">Workspace</span>
+              <span class="text-outline-variant">/</span>
+              <span class="text-on-surface font-semibold">Dashboard</span>
+            </div>
+            <!-- Search / Command Entry -->
+            <button
+              class="hidden md:flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant text-xs transition-colors duration-150 w-64 justify-between"
+              type="button"
+            >
+              <span class="flex items-center gap-2">
+                <span class="material-symbols-outlined" style="font-size: 16px"
+                  >search</span
+                >
+                <span>Cari proyek, permintaan, insiden...</span>
+              </span>
+              <kbd
+                class="px-1.5 py-0.5 text-[10px] font-semibold bg-surface-container-lowest text-on-surface-variant rounded shadow-2xs"
+                >⌘K</kbd
+              >
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150"
+              title="Notifikasi"
+              type="button"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+              <span
+                class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"
+              ></span>
+            </button>
+            <button
+              class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150"
+              title="Bantuan"
+              type="button"
+            >
+              <span class="material-symbols-outlined">help</span>
+            </button>
+            <div class="h-5 w-px bg-outline-variant/40 mx-1"></div>
+            <button
+              class="flex items-center gap-2 pl-1 pr-2 py-1 rounded-lg hover:bg-surface-container-low transition-colors duration-150"
+              type="button"
+            >
+              <img
+                alt="IT Manager profile avatar"
+                class="w-7 h-7 rounded-full object-cover bg-surface-container-high"
+                data-alt="A clean, professional studio headshot portrait of an Indonesian IT Manager in smart business casual attire, soft neutral light-gray background, natural high-key lighting, crisp modern SaaS avatar aesthetic."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxQIwAZUNkJlNtKQGHnBjdXqaLYhVWN7F9AbeMQ9PNwvujKEF92SoqlF6NEMrxfhkJPQeBB9wGXIknGrlo-shyDUOk1NvcL9lzeyy7ZglEk7MVpTVHBrzmKDvUu8Cnz1n1ucXbS1tIetlHB_YVwYA8Gy6IC5xJ1nBbFNLeXeze7XLiIe_TutTifvYjMLnRxVZ2XlARvMRUZo6am-l0EeQgeKW3-KY97r9gP4vT-gZhw0BSB_FSQTWxpvp0gCE3ng"
+              />
+              <span class="text-xs font-medium text-on-surface hidden sm:inline"
+                >Budi Santoso</span
+              >
+            </button>
+          </div>
+        </header>
+        <!-- Main Canvas (1440px max-width, 24px section spacing) -->
+        <main class="flex-1 w-full max-w-[1440px] mx-auto px-8 py-7 space-y-6">
+          <!-- B. Page Introduction -->
+          <section
+            class="flex flex-col lg:flex-row lg:items-end justify-between gap-4"
+          >
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-3">
+                <h1
+                  class="text-[30px] font-bold tracking-tight text-on-surface leading-tight"
+                >
+                  IT Dashboard
+                </h1>
+                <span
+                  class="text-xs font-medium text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded"
+                  >Draft V3</span
+                >
+              </div>
+              <p class="text-sm text-on-surface-variant max-w-2xl">
+                Ringkasan eksekusi pengiriman aktif, kapasitas tim pengembang,
+                dan triase permintaan operasional untuk periode berjalan.
               </p>
-<div class="w-full h-1.5 bg-surface-container-high rounded-full mt-2 overflow-hidden">
-<div class="h-full bg-primary w-full rounded-full"></div>
-</div>
-</div>
-<!-- Metric 3: User Trial -->
-<div class="lg:col-span-4 bg-surface-container-low/60 rounded-lg p-3.5 flex flex-col justify-between">
-<div class="flex items-center justify-between">
-<span class="text-xs font-medium text-on-surface-variant">User Trial</span>
-<span class="text-xs font-semibold text-primary">Hari ke-6 / 14 hari kerja</span>
-</div>
-<p class="text-xs text-on-surface mt-1.5 leading-relaxed">
-                5 dari 9 kasus dieksekusi, 4 lulus, 1 feedback dalam tinjauan.
+            </div>
+            <!-- Filter Controls -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div
+                class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/40 text-xs font-medium text-on-surface shadow-2xs"
+              >
+                <span
+                  class="material-symbols-outlined text-on-surface-variant"
+                  style="font-size: 16px"
+                  >calendar_today</span
+                >
+                <span class="text-on-surface-variant">Periode:</span>
+                <span class="font-semibold">16–31 Des 2026</span>
+              </div>
+              <div
+                class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/40 text-xs font-medium text-on-surface shadow-2xs"
+              >
+                <span
+                  class="material-symbols-outlined text-on-surface-variant"
+                  style="font-size: 16px"
+                  >groups</span
+                >
+                <span class="text-on-surface-variant">Tim:</span>
+                <span class="font-semibold">Software Development</span>
+              </div>
+            </div>
+          </section>
+          <!-- C. Four KPI Cards -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- KPI 1 -->
+            <a
+              class="group bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 hover:border-primary/40 transition-all duration-150 flex flex-col justify-between"
+              href="#active-delivery"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-medium text-on-surface-variant"
+                  >Unit aktif</span
+                >
+                <span
+                  class="material-symbols-outlined text-primary"
+                  style="font-size: 20px"
+                  >rocket_launch</span
+                >
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span
+                  class="text-[32px] font-bold tracking-tight text-on-surface leading-none"
+                  >1</span
+                >
+                <span
+                  class="text-xs text-on-surface-variant group-hover:text-primary transition-colors flex items-center gap-0.5"
+                >
+                  Lihat
+                  <span
+                    class="material-symbols-outlined"
+                    style="font-size: 14px"
+                    >arrow_forward</span
+                  >
+                </span>
+              </div>
+              <p class="text-xs text-on-surface-variant mt-2.5">
+                dari 1 proyek induk
               </p>
-<p class="text-[11px] text-on-surface-variant mt-1.5 font-medium">
-                Catatan: Trial bukan acceptance; kunci sumber daya tetap aktif.
+            </a>
+            <!-- KPI 2 -->
+            <a
+              class="group bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 hover:border-primary/40 transition-all duration-150 flex flex-col justify-between"
+              href="#request-inbox"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-medium text-on-surface-variant"
+                  >Permintaan baru</span
+                >
+                <span
+                  class="material-symbols-outlined text-on-surface-variant"
+                  style="font-size: 20px"
+                  >inbox</span
+                >
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span
+                  class="text-[32px] font-bold tracking-tight text-on-surface leading-none"
+                  >7</span
+                >
+                <span
+                  class="text-xs text-on-surface-variant group-hover:text-primary transition-colors flex items-center gap-0.5"
+                >
+                  Triase
+                  <span
+                    class="material-symbols-outlined"
+                    style="font-size: 14px"
+                    >arrow_forward</span
+                  >
+                </span>
+              </div>
+              <p class="text-xs text-on-surface-variant mt-2.5">
+                2 perlu triase
               </p>
-</div>
-<!-- Next Action Callout -->
-<div class="lg:col-span-3 bg-primary-container/35 border border-primary/20 rounded-lg p-3.5 flex flex-col justify-between">
-<div>
-<div class="text-[11px] font-semibold text-primary uppercase tracking-wider">Tindakan Berikutnya</div>
-<div class="text-sm font-bold text-on-surface mt-1">Tinjau feedback FB-018</div>
-<div class="text-xs text-on-surface-variant mt-0.5">Business PIC: <span class="font-medium text-on-surface">Siti Rahma</span></div>
-</div>
-<button class="mt-3 w-full py-1.5 px-3 rounded-lg bg-primary hover:bg-primary-dim text-on-primary text-xs font-semibold transition-colors duration-150 flex items-center justify-center gap-1.5" type="button">
-<span>Tinjau Sekarang</span>
-<span class="material-symbols-outlined" style="font-size: 15px;">arrow_forward</span>
-</button>
-</div>
-</div>
-</section>
-<!-- E. Developer Workload & F. Needs Attention (2-Column Balanced Grid) -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-<!-- E. Developer Workload (7 cols) -->
-<section class="lg:col-span-7 bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-6 flex flex-col justify-between space-y-5">
-<div class="flex flex-wrap items-center justify-between gap-2">
-<div>
-<h2 class="text-base font-bold text-on-surface">Beban Kerja Pengembang</h2>
-<p class="text-xs text-on-surface-variant mt-0.5">Kapasitas mingguan nominal 40j per peran</p>
-</div>
-<!-- Legend -->
-<div class="flex flex-wrap items-center gap-3 text-[11px] text-on-surface-variant">
-<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-primary"></span>Pengembangan</span>
-<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-secondary-fixed-dim"></span>Pemeliharaan</span>
-<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-error"></span>Interupsi</span>
-<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-surface-container-high"></span>Cadangan (4j)</span>
-</div>
-</div>
-<div class="space-y-5">
-<!-- Row 1: Frontend — Andi Wijaya -->
-<div class="space-y-2">
-<div class="flex flex-wrap items-center justify-between gap-2">
-<div class="flex items-center gap-2.5">
-<span class="text-sm font-semibold text-on-surface">Frontend — Andi Wijaya</span>
-</div>
-<div class="flex items-center gap-2 text-xs">
-<span class="text-on-surface-variant">Tersedia (usable): <strong class="text-on-surface">34j</strong></span>
-<span class="text-outline-variant">•</span>
-<span class="font-semibold text-on-surface">Beban 29/34j (Normal)</span>
-</div>
-</div>
-<!-- Segmented Capacity Bar (Total 40j: 29j dev, 2j maint, 4j buffer, 5j free) -->
-<div class="w-full h-3 bg-surface-container-low rounded-full overflow-hidden flex">
-<div class="bg-primary h-full" style="width: 72.5%;" title="Pengembangan terencana: 29j"></div>
-<div class="bg-secondary-fixed-dim h-full" style="width: 5%;" title="Pemeliharaan: 2j"></div>
-<div class="bg-surface-container-high h-full border-l border-surface-container-lowest" style="width: 10%;" title="Cadangan: 4j"></div>
-</div>
-<div class="text-[11px] text-on-surface-variant flex flex-wrap gap-x-3">
-<span>40j minggu nominal</span>
-<span>4j cadangan</span>
-<span>2j pemeliharaan</span>
-<span>29j pengembangan terencana</span>
-</div>
-</div>
-<!-- Row 2: Backend — Dewi Lestari -->
-<div class="space-y-2 pt-2 border-t border-outline-variant/20">
-<div class="flex flex-wrap items-center justify-between gap-2">
-<div class="flex items-center gap-2.5">
-<span class="text-sm font-semibold text-on-surface">Backend — Dewi Lestari</span>
-</div>
-<div class="flex items-center gap-2 text-xs">
-<span class="text-on-surface-variant">Tersedia (usable): <strong class="text-on-surface">30j</strong></span>
-<span class="text-outline-variant">•</span>
-<span class="font-semibold text-error">Beban 31/30j (Peringatan kelebihan beban 1j)</span>
-</div>
-</div>
-<!-- Segmented Capacity Bar (Total 40j: 31j dev, 6j emergency, 4j buffer -> exceeds 40j slightly, scaled proportionally) -->
-<div class="w-full h-3 bg-surface-container-low rounded-full overflow-hidden flex">
-<div class="bg-primary h-full" style="width: 75.6%;" title="Pengembangan terencana: 31j"></div>
-<div class="bg-error h-full" style="width: 14.6%;" title="Interupsi darurat: 6j"></div>
-<div class="bg-surface-container-high h-full border-l border-surface-container-lowest" style="width: 9.8%;" title="Cadangan: 4j"></div>
-</div>
-<div class="text-[11px] text-on-surface-variant flex flex-wrap gap-x-3">
-<span>40j minggu nominal</span>
-<span>4j cadangan</span>
-<span class="text-error font-medium">6j interupsi darurat</span>
-<span>31j pengembangan terencana</span>
-</div>
-</div>
-</div>
-<!-- Explicit Note -->
-<div class="bg-surface-container-low rounded-lg px-3.5 py-2.5 text-xs text-on-surface-variant flex items-start gap-2">
-<span class="material-symbols-outlined text-on-surface-variant shrink-0" style="font-size: 16px;">info</span>
-<span>Interupsi memengaruhi prakiraan (forecast) dan memerlukan penjadwalan ulang, bukan lembur otomatis.</span>
-</div>
-</section>
-<!-- F. Needs Attention (5 cols) -->
-<section class="lg:col-span-5 bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-6 space-y-4">
-<div class="flex items-center justify-between">
-<h2 class="text-base font-bold text-on-surface">Perlu Perhatian</h2>
-<span class="text-xs text-on-surface-variant">4 item prioritas</span>
-</div>
-<div class="divide-y divide-outline-variant/25">
-<!-- Item 1: Critical Blocker -->
-<div class="py-3 first:pt-0 flex items-center justify-between gap-3">
-<div class="space-y-0.5 min-w-0">
-<div class="flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-error shrink-0"></span>
-<span class="text-xs font-semibold text-error">Blocker kritis</span>
-</div>
-<div class="text-sm font-semibold text-on-surface truncate">INC-409 timeout sinkronisasi</div>
-<div class="text-xs text-on-surface-variant">Owner: Dewi Lestari</div>
-</div>
-<a class="shrink-0 px-3 py-1.5 rounded-lg bg-error text-on-error text-xs font-semibold hover:bg-error-dim transition-colors" href="#maintenance-section">Buka Insiden</a>
-</div>
-<!-- Item 2: Manager Decision -->
-<div class="py-3 flex items-center justify-between gap-3">
-<div class="space-y-0.5 min-w-0">
-<div class="flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-primary shrink-0"></span>
-<span class="text-xs font-semibold text-primary">Menunggu keputusan Manager</span>
-</div>
-<div class="text-sm font-semibold text-on-surface truncate">CR-018</div>
-<div class="text-xs text-on-surface-variant">Owner: Budi Santoso</div>
-</div>
-<button class="shrink-0 px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface text-xs font-semibold transition-colors" type="button">Putuskan</button>
-</div>
-<!-- Item 3: Scope Approval -->
-<div class="py-3 flex items-center justify-between gap-3">
-<div class="space-y-0.5 min-w-0">
-<div class="flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-outline shrink-0"></span>
-<span class="text-xs font-medium text-on-surface-variant">Persetujuan scope tertunda</span>
-</div>
-<div class="text-sm font-semibold text-on-surface truncate">1 item pending scope approval</div>
-<div class="text-xs text-on-surface-variant">Menunggu verifikasi baseline</div>
-</div>
-<button class="shrink-0 px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface text-xs font-semibold transition-colors" type="button">Tinjau Scope</button>
-</div>
-<!-- Item 4: Aged Request -->
-<div class="py-3 last:pb-0 flex items-center justify-between gap-3">
-<div class="space-y-0.5 min-w-0">
-<div class="flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-outline shrink-0"></span>
-<span class="text-xs font-medium text-on-surface-variant">Permintaan melewati batas umur</span>
-</div>
-<div class="text-sm font-semibold text-on-surface truncate">REQ-1042</div>
-<div class="text-xs text-on-surface-variant">Perlu triase segera</div>
-</div>
-<a class="shrink-0 px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface text-xs font-semibold transition-colors" href="#request-inbox">Triase Sekarang</a>
-</div>
-</div>
-</section>
-</div>
-<!-- G. Upcoming Delivery (Modern Horizontal Timeline / Lane Visualization) -->
-<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-6 space-y-5" id="upcoming-delivery">
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-<div>
-<h2 class="text-base font-bold text-on-surface">Pengiriman Mendatang (Antrean Eksekusi)</h2>
-<p class="text-xs text-on-surface-variant mt-0.5">
-                Tidak ada unit pengembangan kedua yang aktif selama kunci sumber daya tim masih ditahan oleh PRJ-024/R1.
+            </a>
+            <!-- KPI 3 -->
+            <a
+              class="group bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 hover:border-primary/40 transition-all duration-150 flex flex-col justify-between"
+              href="#upcoming-delivery"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-medium text-on-surface-variant"
+                  >Backlog siap</span
+                >
+                <span
+                  class="material-symbols-outlined text-on-surface-variant"
+                  style="font-size: 20px"
+                  >layers</span
+                >
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span
+                  class="text-[32px] font-bold tracking-tight text-on-surface leading-none"
+                  >2
+                  <span class="text-lg font-semibold text-on-surface-variant"
+                    >unit</span
+                  ></span
+                >
+                <span
+                  class="text-xs text-on-surface-variant group-hover:text-primary transition-colors flex items-center gap-0.5"
+                >
+                  Antrean
+                  <span
+                    class="material-symbols-outlined"
+                    style="font-size: 14px"
+                    >arrow_forward</span
+                  >
+                </span>
+              </div>
+              <p class="text-xs text-on-surface-variant mt-2.5">
+                estimasi mulai, bukan komitmen
               </p>
-</div>
-<span class="text-xs font-medium text-on-surface-variant bg-surface-container-low px-2.5 py-1 rounded-lg self-start sm:self-auto">
-              1 Aktif • 2 Siap (Backlog)
-            </span>
-</div>
-<!-- Horizontal Lane Visualization -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-<!-- Lane 1: Active Unit -->
-<div class="rounded-xl border-2 border-primary/30 bg-primary-container/15 p-4 flex flex-col justify-between space-y-3">
-<div class="space-y-1">
-<div class="flex items-center justify-between">
-<span class="text-xs font-bold text-primary">PRJ-024/R1</span>
-<span class="text-[11px] font-semibold text-primary bg-primary-container px-2 py-0.5 rounded">Aktif • User Trial</span>
-</div>
-<div class="text-sm font-bold text-on-surface">Portal Cabang — Rilis 1</div>
-</div>
-<div class="pt-2 border-t border-primary/15 space-y-1 text-xs">
-<div class="flex justify-between">
-<span class="text-on-surface-variant">Komitmen:</span>
-<span class="font-semibold text-on-surface">30 Des 2026</span>
-</div>
-<div class="flex justify-between">
-<span class="text-on-surface-variant">Prakiraan (Forecast):</span>
-<span class="font-bold text-error">5 Jan 2027</span>
-</div>
-</div>
-</div>
-<!-- Lane 2: Ready Backlog 1 -->
-<div class="rounded-xl border border-outline-variant/40 bg-surface-container-low/50 p-4 flex flex-col justify-between space-y-3 relative">
-<div class="space-y-1">
-<div class="flex items-center justify-between">
-<span class="text-xs font-bold text-on-surface">PRJ-025/R1</span>
-<span class="text-[11px] font-medium text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded">Backlog Siap</span>
-</div>
-<div class="text-sm font-semibold text-on-surface">Integrasi Kasir Cabang</div>
-<div class="text-[11px] text-on-surface-variant flex items-center gap-1 pt-1">
-<span class="material-symbols-outlined" style="font-size: 14px;">link</span>
-<span>Bergantung pada closure PRJ-024/R1 &amp; pelepasan kunci tim</span>
-</div>
-</div>
-<div class="pt-2 border-t border-outline-variant/25 flex justify-between items-center text-xs">
-<span class="text-on-surface-variant">Mulai (estimasi/tentatif):</span>
-<span class="font-semibold text-on-surface">6 Jan 2027</span>
-</div>
-</div>
-<!-- Lane 3: Ready Backlog 2 -->
-<div class="rounded-xl border border-outline-variant/40 bg-surface-container-low/50 p-4 flex flex-col justify-between space-y-3">
-<div class="space-y-1">
-<div class="flex items-center justify-between">
-<span class="text-xs font-bold text-on-surface">PRJ-026/R1</span>
-<span class="text-[11px] font-medium text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded">Backlog Siap</span>
-</div>
-<div class="text-sm font-semibold text-on-surface">Otomasi Rekonsiliasi Harian</div>
-<div class="text-[11px] text-on-surface-variant flex items-center gap-1 pt-1">
-<span class="material-symbols-outlined" style="font-size: 14px;">link</span>
-<span>Bergantung pada closure PRJ-024/R1 &amp; pelepasan kunci tim</span>
-</div>
-</div>
-<div class="pt-2 border-t border-outline-variant/25 flex justify-between items-center text-xs">
-<span class="text-on-surface-variant">Mulai (estimasi/tentatif):</span>
-<span class="font-semibold text-on-surface">19 Jan 2027</span>
-</div>
-</div>
-</div>
-</section>
-<!-- H. Request Inbox & Development Backlog (Concise 2-Column List Sections) -->
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-<!-- Request Inbox -->
-<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-6 space-y-4" id="request-inbox">
-<div class="flex items-center justify-between">
-<div>
-<h2 class="text-base font-bold text-on-surface">Kotak Masuk Permintaan</h2>
-<p class="text-xs text-on-surface-variant">7 permintaan baru • 2 perlu triase</p>
-</div>
-<a class="text-xs font-semibold text-primary hover:underline flex items-center gap-1" href="#">
-                Lihat semua <span class="material-symbols-outlined" style="font-size: 14px;">arrow_forward</span>
-</a>
-</div>
-<div class="divide-y divide-outline-variant/25">
-<div class="py-3 first:pt-0 flex items-center justify-between gap-3">
-<div class="min-w-0">
-<div class="flex items-center gap-2">
-<span class="text-xs font-semibold text-on-surface">REQ-1042</span>
-<span class="text-[11px] font-medium text-error">Melewati batas umur (4 hari)</span>
-</div>
-<div class="text-sm text-on-surface truncate mt-0.5">Penambahan hak akses laporan cabang</div>
-</div>
-<span class="text-xs font-medium text-on-surface-variant shrink-0">Perlu Triase</span>
-</div>
-<div class="py-3 flex items-center justify-between gap-3">
-<div class="min-w-0">
-<div class="flex items-center gap-2">
-<span class="text-xs font-semibold text-on-surface">REQ-1045</span>
-<span class="text-[11px] text-on-surface-variant">Umur 1 hari</span>
-</div>
-<div class="text-sm text-on-surface truncate mt-0.5">Penyesuaian format ekspor CSV akuntansi</div>
-</div>
-<span class="text-xs font-medium text-on-surface-variant shrink-0">Perlu Triase</span>
-</div>
-<div class="py-3 last:pb-0 flex items-center justify-between gap-3">
-<div class="min-w-0">
-<div class="flex items-center gap-2">
-<span class="text-xs font-semibold text-on-surface">REQ-1046</span>
-<span class="text-[11px] text-on-surface-variant">Umur 6 jam</span>
-</div>
-<div class="text-sm text-on-surface truncate mt-0.5">Permintaan integrasi SSO divisi audit</div>
-</div>
-<span class="text-xs font-medium text-primary shrink-0">Dalam Tinjauan</span>
-</div>
-</div>
-</section>
-<!-- Development Backlog -->
-<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-6 space-y-4" id="backlog-section">
-<div class="flex items-center justify-between">
-<div>
-<h2 class="text-base font-bold text-on-surface">Backlog Pengembangan</h2>
-<p class="text-xs text-on-surface-variant">Memisahkan backlog siap (ready) dan backlog demand</p>
-</div>
-<a class="text-xs font-semibold text-primary hover:underline flex items-center gap-1" href="#">
-                Lihat semua <span class="material-symbols-outlined" style="font-size: 14px;">arrow_forward</span>
-</a>
-</div>
-<div class="divide-y divide-outline-variant/25">
-<div class="py-3 first:pt-0 flex items-center justify-between gap-3">
-<div class="min-w-0">
-<div class="flex items-center gap-2">
-<span class="text-xs font-semibold text-on-surface">PRJ-025/R1</span>
-<span class="text-[11px] font-semibold text-primary bg-primary-container/50 px-1.5 py-0.5 rounded">Ready Backlog</span>
-</div>
-<div class="text-sm text-on-surface truncate mt-0.5">Integrasi Kasir Cabang</div>
-</div>
-<span class="text-xs text-on-surface-variant shrink-0">Siap dimulai</span>
-</div>
-<div class="py-3 flex items-center justify-between gap-3">
-<div class="min-w-0">
-<div class="flex items-center gap-2">
-<span class="text-xs font-semibold text-on-surface">PRJ-026/R1</span>
-<span class="text-[11px] font-semibold text-primary bg-primary-container/50 px-1.5 py-0.5 rounded">Ready Backlog</span>
-</div>
-<div class="text-sm text-on-surface truncate mt-0.5">Otomasi Rekonsiliasi Harian</div>
-</div>
-<span class="text-xs text-on-surface-variant shrink-0">Siap dimulai</span>
-</div>
-<div class="py-3 last:pb-0 flex items-center justify-between gap-3">
-<div class="min-w-0">
-<div class="flex items-center gap-2">
-<span class="text-xs font-semibold text-on-surface">DMD-089</span>
-<span class="text-[11px] font-medium text-on-surface-variant bg-surface-container-low px-1.5 py-0.5 rounded">Demand Backlog</span>
-</div>
-<div class="text-sm text-on-surface truncate mt-0.5">Portal Vendor &amp; Penagihan Elektronik</div>
-</div>
-<span class="text-xs text-on-surface-variant shrink-0">Menunggu scope</span>
-</div>
-</div>
-</section>
-</div>
-<!-- I. Maintenance & Emergency + Recent Activity -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-6">
-<!-- Maintenance & Emergency (6 cols) -->
-<section class="lg:col-span-6 bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-6 space-y-4" id="maintenance-section">
-<div class="flex items-center justify-between">
-<h2 class="text-base font-bold text-on-surface">Pemeliharaan &amp; Darurat</h2>
-<span class="text-xs font-semibold text-error">1 Insiden Mendesak</span>
-</div>
-<div class="rounded-lg bg-error-container/15 border border-error/25 p-4 space-y-2">
-<div class="flex items-center justify-between">
-<span class="text-sm font-bold text-error">INC-409 — Timeout sinkronisasi</span>
-<span class="text-xs font-semibold text-error">6j interupsi Backend</span>
-</div>
-<p class="text-xs text-on-surface-variant">
-                Terkait unit aktif <strong class="text-on-surface">PRJ-024/R1</strong>. Memengaruhi kapasitas Dewi Lestari dan memerlukan verifikasi ulang pada jalur pengujian internal.
+            </a>
+            <!-- KPI 4 -->
+            <a
+              class="group bg-surface-container-lowest rounded-xl p-5 border border-error/30 hover:border-error/60 transition-all duration-150 flex flex-col justify-between"
+              href="#maintenance-section"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-medium text-error"
+                  >Insiden mendesak</span
+                >
+                <span
+                  class="material-symbols-outlined text-error"
+                  style="font-size: 20px"
+                  >warning</span
+                >
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span
+                  class="text-[32px] font-bold tracking-tight text-error leading-none"
+                  >1</span
+                >
+                <span
+                  class="text-xs text-error group-hover:underline flex items-center gap-0.5"
+                >
+                  Tangani
+                  <span
+                    class="material-symbols-outlined"
+                    style="font-size: 14px"
+                    >arrow_forward</span
+                  >
+                </span>
+              </div>
+              <p class="text-xs text-on-surface-variant mt-2.5">
+                INC-409 timeout sinkronisasi
               </p>
-<div class="pt-1 flex items-center justify-between text-xs">
-<span class="text-on-surface-variant">Jalur verifikasi: <strong class="text-on-surface">Staging → Regresi Sync</strong></span>
-<button class="font-semibold text-error hover:underline" type="button">Lihat Log Insiden</button>
-</div>
-</div>
-<div class="flex items-center justify-between text-xs text-on-surface-variant pt-1">
-<span>Tiket pemeliharaan terbuka: <strong class="text-on-surface">2 tiket rutin</strong> (2j alokasi Frontend)</span>
-<a class="text-primary font-semibold hover:underline" href="#">Kelola</a>
-</div>
-</section>
-<!-- Recent Activity (6 cols) -->
-<section class="lg:col-span-6 bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-6 space-y-4">
-<div class="flex items-center justify-between">
-<h2 class="text-base font-bold text-on-surface">Aktivitas Terbaru</h2>
-<span class="text-xs text-on-surface-variant">Kronologis</span>
-</div>
-<div class="space-y-3.5 text-xs">
-<div class="flex items-start justify-between gap-4">
-<div class="text-on-surface">
-<strong class="font-semibold">Dewi Lestari</strong> memperbarui status <strong class="font-semibold">INC-409</strong> ke <span class="text-error font-medium">Investigasi Aktif</span>
-</div>
-<span class="text-on-surface-variant shrink-0">22 Des 2026, 14:15</span>
-</div>
-<div class="flex items-start justify-between gap-4">
-<div class="text-on-surface">
-<strong class="font-semibold">Siti Rahma</strong> mengirimkan umpan balik <strong class="font-semibold">FB-018</strong> pada <strong class="font-semibold">PRJ-024/R1</strong>
-</div>
-<span class="text-on-surface-variant shrink-0">22 Des 2026, 11:40</span>
-</div>
-<div class="flex items-start justify-between gap-4">
-<div class="text-on-surface">
-<strong class="font-semibold">Andi Wijaya</strong> menyelesaikan eksekusi 24/24 tes wajib <strong class="font-semibold">Internal Testing</strong>
-</div>
-<span class="text-on-surface-variant shrink-0">21 Des 2026, 17:05</span>
-</div>
-<div class="flex items-start justify-between gap-4">
-<div class="text-on-surface">
-<strong class="font-semibold">Budi Santoso</strong> meninjau permintaan <strong class="font-semibold">CR-018</strong> (Menunggu keputusan)
+            </a>
+          </section>
+          <!-- D. Featured Active Delivery (Distinctive Wide Editorial Section) -->
+          <section
+            class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-6 space-y-6"
+            id="active-delivery"
+          >
+            <!-- Top Header Row -->
+            <div
+              class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-outline-variant/25"
+            >
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span
+                    class="text-xs font-semibold tracking-wide text-primary bg-primary-container/60 px-2 py-0.5 rounded"
+                    >PRJ-024</span
+                  >
+                  <h2 class="text-xl font-bold text-on-surface">
+                    Portal Cabang — Rilis 1
+                  </h2>
+                  <span
+                    class="text-xs text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded"
+                    >Scope baseline v1.4</span
+                  >
                 </div>
-<span class="text-on-surface-variant shrink-0">21 Des 2026, 09:30</span>
-</div>
-</div>
-</section>
-</div>
-</main>
-</div>
-</div>
-<script>
-    const sidebar = document.getElementById('sidebar');
-    const collapseBtn = document.getElementById('collapse-btn');
-    if (collapseBtn && sidebar) {
-      collapseBtn.addEventListener('click', () => {
-        sidebar.classList.toggle('sidebar-collapsed');
-      });
-    }
-  </script>
-</body></html>
+                <div
+                  class="flex flex-wrap items-center gap-4 text-xs text-on-surface-variant"
+                >
+                  <span class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-primary"></span>
+                    Fase:
+                    <strong class="text-on-surface font-semibold"
+                      >User Trial</strong
+                    >
+                  </span>
+                  <span class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-error"></span>
+                    Kesehatan:
+                    <strong class="text-error font-semibold"
+                      >Perlu perhatian</strong
+                    >
+                  </span>
+                  <span class="flex items-center gap-1.5">
+                    <span
+                      class="material-symbols-outlined text-on-surface-variant"
+                      style="font-size: 15px"
+                      >lock</span
+                    >
+                    Kunci sumber daya tim:
+                    <strong class="text-on-surface font-medium"
+                      >Aktif sampai closure atau pengecualian resmi</strong
+                    >
+                  </span>
+                </div>
+              </div>
+              <!-- Separate Dates: Komitmen vs Forecast -->
+              <div
+                class="flex items-center gap-6 shrink-0 bg-surface-container-low/70 px-4 py-2.5 rounded-lg"
+              >
+                <div>
+                  <div class="text-[11px] text-on-surface-variant">
+                    Tanggal Komitmen
+                  </div>
+                  <div class="text-sm font-semibold text-on-surface">
+                    30 Des 2026
+                  </div>
+                </div>
+                <div class="h-7 w-px bg-outline-variant/40"></div>
+                <div>
+                  <div class="text-[11px] text-on-surface-variant">
+                    Tanggal Prakiraan (Forecast)
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-bold text-on-surface"
+                      >5 Jan 2027</span
+                    >
+                    <span class="text-[11px] font-semibold text-error"
+                      >+4 hari kerja varians</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Horizontal 6-Step Lifecycle Stepper -->
+            <div class="py-1">
+              <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
+                <!-- Step 1 -->
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0"
+                    >
+                      <span
+                        class="material-symbols-outlined"
+                        style="font-size: 13px"
+                        >check</span
+                      >
+                    </span>
+                    <div class="h-0.5 flex-1 bg-primary"></div>
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold text-on-surface">
+                      Scope approved
+                    </div>
+                    <div class="text-[11px] text-on-surface-variant">
+                      Selesai
+                    </div>
+                  </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0"
+                    >
+                      <span
+                        class="material-symbols-outlined"
+                        style="font-size: 13px"
+                        >check</span
+                      >
+                    </span>
+                    <div class="h-0.5 flex-1 bg-primary"></div>
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold text-on-surface">
+                      Development complete
+                    </div>
+                    <div class="text-[11px] text-on-surface-variant">
+                      Selesai
+                    </div>
+                  </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0"
+                    >
+                      <span
+                        class="material-symbols-outlined"
+                        style="font-size: 13px"
+                        >check</span
+                      >
+                    </span>
+                    <div class="h-0.5 flex-1 bg-primary"></div>
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold text-on-surface">
+                      Internal testing passed
+                    </div>
+                    <div class="text-[11px] text-on-surface-variant">
+                      Selesai
+                    </div>
+                  </div>
+                </div>
+                <!-- Step 4 (Active) -->
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="w-5 h-5 rounded-full bg-primary-container border-2 border-primary flex items-center justify-center shrink-0"
+                    >
+                      <span class="w-2 h-2 rounded-full bg-primary"></span>
+                    </span>
+                    <div class="h-0.5 flex-1 bg-outline-variant/40"></div>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold text-primary">
+                      User Trial active
+                    </div>
+                    <div class="text-[11px] text-primary font-medium">
+                      Aktif saat ini
+                    </div>
+                  </div>
+                </div>
+                <!-- Step 5 -->
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="w-5 h-5 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center shrink-0"
+                    >
+                      <span
+                        class="text-[10px] font-semibold text-on-surface-variant"
+                        >5</span
+                      >
+                    </span>
+                    <div class="h-0.5 flex-1 bg-outline-variant/40"></div>
+                  </div>
+                  <div>
+                    <div class="text-xs font-medium text-on-surface-variant">
+                      Acceptance pending
+                    </div>
+                    <div class="text-[11px] text-on-surface-variant/75">
+                      Menunggu
+                    </div>
+                  </div>
+                </div>
+                <!-- Step 6 -->
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="w-5 h-5 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center shrink-0"
+                    >
+                      <span
+                        class="text-[10px] font-semibold text-on-surface-variant"
+                        >6</span
+                      >
+                    </span>
+                  </div>
+                  <div>
+                    <div class="text-xs font-medium text-on-surface-variant">
+                      Closure pending
+                    </div>
+                    <div class="text-[11px] text-on-surface-variant/75">
+                      Menunggu
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Three Compact Progress Metrics + Next Action -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-2">
+              <!-- Metric 1: Development -->
+              <div
+                class="lg:col-span-2 bg-surface-container-low/60 rounded-lg p-3.5 flex flex-col justify-between"
+              >
+                <div class="text-xs font-medium text-on-surface-variant">
+                  Development
+                </div>
+                <div class="text-2xl font-bold text-on-surface mt-1">100%</div>
+                <div
+                  class="w-full h-1.5 bg-surface-container-high rounded-full mt-2 overflow-hidden"
+                >
+                  <div class="h-full bg-primary w-full rounded-full"></div>
+                </div>
+              </div>
+              <!-- Metric 2: Internal Testing -->
+              <div
+                class="lg:col-span-3 bg-surface-container-low/60 rounded-lg p-3.5 flex flex-col justify-between"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-medium text-on-surface-variant"
+                    >Internal Testing</span
+                  >
+                  <span class="text-sm font-bold text-on-surface">100%</span>
+                </div>
+                <p
+                  class="text-xs text-on-surface-variant mt-1.5 leading-relaxed"
+                >
+                  24 dari 24 tes wajib lulus pada build saat ini.
+                </p>
+                <div
+                  class="w-full h-1.5 bg-surface-container-high rounded-full mt-2 overflow-hidden"
+                >
+                  <div class="h-full bg-primary w-full rounded-full"></div>
+                </div>
+              </div>
+              <!-- Metric 3: User Trial -->
+              <div
+                class="lg:col-span-4 bg-surface-container-low/60 rounded-lg p-3.5 flex flex-col justify-between"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-medium text-on-surface-variant"
+                    >User Trial</span
+                  >
+                  <span class="text-xs font-semibold text-primary"
+                    >Hari ke-6 / 14 hari kerja</span
+                  >
+                </div>
+                <p class="text-xs text-on-surface mt-1.5 leading-relaxed">
+                  5 dari 9 kasus dieksekusi, 4 lulus, 1 feedback dalam tinjauan.
+                </p>
+                <p
+                  class="text-[11px] text-on-surface-variant mt-1.5 font-medium"
+                >
+                  Catatan: Trial bukan acceptance; kunci sumber daya tetap
+                  aktif.
+                </p>
+              </div>
+              <!-- Next Action Callout -->
+              <div
+                class="lg:col-span-3 bg-primary-container/35 border border-primary/20 rounded-lg p-3.5 flex flex-col justify-between"
+              >
+                <div>
+                  <div
+                    class="text-[11px] font-semibold text-primary uppercase tracking-wider"
+                  >
+                    Tindakan Berikutnya
+                  </div>
+                  <div class="text-sm font-bold text-on-surface mt-1">
+                    Tinjau feedback FB-018
+                  </div>
+                  <div class="text-xs text-on-surface-variant mt-0.5">
+                    Business PIC:
+                    <span class="font-medium text-on-surface"
+                      >Jaka Sembung</span
+                    >
+                  </div>
+                </div>
+                <button
+                  class="mt-3 w-full py-1.5 px-3 rounded-lg bg-primary hover:bg-primary-dim text-on-primary text-xs font-semibold transition-colors duration-150 flex items-center justify-center gap-1.5"
+                  type="button"
+                >
+                  <span>Tinjau Sekarang</span>
+                  <span
+                    class="material-symbols-outlined"
+                    style="font-size: 15px"
+                    >arrow_forward</span
+                  >
+                </button>
+              </div>
+            </div>
+          </section>
+          <!-- E. Developer Workload & F. Needs Attention (2-Column Balanced Grid) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- E. Developer Workload (7 cols) -->
+            <section
+              class="lg:col-span-7 bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-6 flex flex-col justify-between space-y-5"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-bold text-on-surface">
+                    Beban Kerja Pengembang
+                  </h2>
+                  <p class="text-xs text-on-surface-variant mt-0.5">
+                    Kapasitas mingguan nominal 40j per peran
+                  </p>
+                </div>
+                <!-- Legend -->
+                <div
+                  class="flex flex-wrap items-center gap-3 text-[11px] text-on-surface-variant"
+                >
+                  <span class="flex items-center gap-1.5"
+                    ><span class="w-2.5 h-2.5 rounded-xs bg-primary"></span
+                    >Pengembangan</span
+                  >
+                  <span class="flex items-center gap-1.5"
+                    ><span
+                      class="w-2.5 h-2.5 rounded-xs bg-secondary-fixed-dim"
+                    ></span
+                    >Pemeliharaan</span
+                  >
+                  <span class="flex items-center gap-1.5"
+                    ><span class="w-2.5 h-2.5 rounded-xs bg-error"></span
+                    >Interupsi</span
+                  >
+                  <span class="flex items-center gap-1.5"
+                    ><span
+                      class="w-2.5 h-2.5 rounded-xs bg-surface-container-high"
+                    ></span
+                    >Cadangan (4j)</span
+                  >
+                </div>
+              </div>
+              <div class="space-y-5">
+                <!-- Row 1: Frontend — Andi Wijaya -->
+                <div class="space-y-2">
+                  <div
+                    class="flex flex-wrap items-center justify-between gap-2"
+                  >
+                    <div class="flex items-center gap-2.5">
+                      <span class="text-sm font-semibold text-on-surface"
+                        >Frontend — Andi Wijaya</span
+                      >
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                      <span class="text-on-surface-variant"
+                        >Tersedia (usable):
+                        <strong class="text-on-surface">34j</strong></span
+                      >
+                      <span class="text-outline-variant">•</span>
+                      <span class="font-semibold text-on-surface"
+                        >Beban 29/34j (Normal)</span
+                      >
+                    </div>
+                  </div>
+                  <!-- Segmented Capacity Bar (Total 40j: 29j dev, 2j maint, 4j buffer, 5j free) -->
+                  <div
+                    class="w-full h-3 bg-surface-container-low rounded-full overflow-hidden flex"
+                  >
+                    <div
+                      class="bg-primary h-full"
+                      style="width: 72.5%"
+                      title="Pengembangan terencana: 29j"
+                    ></div>
+                    <div
+                      class="bg-secondary-fixed-dim h-full"
+                      style="width: 5%"
+                      title="Pemeliharaan: 2j"
+                    ></div>
+                    <div
+                      class="bg-surface-container-high h-full border-l border-surface-container-lowest"
+                      style="width: 10%"
+                      title="Cadangan: 4j"
+                    ></div>
+                  </div>
+                  <div
+                    class="text-[11px] text-on-surface-variant flex flex-wrap gap-x-3"
+                  >
+                    <span>40j minggu nominal</span>
+                    <span>4j cadangan</span>
+                    <span>2j pemeliharaan</span>
+                    <span>29j pengembangan terencana</span>
+                  </div>
+                </div>
+                <!-- Row 2: Backend — Dewi Lestari -->
+                <div class="space-y-2 pt-2 border-t border-outline-variant/20">
+                  <div
+                    class="flex flex-wrap items-center justify-between gap-2"
+                  >
+                    <div class="flex items-center gap-2.5">
+                      <span class="text-sm font-semibold text-on-surface"
+                        >Backend — Dewi Lestari</span
+                      >
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                      <span class="text-on-surface-variant"
+                        >Tersedia (usable):
+                        <strong class="text-on-surface">30j</strong></span
+                      >
+                      <span class="text-outline-variant">•</span>
+                      <span class="font-semibold text-error"
+                        >Beban 31/30j (Peringatan kelebihan beban 1j)</span
+                      >
+                    </div>
+                  </div>
+                  <!-- Segmented Capacity Bar (Total 40j: 31j dev, 6j emergency, 4j buffer -> exceeds 40j slightly, scaled proportionally) -->
+                  <div
+                    class="w-full h-3 bg-surface-container-low rounded-full overflow-hidden flex"
+                  >
+                    <div
+                      class="bg-primary h-full"
+                      style="width: 75.6%"
+                      title="Pengembangan terencana: 31j"
+                    ></div>
+                    <div
+                      class="bg-error h-full"
+                      style="width: 14.6%"
+                      title="Interupsi darurat: 6j"
+                    ></div>
+                    <div
+                      class="bg-surface-container-high h-full border-l border-surface-container-lowest"
+                      style="width: 9.8%"
+                      title="Cadangan: 4j"
+                    ></div>
+                  </div>
+                  <div
+                    class="text-[11px] text-on-surface-variant flex flex-wrap gap-x-3"
+                  >
+                    <span>40j minggu nominal</span>
+                    <span>4j cadangan</span>
+                    <span class="text-error font-medium"
+                      >6j interupsi darurat</span
+                    >
+                    <span>31j pengembangan terencana</span>
+                  </div>
+                </div>
+              </div>
+              <!-- Explicit Note -->
+              <div
+                class="bg-surface-container-low rounded-lg px-3.5 py-2.5 text-xs text-on-surface-variant flex items-start gap-2"
+              >
+                <span
+                  class="material-symbols-outlined text-on-surface-variant shrink-0"
+                  style="font-size: 16px"
+                  >info</span
+                >
+                <span
+                  >Interupsi memengaruhi prakiraan (forecast) dan memerlukan
+                  penjadwalan ulang, bukan lembur otomatis.</span
+                >
+              </div>
+            </section>
+            <!-- F. Needs Attention (5 cols) -->
+            <section
+              class="lg:col-span-5 bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-6 space-y-4"
+            >
+              <div class="flex items-center justify-between">
+                <h2 class="text-base font-bold text-on-surface">
+                  Perlu Perhatian
+                </h2>
+                <span class="text-xs text-on-surface-variant"
+                  >4 item prioritas</span
+                >
+              </div>
+              <div class="divide-y divide-outline-variant/25">
+                <!-- Item 1: Critical Blocker -->
+                <div
+                  class="py-3 first:pt-0 flex items-center justify-between gap-3"
+                >
+                  <div class="space-y-0.5 min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span
+                        class="w-2 h-2 rounded-full bg-error shrink-0"
+                      ></span>
+                      <span class="text-xs font-semibold text-error"
+                        >Blocker kritis</span
+                      >
+                    </div>
+                    <div class="text-sm font-semibold text-on-surface truncate">
+                      INC-409 timeout sinkronisasi
+                    </div>
+                    <div class="text-xs text-on-surface-variant">
+                      Owner: Dewi Lestari
+                    </div>
+                  </div>
+                  <a
+                    class="shrink-0 px-3 py-1.5 rounded-lg bg-error text-on-error text-xs font-semibold hover:bg-error-dim transition-colors"
+                    href="#maintenance-section"
+                    >Buka Insiden</a
+                  >
+                </div>
+                <!-- Item 2: Manager Decision -->
+                <div class="py-3 flex items-center justify-between gap-3">
+                  <div class="space-y-0.5 min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span
+                        class="w-2 h-2 rounded-full bg-primary shrink-0"
+                      ></span>
+                      <span class="text-xs font-semibold text-primary"
+                        >Menunggu keputusan Manager</span
+                      >
+                    </div>
+                    <div class="text-sm font-semibold text-on-surface truncate">
+                      CR-018
+                    </div>
+                    <div class="text-xs text-on-surface-variant">
+                      Owner: Budi Santoso
+                    </div>
+                  </div>
+                  <button
+                    class="shrink-0 px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface text-xs font-semibold transition-colors"
+                    type="button"
+                  >
+                    Putuskan
+                  </button>
+                </div>
+                <!-- Item 3: Scope Approval -->
+                <div class="py-3 flex items-center justify-between gap-3">
+                  <div class="space-y-0.5 min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span
+                        class="w-2 h-2 rounded-full bg-outline shrink-0"
+                      ></span>
+                      <span class="text-xs font-medium text-on-surface-variant"
+                        >Persetujuan scope tertunda</span
+                      >
+                    </div>
+                    <div class="text-sm font-semibold text-on-surface truncate">
+                      1 item pending scope approval
+                    </div>
+                    <div class="text-xs text-on-surface-variant">
+                      Menunggu verifikasi baseline
+                    </div>
+                  </div>
+                  <button
+                    class="shrink-0 px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface text-xs font-semibold transition-colors"
+                    type="button"
+                  >
+                    Tinjau Scope
+                  </button>
+                </div>
+                <!-- Item 4: Aged Request -->
+                <div
+                  class="py-3 last:pb-0 flex items-center justify-between gap-3"
+                >
+                  <div class="space-y-0.5 min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span
+                        class="w-2 h-2 rounded-full bg-outline shrink-0"
+                      ></span>
+                      <span class="text-xs font-medium text-on-surface-variant"
+                        >Permintaan melewati batas umur</span
+                      >
+                    </div>
+                    <div class="text-sm font-semibold text-on-surface truncate">
+                      REQ-1042
+                    </div>
+                    <div class="text-xs text-on-surface-variant">
+                      Perlu triase segera
+                    </div>
+                  </div>
+                  <a
+                    class="shrink-0 px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface text-xs font-semibold transition-colors"
+                    href="#request-inbox"
+                    >Triase Sekarang</a
+                  >
+                </div>
+              </div>
+            </section>
+          </div>
+          <!-- G. Upcoming Delivery (Modern Horizontal Timeline / Lane Visualization) -->
+          <section
+            class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-6 space-y-5"
+            id="upcoming-delivery"
+          >
+            <div
+              class="flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+            >
+              <div>
+                <h2 class="text-base font-bold text-on-surface">
+                  Pengiriman Mendatang (Antrean Eksekusi)
+                </h2>
+                <p class="text-xs text-on-surface-variant mt-0.5">
+                  Tidak ada unit pengembangan kedua yang aktif selama kunci
+                  sumber daya tim masih ditahan oleh PRJ-024/R1.
+                </p>
+              </div>
+              <span
+                class="text-xs font-medium text-on-surface-variant bg-surface-container-low px-2.5 py-1 rounded-lg self-start sm:self-auto"
+              >
+                1 Aktif • 2 Siap (Backlog)
+              </span>
+            </div>
+            <!-- Horizontal Lane Visualization -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+              <!-- Lane 1: Active Unit -->
+              <div
+                class="rounded-xl border-2 border-primary/30 bg-primary-container/15 p-4 flex flex-col justify-between space-y-3"
+              >
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-primary"
+                      >PRJ-024/R1</span
+                    >
+                    <span
+                      class="text-[11px] font-semibold text-primary bg-primary-container px-2 py-0.5 rounded"
+                      >Aktif • User Trial</span
+                    >
+                  </div>
+                  <div class="text-sm font-bold text-on-surface">
+                    Portal Cabang — Rilis 1
+                  </div>
+                </div>
+                <div class="pt-2 border-t border-primary/15 space-y-1 text-xs">
+                  <div class="flex justify-between">
+                    <span class="text-on-surface-variant">Komitmen:</span>
+                    <span class="font-semibold text-on-surface"
+                      >30 Des 2026</span
+                    >
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-on-surface-variant"
+                      >Prakiraan (Forecast):</span
+                    >
+                    <span class="font-bold text-error">5 Jan 2027</span>
+                  </div>
+                </div>
+              </div>
+              <!-- Lane 2: Ready Backlog 1 -->
+              <div
+                class="rounded-xl border border-outline-variant/40 bg-surface-container-low/50 p-4 flex flex-col justify-between space-y-3 relative"
+              >
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-on-surface"
+                      >PRJ-025/R1</span
+                    >
+                    <span
+                      class="text-[11px] font-medium text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded"
+                      >Backlog Siap</span
+                    >
+                  </div>
+                  <div class="text-sm font-semibold text-on-surface">
+                    Integrasi Kasir Cabang
+                  </div>
+                  <div
+                    class="text-[11px] text-on-surface-variant flex items-center gap-1 pt-1"
+                  >
+                    <span
+                      class="material-symbols-outlined"
+                      style="font-size: 14px"
+                      >link</span
+                    >
+                    <span
+                      >Bergantung pada closure PRJ-024/R1 &amp; pelepasan kunci
+                      tim</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="pt-2 border-t border-outline-variant/25 flex justify-between items-center text-xs"
+                >
+                  <span class="text-on-surface-variant"
+                    >Mulai (estimasi/tentatif):</span
+                  >
+                  <span class="font-semibold text-on-surface">6 Jan 2027</span>
+                </div>
+              </div>
+              <!-- Lane 3: Ready Backlog 2 -->
+              <div
+                class="rounded-xl border border-outline-variant/40 bg-surface-container-low/50 p-4 flex flex-col justify-between space-y-3"
+              >
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-on-surface"
+                      >PRJ-026/R1</span
+                    >
+                    <span
+                      class="text-[11px] font-medium text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded"
+                      >Backlog Siap</span
+                    >
+                  </div>
+                  <div class="text-sm font-semibold text-on-surface">
+                    Otomasi Rekonsiliasi Harian
+                  </div>
+                  <div
+                    class="text-[11px] text-on-surface-variant flex items-center gap-1 pt-1"
+                  >
+                    <span
+                      class="material-symbols-outlined"
+                      style="font-size: 14px"
+                      >link</span
+                    >
+                    <span
+                      >Bergantung pada closure PRJ-024/R1 &amp; pelepasan kunci
+                      tim</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="pt-2 border-t border-outline-variant/25 flex justify-between items-center text-xs"
+                >
+                  <span class="text-on-surface-variant"
+                    >Mulai (estimasi/tentatif):</span
+                  >
+                  <span class="font-semibold text-on-surface">19 Jan 2027</span>
+                </div>
+              </div>
+            </div>
+          </section>
+          <!-- H. Request Inbox & Development Backlog (Concise 2-Column List Sections) -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Request Inbox -->
+            <section
+              class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-6 space-y-4"
+              id="request-inbox"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="text-base font-bold text-on-surface">
+                    Kotak Masuk Permintaan
+                  </h2>
+                  <p class="text-xs text-on-surface-variant">
+                    7 permintaan baru • 2 perlu triase
+                  </p>
+                </div>
+                <a
+                  class="text-xs font-semibold text-primary hover:underline flex items-center gap-1"
+                  href="#"
+                >
+                  Lihat semua
+                  <span
+                    class="material-symbols-outlined"
+                    style="font-size: 14px"
+                    >arrow_forward</span
+                  >
+                </a>
+              </div>
+              <div class="divide-y divide-outline-variant/25">
+                <div
+                  class="py-3 first:pt-0 flex items-center justify-between gap-3"
+                >
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-semibold text-on-surface"
+                        >REQ-1042</span
+                      >
+                      <span class="text-[11px] font-medium text-error"
+                        >Melewati batas umur (4 hari)</span
+                      >
+                    </div>
+                    <div class="text-sm text-on-surface truncate mt-0.5">
+                      Penambahan hak akses laporan cabang
+                    </div>
+                  </div>
+                  <span
+                    class="text-xs font-medium text-on-surface-variant shrink-0"
+                    >Perlu Triase</span
+                  >
+                </div>
+                <div class="py-3 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-semibold text-on-surface"
+                        >REQ-1045</span
+                      >
+                      <span class="text-[11px] text-on-surface-variant"
+                        >Umur 1 hari</span
+                      >
+                    </div>
+                    <div class="text-sm text-on-surface truncate mt-0.5">
+                      Penyesuaian format ekspor CSV akuntansi
+                    </div>
+                  </div>
+                  <span
+                    class="text-xs font-medium text-on-surface-variant shrink-0"
+                    >Perlu Triase</span
+                  >
+                </div>
+                <div
+                  class="py-3 last:pb-0 flex items-center justify-between gap-3"
+                >
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-semibold text-on-surface"
+                        >REQ-1046</span
+                      >
+                      <span class="text-[11px] text-on-surface-variant"
+                        >Umur 6 jam</span
+                      >
+                    </div>
+                    <div class="text-sm text-on-surface truncate mt-0.5">
+                      Permintaan integrasi SSO divisi audit
+                    </div>
+                  </div>
+                  <span class="text-xs font-medium text-primary shrink-0"
+                    >Dalam Tinjauan</span
+                  >
+                </div>
+              </div>
+            </section>
+            <!-- Development Backlog -->
+            <section
+              class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-6 space-y-4"
+              id="backlog-section"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="text-base font-bold text-on-surface">
+                    Backlog Pengembangan
+                  </h2>
+                  <p class="text-xs text-on-surface-variant">
+                    Memisahkan backlog siap (ready) dan backlog demand
+                  </p>
+                </div>
+                <a
+                  class="text-xs font-semibold text-primary hover:underline flex items-center gap-1"
+                  href="#"
+                >
+                  Lihat semua
+                  <span
+                    class="material-symbols-outlined"
+                    style="font-size: 14px"
+                    >arrow_forward</span
+                  >
+                </a>
+              </div>
+              <div class="divide-y divide-outline-variant/25">
+                <div
+                  class="py-3 first:pt-0 flex items-center justify-between gap-3"
+                >
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-semibold text-on-surface"
+                        >PRJ-025/R1</span
+                      >
+                      <span
+                        class="text-[11px] font-semibold text-primary bg-primary-container/50 px-1.5 py-0.5 rounded"
+                        >Ready Backlog</span
+                      >
+                    </div>
+                    <div class="text-sm text-on-surface truncate mt-0.5">
+                      Integrasi Kasir Cabang
+                    </div>
+                  </div>
+                  <span class="text-xs text-on-surface-variant shrink-0"
+                    >Siap dimulai</span
+                  >
+                </div>
+                <div class="py-3 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-semibold text-on-surface"
+                        >PRJ-026/R1</span
+                      >
+                      <span
+                        class="text-[11px] font-semibold text-primary bg-primary-container/50 px-1.5 py-0.5 rounded"
+                        >Ready Backlog</span
+                      >
+                    </div>
+                    <div class="text-sm text-on-surface truncate mt-0.5">
+                      Otomasi Rekonsiliasi Harian
+                    </div>
+                  </div>
+                  <span class="text-xs text-on-surface-variant shrink-0"
+                    >Siap dimulai</span
+                  >
+                </div>
+                <div
+                  class="py-3 last:pb-0 flex items-center justify-between gap-3"
+                >
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-semibold text-on-surface"
+                        >DMD-089</span
+                      >
+                      <span
+                        class="text-[11px] font-medium text-on-surface-variant bg-surface-container-low px-1.5 py-0.5 rounded"
+                        >Demand Backlog</span
+                      >
+                    </div>
+                    <div class="text-sm text-on-surface truncate mt-0.5">
+                      Portal Vendor &amp; Penagihan Elektronik
+                    </div>
+                  </div>
+                  <span class="text-xs text-on-surface-variant shrink-0"
+                    >Menunggu scope</span
+                  >
+                </div>
+              </div>
+            </section>
+          </div>
+          <!-- I. Maintenance & Emergency + Recent Activity -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-6">
+            <!-- Maintenance & Emergency (6 cols) -->
+            <section
+              class="lg:col-span-6 bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-6 space-y-4"
+              id="maintenance-section"
+            >
+              <div class="flex items-center justify-between">
+                <h2 class="text-base font-bold text-on-surface">
+                  Pemeliharaan &amp; Darurat
+                </h2>
+                <span class="text-xs font-semibold text-error"
+                  >1 Insiden Mendesak</span
+                >
+              </div>
+              <div
+                class="rounded-lg bg-error-container/15 border border-error/25 p-4 space-y-2"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-bold text-error"
+                    >INC-409 — Timeout sinkronisasi</span
+                  >
+                  <span class="text-xs font-semibold text-error"
+                    >6j interupsi Backend</span
+                  >
+                </div>
+                <p class="text-xs text-on-surface-variant">
+                  Terkait unit aktif
+                  <strong class="text-on-surface">PRJ-024/R1</strong>.
+                  Memengaruhi kapasitas Dewi Lestari dan memerlukan verifikasi
+                  ulang pada jalur pengujian internal.
+                </p>
+                <div class="pt-1 flex items-center justify-between text-xs">
+                  <span class="text-on-surface-variant"
+                    >Jalur verifikasi:
+                    <strong class="text-on-surface"
+                      >Staging → Regresi Sync</strong
+                    ></span
+                  >
+                  <button
+                    class="font-semibold text-error hover:underline"
+                    type="button"
+                  >
+                    Lihat Log Insiden
+                  </button>
+                </div>
+              </div>
+              <div
+                class="flex items-center justify-between text-xs text-on-surface-variant pt-1"
+              >
+                <span
+                  >Tiket pemeliharaan terbuka:
+                  <strong class="text-on-surface">2 tiket rutin</strong> (2j
+                  alokasi Frontend)</span
+                >
+                <a class="text-primary font-semibold hover:underline" href="#"
+                  >Kelola</a
+                >
+              </div>
+            </section>
+            <!-- Recent Activity (6 cols) -->
+            <section
+              class="lg:col-span-6 bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-6 space-y-4"
+            >
+              <div class="flex items-center justify-between">
+                <h2 class="text-base font-bold text-on-surface">
+                  Aktivitas Terbaru
+                </h2>
+                <span class="text-xs text-on-surface-variant">Kronologis</span>
+              </div>
+              <div class="space-y-3.5 text-xs">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="text-on-surface">
+                    <strong class="font-semibold">Dewi Lestari</strong>
+                    memperbarui status
+                    <strong class="font-semibold">INC-409</strong> ke
+                    <span class="text-error font-medium"
+                      >Investigasi Aktif</span
+                    >
+                  </div>
+                  <span class="text-on-surface-variant shrink-0"
+                    >22 Des 2026, 14:15</span
+                  >
+                </div>
+                <div class="flex items-start justify-between gap-4">
+                  <div class="text-on-surface">
+                    <strong class="font-semibold">Jaka Sembung</strong>
+                    mengirimkan umpan balik
+                    <strong class="font-semibold">FB-018</strong> pada
+                    <strong class="font-semibold">PRJ-024/R1</strong>
+                  </div>
+                  <span class="text-on-surface-variant shrink-0"
+                    >22 Des 2026, 11:40</span
+                  >
+                </div>
+                <div class="flex items-start justify-between gap-4">
+                  <div class="text-on-surface">
+                    <strong class="font-semibold">Andi Wijaya</strong>
+                    menyelesaikan eksekusi 24/24 tes wajib
+                    <strong class="font-semibold">Internal Testing</strong>
+                  </div>
+                  <span class="text-on-surface-variant shrink-0"
+                    >21 Des 2026, 17:05</span
+                  >
+                </div>
+                <div class="flex items-start justify-between gap-4">
+                  <div class="text-on-surface">
+                    <strong class="font-semibold">Budi Santoso</strong> meninjau
+                    permintaan
+                    <strong class="font-semibold">CR-018</strong> (Menunggu
+                    keputusan)
+                  </div>
+                  <span class="text-on-surface-variant shrink-0"
+                    >21 Des 2026, 09:30</span
+                  >
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script>
+      const sidebar = document.getElementById("sidebar");
+      const collapseBtn = document.getElementById("collapse-btn");
+      if (collapseBtn && sidebar) {
+        collapseBtn.addEventListener("click", () => {
+          sidebar.classList.toggle("sidebar-collapsed");
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -18,8 +18,9 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Current frontend phase
 
-- Tahap 4C.2 implements Login S01 from approved V1. Preserve the 4C.1 foundation and Dashboard S02/V6 visual design.
+- Tahap 4D.1 implements the Request Management foundation and S04 list. Preserve the 4C.1/4C.2 foundation, Login S01/V1, and Dashboard S02/V6.
 - Keep one workspace AppShell. Put shared workspace types in `src/types/`, route metadata in `src/config/`, and fixture reads behind `src/lib/data-access.ts`.
 - Keep all synthetic fixture JSON in `data_dummy/` and serve it only in development mode. Backend integration remains a later, explicitly authorized task.
 - Do not create pages, login, backend logic, or new design variants unless the task explicitly requests them.
 - Login preview is development-only; keep credentials synthetic, session in an HttpOnly cookie, and redirect targets internal. Production authentication belongs to backend integration.
+- Keep one request fixture in `data_dummy/requests.json` for S04 and later request screens. S04 V2 remains Draft; do not implement S05, S06, S07, or S08 without explicit instruction.

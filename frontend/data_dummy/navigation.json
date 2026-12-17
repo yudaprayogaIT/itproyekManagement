@@ -2,7 +2,7 @@
   { "label": "WORKSPACE", "items": [
     { "label": "Dashboard", "href": "/dashboard", "icon": "dashboard", "available": true },
     { "label": "Pekerjaan Saya", "href": "/my-work", "icon": "work", "available": false },
-    { "label": "Permintaan", "href": "/requests", "icon": "requests", "available": false },
+    { "label": "Permintaan", "href": "/requests", "icon": "requests", "available": true },
     { "label": "Notifikasi", "href": "/notifications", "icon": "notifications", "available": false }
   ]},
   { "label": "PROJECT", "items": [

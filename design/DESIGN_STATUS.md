@@ -7,7 +7,7 @@ Baseline visual: **IT Dashboard V6 Approved**, **S01 Login V1 Approved**, dan **
 | S01 | Approved visual: V1 | screens/auth/login/v1/ (Screen 0face9cd7a95443a9dad2a65b4b3936d) | Disetujui pengguna untuk implementasi Tahap 4C.2 | Alert sesi berakhir kondisional; validasi, loading, error, mobile dan dark mode disesuaikan saat implementasi |
 | S02 | Approved visual: V6 | screens/dashboard/v6/ | Disetujui pengguna pada 16 Des 2026 | Gap konten/perilaku di bawah tetap terbuka |
 | S03 | Belum dimulai | — | — | — |
-| S04 | Draft V2 (revisi layout diperlukan) | screens/requests/list/v2/ (Screen `d60c365fca4c483cb93159c17efd6f57`) | Belum disetujui | Konten membaik; sidebar masih menutupi konten pada screenshot |
+| S04 | Draft V2 (implementasi menunggu review) | screens/requests/list/v2/ (Screen `d60c365fca4c483cb93159c17efd6f57`) | Belum disetujui | Implementasi 4D.1 memakai AppShell existing untuk menghilangkan overlay sidebar; koreksi REQ-1038 mengikuti S06. Screenshot implementasi ada di `implementation/requests/list/` |
 | S05 | Draft V2 (revisi layout diperlukan) | screens/requests/create/v2/ (Screen `0a4990c723cf482fbcde69e2ab7aca39`) | Belum disetujui | Aturan lampiran dan identitas membaik; sidebar masih menutupi bagian form |
 | S06 | Draft V2 (menunggu review) | screens/requests/detail/v2/ (Screen `6d6be53b6c83448396894775ef45c00d`) | Belum disetujui | Tindakan item dibatasi; riwayat Item C perlu koreksi |
 | S07 | Draft V1 (menunggu review) | screens/it-requests/inbox/v1/ (Screen `da58c776c64b47a1a407b1c3516971ba`) | Belum disetujui | Kotak Masuk IT; terpisah dari S04 |
