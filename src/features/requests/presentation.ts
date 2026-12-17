@@ -41,11 +41,11 @@ export function itemDecisionDetail(items: RequestItem[]) {
 }
 
 export function deliveryLabel(delivery: DeliverySummary) {
-  if (delivery.state === "NOT_PLANNED") return "Belum ada jadwal committed";
+  if (delivery.state === "NOT_PLANNED") return "Belum ada jadwal pengembangan yang dikomitmenkan";
   const labels: Record<DeliverySummary["state"], string> = {
-    NOT_PLANNED: "Belum ada jadwal committed", PLANNED: "Direncanakan", ACTIVE: "Sedang Dikerjakan",
+    NOT_PLANNED: "Belum ada jadwal pengembangan yang dikomitmenkan", PLANNED: "Pengembangan Direncanakan", ACTIVE: "Sedang Dikerjakan",
     DELIVERED_ACCEPTED: "Diterima", DELIVERED_WITHOUT_ACCEPTANCE: "Selesai tanpa acceptance",
-    DEFERRED: "Ditunda", CANCELLED: "Dibatalkan", MIXED: "Hasil Pengiriman Beragam",
+    DEFERRED: "Ditunda", CANCELLED: "Dibatalkan", MIXED: "Hasil Pengembangan Beragam",
   };
   return labels[delivery.state];
 }

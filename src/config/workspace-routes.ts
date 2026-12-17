@@ -4,6 +4,8 @@ export const workspaceRoutes = [
   { path: "/dashboard", label: "Dashboard" },
   { path: "/my-work", label: "Pekerjaan Saya" },
   { path: "/requests", label: "Permintaan" },
+  { path: "/requests/new", label: "Buat Permintaan" },
+  { path: "/requests/[id]", label: "Detail Permintaan" },
   { path: "/notifications", label: "Notifikasi" },
   { path: "/projects", label: "Proyek" },
   { path: "/it", label: "IT" },

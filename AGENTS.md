@@ -23,7 +23,7 @@ Do not change existing business rules without explicit approval.
 
 ## Current Development Phase
 
-Tahap 4D.0 consolidates the completed frontend foundation into one fullstack Next.js application at the repository root. Tahap 4D.1 implements the Request Management foundation and S04 list. Login S01 V1 and Dashboard S02 V6 remain approved visual baselines. S04 V2 remains Draft until user review.
+Tahap 4D.0 consolidates the application at the repository root. Tahap 4D.1 implements S04; Tahap 4D.2 implements S05; Tahap 4D.3 implements S06 detail request with development-only preview through the shared data access layer. Login S01 V1 and Dashboard S02 V6 remain approved visual baselines. S04–S06 V2 remain Draft until user review.
 
 Use Google Stitch Skills and Stitch MCP only for explicitly requested UI/UX design tasks. Do not use Stitch for frontend foundation work.
 
@@ -40,6 +40,7 @@ Implement only the frontend scope explicitly requested for each stage. Do not im
 - Generate only one requested screen at a time.
 - Do not generate additional screens or variants without approval.
 - Save approved designs and design references inside `design/`.
+- For implementation stages from 4D.3 onward, use existing designs and implement directly in source. Do not generate new Stitch designs, image files, screenshots, or HTML exports for documentation. Keep all existing design artifacts. Browser smoke tests may run without permanent screenshot files. This does not reduce design, security, or validation quality.
 
 ## Frontend Rules
 

@@ -16,6 +16,15 @@
       "app-fin": "Portal Keuangan"
     }
   },
+  "routing_policy": {
+    "version": "preview-2026-12",
+    "routes": [
+      { "request_type": "EXISTING_APPLICATION", "origin_department_id": "dept-ops", "requesting_department_id": "dept-ops", "branch_ids": ["branch-jkt", "branch-bdg"], "department_approval_required": true, "department_approver_id": "p-rina" },
+      { "request_type": "NEW_APPLICATION", "origin_department_id": "dept-ops", "requesting_department_id": "dept-ops", "branch_ids": ["branch-jkt", "branch-bdg"], "department_approval_required": true, "department_approver_id": "p-rina" },
+      { "request_type": "EXISTING_APPLICATION", "origin_department_id": "dept-fin", "requesting_department_id": "dept-fin", "branch_ids": ["branch-jkt", "branch-bdg"], "department_approval_required": true, "department_approver_id": "p-doni" },
+      { "request_type": "NEW_APPLICATION", "origin_department_id": "dept-fin", "requesting_department_id": "dept-fin", "branch_ids": ["branch-jkt", "branch-bdg"], "department_approval_required": true, "department_approver_id": "p-doni" }
+    ]
+  },
   "requests": [
     {
       "id": "00000000-0000-4000-8000-000000001052",
@@ -240,7 +249,36 @@
         ],
         "approvals": []
       },
-      "delivery_summary": { "state": "NOT_PLANNED", "committed_date": null }
+      "delivery_summary": { "state": "NOT_PLANNED", "committed_date": null },
+      "detail": {
+        "target_users": "Kasir cabang dan tim operasional cabang",
+        "business_owner_id": "p-rina",
+        "business_pic_id": "p-siti",
+        "desired_date": "2027-01-15",
+        "urgency": "HIGH",
+        "problem": "Input diskon dan validasi voucher di kasir masih dilakukan manual tanpa pemeriksaan status secara langsung.",
+        "objective": "Mengurangi selisih rekonsiliasi harian dan mempercepat layanan kasir.",
+        "concept_flow": "Kasir memindai kode QR, sistem memvalidasi melalui API, lalu menerapkan hasil validasi pada transaksi.",
+        "items": {
+          "20000000-0000-4000-8000-000000001381": {
+            "description": "Validasi kupon member melalui layanan pusat sebelum diskon diterapkan.",
+            "expected_flow": "Pindai kupon, validasi status, tampilkan hasil kepada kasir.",
+            "expected_output": "Status kupon dan diskon yang berlaku tampil pada transaksi.",
+            "acceptance_criteria": "Kupon tidak valid tidak dapat digunakan pada transaksi.",
+            "review_reason": "Kebutuhan cukup jelas untuk dilanjutkan ke analisis teknis."
+          },
+          "20000000-0000-4000-8000-000000001382": {
+            "description": "Pisahkan informasi transaksi tunai dan QRIS pada struk kasir.",
+            "expected_output": "Struk menampilkan metode pembayaran dan rincian yang sesuai.",
+            "acceptance_criteria": "Struk tunai dan QRIS dapat dibedakan berdasarkan metode pembayaran.",
+            "review_reason": "Kebutuhan dapat dilanjutkan ke analisis dampak."
+          },
+          "20000000-0000-4000-8000-000000001383": {
+            "description": "Integrasi poin loyalitas dari mitra eksternal.",
+            "known_dependencies": "Aturan konversi poin dan penanggung jawab teknis mitra belum tercatat."
+          }
+        }
+      }
     },
     {
       "id": "00000000-0000-4000-8000-000000001037",

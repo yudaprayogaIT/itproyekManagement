@@ -1,6 +1,6 @@
-# ITPM Fullstack Next.js — Tahap 4D.1
+# ITPM Fullstack Next.js — Tahap 4D.3
 
-Fondasi Next.js App Router, Dashboard S02, Login S01, dan daftar permintaan S04. Dashboard V6 dan Login V1 adalah baseline visual Approved. S04 V2 masih Draft dan menunggu review hasil implementasi. Login dan permission preview hanya simulasi development.
+Fondasi Next.js App Router, Dashboard S02, Login S01, daftar permintaan S04, formulir S05, dan detail permintaan S06. Dashboard V6 dan Login V1 adalah baseline visual Approved. S04–S06 V2 tetap Draft. Login dan permission preview hanya simulasi development.
 
 ## Menjalankan pratinjau
 
@@ -15,10 +15,10 @@ Gunakan akun sintetis berikut untuk mencoba Login pada development:
 
 ```text
 Email: demo@demo.com
-Kata sandi: tes123
+Kata sandi: demo123
 ```
 
-Kredensial uji ada di `data_dummy/auth.json`. Setelah login, buka `/requests` dari sidebar. Coba tab **Permintaan Saya** dan **Permintaan Departemen**, pencarian REQ-1038, filter, urutan, dan pagination. Coba form login kosong, email/kata sandi salah, tombol lihat kata sandi, dan menu pengguna → **Keluar**. Buka `/login?reason=expired` untuk melihat state sesi berakhir; alert tidak tampil secara default. Refresh workspace mempertahankan session selama masa berlaku 30 menit. Tujuan `next` hanya menerima route workspace internal yang tersedia (`/dashboard`, `/requests`); URL eksternal kembali ke Dashboard.
+Kredensial uji ada di `data_dummy/auth.json`. Setelah login, buka `/requests` dari sidebar. Coba tab **Permintaan Saya** dan **Permintaan Departemen**, pencarian REQ-1038, filter, urutan, dan pagination. Tombol **Buat Permintaan** membuka `/requests/new`. Coba simpan draf belum lengkap, lanjutkan draf dari daftar, lalu kirim permintaan lengkap. Coba form login kosong, email/kata sandi salah, tombol lihat kata sandi, dan menu pengguna → **Keluar**. Buka `/login?reason=expired` untuk melihat state sesi berakhir; alert tidak tampil secara default. Refresh workspace mempertahankan session selama masa berlaku 30 menit. Tujuan `next` hanya menerima route workspace internal yang tersedia (`/dashboard`, `/requests`, `/requests/new`); URL eksternal kembali ke Dashboard.
 
 Fixture sintetis di `data_dummy/` hanya dipakai saat `NODE_ENV=development`. Build production menampilkan state penjelas pada Login dan tidak mengizinkan session preview. Cookie session preview bersifat HttpOnly dan ditandatangani oleh proses development, tanpa password atau bearer token di localStorage. Ini bukan autentikasi atau izin akses nyata. Menu halaman yang belum dibuat tetap berlabel **Segera** dan tidak dapat diklik.
 
@@ -41,6 +41,7 @@ Route Handlers hanya menjadi adapter HTTP; business logic dan validasi workflow 
 | `src/app/login/`                      | Login S01, form dan action preview                                                                                     |
 | `src/app/(workspace)/dashboard/`      | Route S02, loading, dan error boundary                                                                                 |
 | `src/app/(workspace)/requests/`       | Route daftar S04, loading, dan error boundary                                                                          |
+| `src/app/(workspace)/requests/new/`   | Route S05 dan server action preview Draft/Submit                                                                        |
 | `src/features/dashboard/`             | Tampilan, filter, tipe snapshot, dan fungsi presentasi Dashboard                                                       |
 | `src/features/requests/`              | Tipe request, turunan status item, dan tampilan daftar S04                                                             |
 | `src/components/ui/`                  | Komponen UI yang dapat dipakai ulang                                                                                   |
@@ -50,6 +51,20 @@ Route Handlers hanya menjadi adapter HTTP; business logic dan validasi workflow 
 | `src/app/globals.css`                 | Token semantik light/dark dan layout shell                                                                             |
 
 Route baru kelak menambahkan label pada `workspace-routes.ts`. Breadcrumb mengikuti pathname; segmen dinamis yang belum punya label khusus menampilkan nilai segmennya. Konfigurasi menu pratinjau masih berada di `data_dummy/navigation.json` karena navigasi nyata nantinya bergantung pada sesi dan hak akses dari backend.
+
+## Tahap 4D.2 — S05 Buat Permintaan
+
+S05 memakai AppShell dan token visual yang sudah ada. Form memisahkan identitas, konsep, item berulang, serta tinjauan. Draft boleh belum lengkap; Submit memeriksa jenis/aplikasi, origin, owner/PIC, konsep, seluruh item, dan routing policy preview. S04 membuka S05 dan menampilkan hasil Draft/Submit setelah navigasi maupun reload. Draf preview yang dibuat pada tahap ini dapat dilanjutkan melalui tautan pada baris S04; draf fixture lama tidak memiliki data formulir untuk diedit. Tindakan keputusan item belum dibuat.
+
+## Tahap 4D.3 — S06 Detail Permintaan
+
+Route `/requests/[id]` menampilkan tujuh tab: Ringkasan, Item Kebutuhan, Konsep, Persetujuan, Pengembangan Terkait, Diskusi, dan Riwayat. S04 membuka detail permintaan dalam cakupan preview; submit S05 menuju detail hasilnya. Detail membaca sumber fixture yang sama melalui `src/lib/data-access.ts`, termasuk formulir dari draft/submit preview selama proses development aktif. REQ-1038 memiliki rincian sintetis tambahan untuk contoh; fixture lain menampilkan state kosong jika datanya belum tersedia. Permintaan di luar cakupan dan ID yang tidak ada menampilkan not-found yang sama.
+
+Detail hanya untuk baca. Data fixture tidak menyediakan audit lengkap, diskusi, atau relasi pengembangan terverifikasi. S06 tidak mengarang persetujuan, aktivitas reviewer, jadwal, maupun tindakan mutasi. Review item, approval, diskusi, dan lampiran unduhan menunggu permission, validasi versi, dan penyimpanan backend. Desain S06 V2 tetap Draft; contoh riwayat Item C pada desain tidak dipakai karena tidak konsisten dengan status item aktif. Mulai tahap ini, implementasi tidak menghasilkan artefak desain atau screenshot baru; referensi lama tetap disimpan.
+
+`data_dummy/requests.json` tetap satu sumber fixture request: katalog, 12 request awal, dan `routing_policy` sintetis untuk departemen/cabang dan jenis yang tersedia. `data_dummy/request-access.json` mengaktifkan pembuatan draf untuk akun demo. Perubahan selama preview disimpan dalam memori proses development melalui `src/lib/data-access.ts`, tanpa mengubah JSON sumber atau memakai database. Data bertahan saat navigasi dan reload browser, tetapi hilang ketika proses server development dimulai ulang; penyimpanan ini hanya berlaku untuk satu proses lokal dan bukan penyimpanan production. ID request/item berupa UUID baru, kode REQ bertambah dari fixture, dan versi bertambah setiap kali draf disimpan atau disubmit.
+
+Lampiran hanya menyimpan **nama berkas** pada preview; isi berkas tidak diunggah atau disimpan. Submit menempatkan permintaan pada status administratif menunggu persetujuan departemen sesuai routing policy fixture, dengan keputusan item `PENDING` dan delivery `NOT_PLANNED`. Submit tidak membuat approval, scope, proyek, development, atau jadwal committed secara otomatis. Integrasi REST, otorisasi, upload, dan persistensi production tetap pekerjaan tahap berikutnya.
 
 ## Integrasi backend berikutnya
 
@@ -62,7 +77,7 @@ Untuk S04, ganti `getRequestsData` pada batas data access yang sama dengan `GET 
 - Perhitungan trial, approval, kapasitas, readiness, dan resource lock saat ini hanya presentasi fixture. Nilai otoritatif harus berasal dari backend.
 - Filter periode/tim memiliki pilihan “Semua” dan satu nilai fixture; keduanya menampilkan snapshot yang sama.
 - Dark theme adalah fondasi Proposed, belum approval visual. State mobile, keyboard, dan kontras perlu review produk lanjutan.
-- S05, S06, S07, S08, dan integrasi backend belum dibuat. Aksi menuju layar tersebut tampil sebagai pending dan tidak mengubah data.
+- S07, S08, dan integrasi backend belum dibuat. Tindakan review/approval pada S06 tetap tidak tersedia sampai ada guard backend.
 
 ## Pemeriksaan
 
@@ -79,3 +94,5 @@ Tangkapan verifikasi browser sebelumnya ada di `design/implementation/dashboard/
 Tangkapan implementasi Tahap 4C.2 ada di `design/implementation/login/login-desktop.png`, `login-mobile.png`, `login-mobile-dark.png`, dan `dashboard-auth-desktop.png`. Screenshot Login adalah hasil aplikasi lokal; baseline Approved tetap artefak S01 V1 di `design/screens/auth/login/v1/`.
 
 Tangkapan implementasi S04 ada di `design/implementation/requests/list/requests-desktop.png`, `requests-mobile.png`, dan `requests-mobile-dark.png`. Screenshot ini adalah hasil aplikasi lokal untuk review, bukan perubahan status desain S04 menjadi Approved.
+
+Tangkapan implementasi S05 ada di `design/implementation/requests/create/`: `create-desktop-light.png`, `create-desktop-dark.png`, `create-mobile-light.png`, dan `create-mobile-dark.png`. Screenshot ini adalah hasil aplikasi lokal, bukan perubahan status desain S05 menjadi Approved.

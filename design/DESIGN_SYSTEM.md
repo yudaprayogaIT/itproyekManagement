@@ -4,9 +4,24 @@ Status: **Approved visual baseline** derived from [IT Dashboard V6](screens/dash
 
 ## Design philosophy and visual identity — Approved
 
-Modern expressive SaaS: strong friendly typography, high contrast charcoal, vivid lime used sparingly as the focal accent, muted teal for a large summary surface, white working surfaces over a soft gray canvas, rounded modules, minimal borders, and purposeful data visualization. Keep a clear visual hierarchy: greeting and action summary → active delivery → capacity/timeline → operational lists. Use room for scanning; do not compress every module into one viewport. Avoid generic blue enterprise dashboards, decorative gradients, and dense tables for summary content.
+Modern expressive SaaS: strong friendly typography, high contrast charcoal, vivid lime used sparingly as the focal accent, muted teal for a large summary surface, white working surfaces over a soft gray canvas, rounded modules, minimal borders, and purposeful data visualization. Keep a clear visual hierarchy: greeting and action summary → active development → capacity/timeline → operational lists. Use room for scanning; do not compress every module into one viewport. Avoid generic blue enterprise dashboards, decorative gradients, and dense tables for summary content.
 
 The approved artifact is a **desktop design**. Its Stitch screenshot is 2560 × 4696 pixels; the HTML uses a centered `max-w-[1280px]` content region and responsive classes. Pixel dimensions of the screenshot are not a mandated CSS viewport.
+
+## Terminologi UI — Pengembangan
+
+Dalam konteks manajemen proyek TI, gunakan **pengembangan** untuk label UI yang merujuk pada *delivery*. Jangan gunakan **pengiriman** sebagai terjemahan harfiah. Standar untuk halaman berikutnya:
+
+| Istilah lama pada UI/desain | Label UI |
+|---|---|
+| Pengiriman Aktif | Pengembangan Aktif |
+| Timeline Pengiriman | Timeline Pengembangan |
+| Pengiriman Mendatang | Rencana Pengembangan Berikutnya |
+| Delivery Unit | Unit Pengembangan |
+| Delivery Terkait / Related Delivery | Pengembangan Terkait |
+| Delivery Summary / Ringkasan Pengiriman | Ringkasan Pengembangan |
+
+Sesuaikan kalimat di sekitar label agar alami. Rencana atau tanggal estimasi pengembangan tidak berarti sudah ada jadwal yang dikomitmenkan; sebutkan status estimasi dan komitmen secara terpisah. Standar ini hanya untuk copy yang terlihat pengguna. Nama entitas seperti **Tim IT Delivery**, kunci fixture, tipe, enum, kontrak API, dan aturan bisnis tetap mengikuti sumbernya.
 
 ## Color tokens
 
@@ -98,13 +113,13 @@ S04–S06 Draft V1 memakai identitas dan token **Approved** Dashboard V6. Pola d
 
 | Komponen | Pola Draft V1 / kebutuhan review | Status |
 |---|---|---|
-| Daftar permintaan dan filter | Pencarian, filter administratif dan cakupan sendiri/departemen, baris dengan keputusan item serta ringkasan delivery terpisah. Tabel perlu kolom dan tindakan sesuai izin objek; pola baris mobile belum terlihat. | Proposed |
-| Tiga dimensi status | Bedakan status administratif, agregasi keputusan item, dan ringkasan delivery. Label teks wajib menyertai warna; jangan menyamakan penerimaan analisis dengan persetujuan scope/development. | Proposed |
+| Daftar permintaan dan filter | Pencarian, filter administratif dan cakupan sendiri/departemen, baris dengan keputusan item serta Ringkasan Pengembangan terpisah. Tabel perlu kolom dan tindakan sesuai izin objek; pola baris mobile belum terlihat. | Proposed |
+| Tiga dimensi status | Bedakan status administratif, agregasi keputusan item, dan Ringkasan Pengembangan. Label teks wajib menyertai warna; jangan menyamakan penerimaan analisis dengan persetujuan scope/development. | Proposed |
 | Form permintaan bertahap | Pengelompokan identitas/konteks, konsep, item berulang, dan lampiran dengan required marker, helper text, validasi per field serta ringkasan error. Simpan Draft dan Submit memiliki gate berbeda. | Proposed |
 | Item permintaan berulang | Kontrol jenis, aplikasi yang ada atau nama usulan, origin, owner/PIC, kebutuhan dan kriteria penerimaan mengikuti tipe dan PRD. Tambah/hapus item harus menjaga data yang belum tersimpan. | Proposed |
 | Lampiran dan bukti | Area unggah, nama file, progres/gagal unggah, dan akses sesuai izin. Batas ukuran/format tidak boleh ditetapkan dari contoh Stitch sebelum kebijakan resmi diputuskan. | Proposed |
 | Readiness dan routing preview | Checklist kelengkapan dan petunjuk jalur approval departemen bila kebijakan memerlukannya; preview tidak berarti approval sudah terjadi. | Proposed |
-| Detail bertab | Overview, Items, Concept, Approval, Related Delivery, Discussion, History; pertahankan konteks request saat berpindah tab dan tampilkan state kosong/loading/error. | Proposed |
+| Detail bertab | Overview, Items, Concept, Approval, Pengembangan Terkait, Discussion, History; pertahankan konteks request saat berpindah tab dan tampilkan state kosong/loading/error. | Proposed |
 | Keputusan per item | Kartu keputusan dan alasan dengan reviewer, versi, serta tindakan yang muncul hanya saat status, izin, dan versi mengizinkan. Keputusan setiap item tetap independen. | Proposed |
 | Riwayat approval dan aktivitas | Timeline aktor, waktu, keputusan, alasan dan versi objek. Aksi approval/return/reject perlu konfirmasi dan validasi server sebelum status berubah. | Proposed |
 

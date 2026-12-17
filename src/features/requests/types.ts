@@ -52,6 +52,7 @@ export interface RequestHeader {
   current_version_id: string;
   current_version: RequestVersion;
   delivery_summary: DeliverySummary;
+  preview_editable?: boolean;
 }
 
 export interface RequestCatalog {
