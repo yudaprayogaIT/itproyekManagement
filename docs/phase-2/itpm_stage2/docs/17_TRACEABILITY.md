@@ -107,3 +107,32 @@ E: Pilot hardening, migration, negative access, restore, load, UAT of this syste
 ## Outstanding decision register
 
 Accepted: dual Next.js folders, 14 working days, strict default configurable, one active delivery per team, authorized routing and scope change governance (Stage 1). Proposed: PostgreSQL/Prisma, worker PostgreSQL queue, private S3 storage, single public origin, local session or company SSO, UI colors, npm, exact calendar and policy configuration. Review actual infrastructure, auth provider, versions, storage/scanner, limits, backup, retention and SLO before implementation/go-live. No code, database migrations, executable OpenAPI or test results included in this stage.
+
+## Catatan implementasi frontend Tahap 4D.6A
+
+| Acuan | Implementasi pratinjau | Gap integrasi backend |
+|---|---|---|
+| FR-04–09, S02/S04/S06/S07 | Identitas request dan scope baca berasal dari satu fixture; agregasi keputusan item dan antrean IT memakai state item/request yang sama. | Izin objek, riwayat versi, keputusan, dan approval harus divalidasi server. |
+| FR-14–18, S08 | Demand dinilai per item; parent dengan delivery campuran tidak menyingkirkan item yang masih eligible. Ready tetap kosong tanpa bukti approval scope, WBS, dan gate. | Approval scope versi tepat, readiness, dan resource lock menunggu domain backend. |
+| FR-55–56, S02 | Jumlah request/inbox/Ready diproyeksikan dari cakupan yang sama, as-of bersama; pembagi nol menghasilkan N/A. | Laporan historis berizin membutuhkan metric version, numerator/denominator, cohort, dan snapshot server. |
+| API Specification §1 dan contoh request §184–186 | `requesting_department_id` dan `row_version` ada pada model baca; form memvalidasi tanggal lokal DD/MM/YYYY. | Origins perlu pasangan branch/department per origin; acceptance criteria perlu array; tanggal dikonversi ke YYYY-MM-DD + zona; instant UTC. Mutasi memerlukan If-Match/ETag, idempotency, dan approval target version/hash. |
+
+Tes frontend dasar mencakup validasi form, agregasi item, scope preview, inbox/backlog, konsistensi Dashboard, dan denominator nol. Tes ini tidak menggantikan contract test REST, grant negatif server, atau transaksi atomik Phase 2.
+
+## Catatan implementasi frontend Tahap 4D.8
+
+| Acuan | Implementasi pratinjau | Gap integrasi backend |
+|---|---|---|
+| FR-06/08, AC-06/08, BR-REQ-03, S28 | Approval departemen merujuk request dan versi tepat; antrean hanya menampilkan assignee dalam cakupan. Pending atau approval versi lama tidak membuka review IT. | Server wajib memeriksa routing snapshot, effective grant/delegasi, separation of duties, hash/versi, dan histori immutable. |
+| API `GET /approvals`, `POST /approvals/:id/actions/decide` | Daftar, filter, detail, dan tombol disabled tersedia; Submit preview hanya membuat referensi pending development. | REST terotorisasi, If-Match, idempotency, audit, alasan keputusan, dan transaksi approve/return/reject belum ada. |
+
+Fixture belum memuat keputusan historis; tab riwayat menampilkan empty state. Akun demo IT Manager tidak ditugaskan sebagai approver departemen dan tidak diberi hak fiktif.
+
+## Catatan implementasi frontend Tahap 4D.9.1
+
+| Acuan | Implementasi pratinjau | Gap integrasi backend |
+|---|---|---|
+| FR-19, AC-19/49, BR-PL-03/BR-CL-07, S11 | Registry proyek dan unit kanonis terpisah dalam fixture; sumber bisnis menunjuk request/item, proyek internal tidak memerlukan request palsu. Status hanya Draf/Penjajakan; progress, jadwal, dan outcome N/A. | S12/S13, approval proposal internal, scope/plan/schedule/closure, serta agregasi parent dari unit mandatory memerlukan backend. |
+| BR-ORG-01, AC-01, API `GET /projects` | Daftar dan hitungan dibatasi `project_ids` preview; aplikasi dan request terkait dirujuk berdasarkan ID tanpa menyalin entitas. | Grant objek, pagination/cursor, filter, dan izin join harus ditegakkan server. |
+
+Blocker Foundation & Intake: `PRJ-024/R1` pada Dashboard masih contoh presentasi tanpa record project/unit kanonis; tidak dihitung sebagai proyek S11. Rekonsiliasi memerlukan sumber delivery otoritatif pada tahap berikutnya, tanpa memalsukan status Active atau progress.

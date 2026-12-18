@@ -17,6 +17,7 @@ import { logoutPreview } from "@/app/login/actions";
 const icons = {
   dashboard: LayoutDashboard, work: CheckSquare2, requests: Inbox, notifications: Bell,
   projects: FolderKanban, backlog: ListTodo, timeline: CalendarDays, changes: GitPullRequest, applications: AppWindow,
+  approvals: ShieldCheck,
   quality: ShieldCheck, maintenance: Wrench, incident: TriangleAlert,
 };
 

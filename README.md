@@ -64,7 +64,7 @@ Detail hanya untuk baca. Data fixture tidak menyediakan audit lengkap, diskusi, 
 
 `data_dummy/requests.json` tetap satu sumber fixture request: katalog, 12 request awal, dan `routing_policy` sintetis untuk departemen/cabang dan jenis yang tersedia. `data_dummy/request-access.json` mengaktifkan pembuatan draf untuk akun demo. Perubahan selama preview disimpan dalam memori proses development melalui `src/lib/data-access.ts`, tanpa mengubah JSON sumber atau memakai database. Data bertahan saat navigasi dan reload browser, tetapi hilang ketika proses server development dimulai ulang; penyimpanan ini hanya berlaku untuk satu proses lokal dan bukan penyimpanan production. ID request/item berupa UUID baru, kode REQ bertambah dari fixture, dan versi bertambah setiap kali draf disimpan atau disubmit.
 
-Lampiran hanya menyimpan **nama berkas** pada preview; isi berkas tidak diunggah atau disimpan. Submit menempatkan permintaan pada status administratif menunggu persetujuan departemen sesuai routing policy fixture, dengan keputusan item `PENDING` dan delivery `NOT_PLANNED`. Submit tidak membuat approval, scope, proyek, development, atau jadwal committed secara otomatis. Integrasi REST, otorisasi, upload, dan persistensi production tetap pekerjaan tahap berikutnya.
+Lampiran hanya menyimpan **nama berkas** pada preview; isi berkas tidak diunggah atau disimpan. Submit menempatkan permintaan pada status administratif menunggu persetujuan departemen sesuai routing policy fixture, dengan keputusan item `PENDING` dan delivery `NOT_PLANNED`. Submit membuat referensi antrean approval **pratinjau** untuk versi dan approver yang sesuai, tanpa keputusan approval. Submit tidak membuat scope, proyek, development, atau jadwal committed. Integrasi REST, otorisasi, upload, dan persistensi production tetap pekerjaan tahap berikutnya.
 
 ## Integrasi backend berikutnya
 
@@ -81,7 +81,7 @@ Untuk S04, ganti `getRequestsData` pada batas data access yang sama dengan `GET 
 
 ## Tahap 4D.4 — S07 Kotak Masuk IT
 
-Route `/it/requests` menampilkan antrean triase IT tersendiri dari S04, dengan pencarian, filter tahap/keputusan/tipe/departemen/umur, urutan umur, pagination, panel item, dan tautan ke detail S06. Data dibaca dari fixture permintaan yang sama melalui `src/lib/data-access.ts`; cakupan inbox pratinjau ditetapkan di `data_dummy/request-access.json`. Draf, permintaan yang masih menunggu persetujuan departemen, penolakan, dan pembatalan tidak masuk antrean. Umur memakai hari kalender dan tanggal as-of fixture tanpa ambang overdue yang belum disahkan.
+Route `/it/requests` menampilkan antrean triase IT tersendiri dari S04, dengan pencarian, filter tahap/keputusan/tipe/departemen/umur, urutan umur, pagination, panel item, dan tautan ke detail S06. Data dibaca dari fixture permintaan yang sama melalui `src/lib/data-access.ts`; cakupan inbox pratinjau ditetapkan di `data_dummy/request-access.json`. Draf, permintaan yang masih menunggu persetujuan departemen, penolakan, dan pembatalan tidak masuk antrean. Status SUBMITTED saja tidak membuktikan approval versi aktif; jumlah siap ditinjau hanya menghitung approval versi aktif yang terbukti atau jalur yang tidak mewajibkannya. Umur memakai hari kalender dan tanggal as-of fixture tanpa ambang overdue yang belum disahkan.
 
 Klaim, klasifikasi jalur, dan keputusan per item ditampilkan nonaktif sampai backend menyediakan authorization, validasi workflow/versi, serta persistence. Fixture belum menyediakan penugasan reviewer, jalur, audit lengkap, maupun bukti persetujuan untuk semua versi aktif; nilai tersebut tidak diasumsikan. S07 V1 tetap Draft dan review visual dilakukan manual oleh pengguna.
 
@@ -93,15 +93,36 @@ Tindakan analisis, sign-off, prioritas, readiness, dan jadwal tetap nonaktif sam
 
 ## Tahap 4D.6 — S09 Registry Aplikasi
 
-Route `/applications` menampilkan aplikasi yang diizinkan pada pratinjau dengan pencarian, filter siklus hidup/kritikalitas/owner, owner bisnis dan teknis, serta jumlah permintaan terkait dalam cakupan. Metadata sintetis ditambahkan ke katalog aplikasi pada fixture request existing. Data modul, release, dan tiket pemeliharaan belum tersedia; registry menandainya sebagai belum terhubung. Tambah/edit aplikasi dan detail S10 tetap nonaktif sampai backend dan screen berikutnya tersedia.
+Route `/applications` menampilkan aplikasi yang diizinkan pada pratinjau dengan pencarian, filter siklus hidup/kritikalitas/owner, owner bisnis dan teknis, serta jumlah permintaan terkait dalam cakupan. Metadata sintetis ditambahkan ke katalog aplikasi pada fixture request existing. Data modul, release, dan tiket pemeliharaan belum tersedia; registry menandainya sebagai belum terhubung. Tambah/edit aplikasi tetap nonaktif sampai backend tersedia; tautan detail membuka S10.
 
-Kitungan Ready S02 dan S08 kini berasal dari proyeksi backlog yang sama melalui `src/lib/data-access.ts`: 0 unit Ready terverifikasi. Contoh dashboard yang sebelumnya menyatakan Ready tanpa bukti unit dihapus; item Demand dashboard berasal dari fixture request yang sama. Tidak dibuat approval scope atau WBS fiktif. S09 belum memiliki desain khusus di `design/screens/`; implementasi memakai design system dan komponen existing untuk review manual.
+Hitungan Ready S02 dan S08 berasal dari proyeksi backlog yang sama melalui `src/lib/data-access.ts`: 0 unit Ready terverifikasi. Contoh dashboard yang sebelumnya menyatakan Ready tanpa bukti unit dihapus; item Demand dashboard berasal dari fixture request yang sama. Tidak dibuat approval scope atau WBS fiktif. S09 belum memiliki desain khusus di `design/screens/`; implementasi memakai design system dan komponen existing untuk review manual.
+
+## Tahap 4D.6A — Stabilisasi frontend dan konsistensi data
+
+S02, S04, S07, dan S08 memakai request berizin dari satu fixture melalui `src/lib/data-access.ts`. Jumlah permintaan Dashboard mengikuti cakupan S04; jumlah inbox dan kebutuhan review IT mengikuti cakupan/state S07; Demand dihitung per item yang diterima untuk analisis dan belum direncanakan; Ready berasal dari unit dengan bukti gate S08 (saat ini 0). Detail S06 memakai identitas request yang sama. Baris request dan proyek lama yang tidak ada di sumber data terkait dihapus dari fixture Dashboard. Timestamp as-of pratinjau dipakai bersama dan umur dihitung menurut hari kalender Asia/Jakarta. KPI persentase tanpa pembagi ditampilkan N/A; contoh kapasitas, trial, lock, dan operasi tetap data sintetis, bukan bukti backend.
+
+Audit terhadap Phase 2 API Specification menyisakan gap integrasi: form preview hanya menyimpan `origin_branch_ids` dan routing satu departemen, sedangkan API memerlukan pasangan `branch_id`/`department_id` per origin; `requesting_department_id` tetap field terpisah. `acceptance_criteria` form masih teks tunggal, sedangkan API memakai array. Tanggal form DD/MM/YYYY perlu dikonversi menjadi tanggal lokal `YYYY-MM-DD` beserta zona waktu yang jelas; instant API memakai ISO 8601 UTC. Preview belum menerapkan `If-Match`/`row_version`, idempotency, approval terhadap versi target dan hash, atau validasi izin serta workflow otoritatif. Semua itu menunggu REST/backend; aksi approval, triase, scope approval, readiness, dan resource lock tetap nonaktif.
+
+## Tahap 4D.7 — S10 Detail Aplikasi
+
+Route `/applications/[id]` dibuka dari Registry S09 dan menampilkan identitas, lifecycle, kritikalitas, owner, lima tab IA, serta permintaan terkait yang berada dalam cakupan preview. Detail di luar izin atau tidak ada memakai not-found yang sama; loading dan error mempunyai state sendiri. Referensi module, feature, release, dan operation belum tersedia; referensi proyek diturunkan dari registry S11 sesuai cakupan preview tanpa menggandakan entitas. S10 tetap hanya baca; REST, otorisasi objek, dan rincian entitas menunggu backend. Review visual dilakukan manual; status approval desain tidak berubah.
+
+## Tahap 4D.8 — S28 Persetujuan Saya
+
+Route `/approvals` menampilkan antrean pending dan riwayat keputusan yang ditugaskan kepada akun aktif, dengan pencarian/filter, detail versi request, item kebutuhan, dan tombol keputusan yang nonaktif. `data_dummy/approvals.json` menyimpan referensi approval ke request/versi existing; isi request tetap pada fixture request. Submit S05 membuat referensi pending hanya di memori development. Dua request fixture berstatus `DEPT_APPROVAL` ditugaskan sesuai routing kepada Rina dan Doni; akun demo IT Manager tidak memiliki tugas approval dan melihat empty state, tanpa impersonasi atau grant baru. Status request tidak dipakai sebagai bukti approval versi aktif; approval lama tidak membuka triase. Dashboard menghitung approval pending yang ditugaskan pada akun aktif dari proyeksi S28. Keputusan, delegasi, validasi hash/versi, dan histori otoritatif menunggu REST/backend.
+
+## Tahap 4D.9.1 — S11 Daftar Proyek
+
+Pemeriksaan Foundation & Intake: route dan fixture S04–S10/S28 sudah memakai satu batas data access, tetapi approval, scope, readiness, serta izin objek belum otoritatif. **Blocker data:** contoh unit aktif `PRJ-024/R1` di Dashboard belum memiliki entitas project/unit kanonis; tidak dimasukkan otomatis ke Registry Proyek dan tidak dipakai menghitung daftar S11.
+
+Route `/projects` menampilkan proyek induk dalam cakupan preview dengan pencarian, filter, urutan, pagination, dan ringkasan unit. `data_dummy/projects.json` menjadi sumber proyek dan unit yang terpisah, terhubung ke aplikasi dan satu item request yang diterima untuk analisis melalui ID. Contoh proyek bisnis berada pada Penjajakan; contoh inisiatif internal IT masih Draf. Keduanya belum memiliki bukti scope, WBS, progress, jadwal committed, atau outcome; UI menampilkan N/A/belum tersedia. S12 dan S13 hanya memiliki entry point nonaktif sampai implementasi dan backend yang berwenang tersedia.
 
 ## Pemeriksaan
 
 ```bash
 npx tsc --noEmit
 npm run lint
+npm run test:functional
 npm run build
 ```
 

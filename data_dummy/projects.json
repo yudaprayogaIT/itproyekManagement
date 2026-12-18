@@ -1,0 +1,62 @@
+{
+  "projects": [
+    {
+      "id": "50000000-0000-4000-8000-000000000026",
+      "code": "PRJ-026",
+      "name": "Peningkatan Layanan POS Cabang",
+      "source_type": "BUSINESS_REQUEST",
+      "source_request_ids": ["00000000-0000-4000-8000-000000001038"],
+      "source_request_item_ids": ["20000000-0000-4000-8000-000000001381"],
+      "sponsor_id": "p-rina",
+      "primary_application_id": "app-pos",
+      "application_ids": ["app-pos"],
+      "business_owner_id": "p-rina",
+      "it_owner_id": "demo-it-manager",
+      "status": "DISCOVERY",
+      "delivery_unit_ids": ["60000000-0000-4000-8000-000000000261"],
+      "created_at": "2026-12-22T09:00:00+07:00"
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000000027",
+      "code": "PRJ-027",
+      "name": "Penguatan Observabilitas Layanan Internal",
+      "source_type": "INTERNAL_IT",
+      "source_request_ids": [],
+      "source_request_item_ids": [],
+      "sponsor_id": "demo-it-manager",
+      "primary_application_id": "app-portal",
+      "application_ids": ["app-portal"],
+      "business_owner_id": null,
+      "it_owner_id": "demo-it-manager",
+      "status": "DRAFT",
+      "delivery_unit_ids": ["60000000-0000-4000-8000-000000000271"],
+      "created_at": "2026-12-21T10:00:00+07:00"
+    }
+  ],
+  "delivery_units": [
+    {
+      "id": "60000000-0000-4000-8000-000000000261",
+      "code": "PRJ-026/R1",
+      "project_id": "50000000-0000-4000-8000-000000000026",
+      "mandatory": true,
+      "state": "DISCOVERY",
+      "scope_version_id": null,
+      "plan_version_id": null,
+      "schedule_version_id": null,
+      "closure_id": null,
+      "progress_evidence_id": null
+    },
+    {
+      "id": "60000000-0000-4000-8000-000000000271",
+      "code": "PRJ-027/R1",
+      "project_id": "50000000-0000-4000-8000-000000000027",
+      "mandatory": true,
+      "state": "DRAFT",
+      "scope_version_id": null,
+      "plan_version_id": null,
+      "schedule_version_id": null,
+      "closure_id": null,
+      "progress_evidence_id": null
+    }
+  ]
+}

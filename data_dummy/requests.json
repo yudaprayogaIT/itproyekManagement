@@ -16,9 +16,9 @@
       "app-fin": "Portal Keuangan"
     },
     "application_registry": {
-      "app-pos": { "lifecycle": "ACTIVE", "criticality": "HIGH", "business_owner_id": "p-rina", "technical_owner_id": "demo-it-manager" },
-      "app-portal": { "lifecycle": "MAINTENANCE", "criticality": "MEDIUM", "business_owner_id": "p-siti", "technical_owner_id": "demo-it-manager" },
-      "app-fin": { "lifecycle": "ACTIVE", "criticality": "HIGH", "business_owner_id": "p-doni", "technical_owner_id": "demo-it-manager" }
+      "app-pos": { "lifecycle": "ACTIVE", "criticality": "HIGH", "business_owner_id": "p-rina", "technical_owner_id": "demo-it-manager", "references": { "module_ids": null, "feature_ids": null, "project_ids": null, "release_ids": null, "operation_ids": null } },
+      "app-portal": { "lifecycle": "MAINTENANCE", "criticality": "MEDIUM", "business_owner_id": "p-siti", "technical_owner_id": "demo-it-manager", "references": { "module_ids": null, "feature_ids": null, "project_ids": null, "release_ids": null, "operation_ids": null } },
+      "app-fin": { "lifecycle": "ACTIVE", "criticality": "HIGH", "business_owner_id": "p-doni", "technical_owner_id": "demo-it-manager", "references": { "module_ids": null, "feature_ids": null, "project_ids": null, "release_ids": null, "operation_ids": null } }
     }
   },
   "routing_policy": {
@@ -80,14 +80,7 @@
             "decision": "PENDING"
           }
         ],
-        "approvals": [
-          {
-            "target_type": "REQUEST_VERSION",
-            "target_version_id": "10000000-0000-4000-8000-000000001051",
-            "state": "PENDING",
-            "decided_at": null
-          }
-        ]
+        "approvals": []
       },
       "delivery_summary": { "state": "NOT_PLANNED", "committed_date": null }
     },
@@ -204,7 +197,8 @@
             "id": "20000000-0000-4000-8000-000000001040",
             "item_version_id": "30000000-0000-4000-8000-000000001040",
             "title": "Ekspor rekonsiliasi bulanan",
-            "decision": "ACCEPTED_FOR_ANALYSIS"
+            "decision": "ACCEPTED_FOR_ANALYSIS",
+            "delivery_state": "NOT_PLANNED"
           }
         ],
         "approvals": []
@@ -238,6 +232,7 @@
             "item_version_id": "30000000-0000-4000-8000-000000001381",
             "title": "Validasi Otomatis Kupon Member",
             "decision": "ACCEPTED_FOR_ANALYSIS",
+            "delivery_state": "NOT_PLANNED",
             "analysis_preview": {
               "status": "DRAFT",
               "requirement_ids": ["FR-POS-012-A", "FR-POS-012-B"],
@@ -254,7 +249,8 @@
             "id": "20000000-0000-4000-8000-000000001382",
             "item_version_id": "30000000-0000-4000-8000-000000001382",
             "title": "Pemisahan Struk Transaksi Tunai & QRIS",
-            "decision": "ACCEPTED_FOR_ANALYSIS"
+            "decision": "ACCEPTED_FOR_ANALYSIS",
+            "delivery_state": "NOT_PLANNED"
           },
           {
             "id": "20000000-0000-4000-8000-000000001383",
@@ -382,14 +378,7 @@
             "decision": "PENDING"
           }
         ],
-        "approvals": [
-          {
-            "target_type": "REQUEST_VERSION",
-            "target_version_id": "10000000-0000-4000-8000-000000001034",
-            "state": "PENDING",
-            "decided_at": null
-          }
-        ]
+        "approvals": []
       },
       "delivery_summary": { "state": "NOT_PLANNED", "committed_date": null }
     },

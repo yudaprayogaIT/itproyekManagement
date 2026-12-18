@@ -2,6 +2,8 @@
 
 Baseline visual: **IT Dashboard V6 Approved**, **S01 Login V1 Approved**, dan **DESIGN_SYSTEM.md Baseline v1.0**. Project Stitch: `8806546518692614361`. Approval pengguna berlaku untuk referensi visual; gap kesesuaian produk tetap tercatat. S02 Dashboard V6 Approved; S04–S06 Request Management Draft V2; S07–S08 Draft V1. Halaman lain belum didesain.
 
+Tahap 4D.6A menstabilkan proyeksi data S02/S04/S06/S07/S08 dan tes frontend tanpa artefak visual baru. Status approval visual pada tabel tidak berubah; review tetap dilakukan manual oleh pengguna.
+
 | ID | Status | Versi/artefak | Review/approval | Catatan |
 |---|---|---|---|---|
 | S01 | Approved visual: V1 | screens/auth/login/v1/ (Screen 0face9cd7a95443a9dad2a65b4b3936d) | Disetujui pengguna untuk implementasi Tahap 4C.2 | Alert sesi berakhir kondisional; validasi, loading, error, mobile dan dark mode disesuaikan saat implementasi |
@@ -10,11 +12,11 @@ Baseline visual: **IT Dashboard V6 Approved**, **S01 Login V1 Approved**, dan **
 | S04 | Draft V2 (implementasi menunggu review) | screens/requests/list/v2/ (Screen `d60c365fca4c483cb93159c17efd6f57`) | Belum disetujui | Implementasi 4D.1 memakai AppShell existing untuk menghilangkan overlay sidebar; koreksi REQ-1038 mengikuti S06. Screenshot implementasi ada di `implementation/requests/list/` |
 | S05 | Draft V2 (revisi layout diperlukan) | screens/requests/create/v2/ (Screen `0a4990c723cf482fbcde69e2ab7aca39`) | Belum disetujui | Implementasi 4D.2 memakai AppShell existing untuk menghindari overlay; screenshot hasil implementasi ada di `implementation/requests/create/`. Artefak Stitch tetap Draft. |
 | S06 | Draft V2 (menunggu review) | screens/requests/detail/v2/ (Screen `6d6be53b6c83448396894775ef45c00d`) | Belum disetujui | Implementasi 4D.3 memakai AppShell dan tujuh tab; tindakan item dibatasi, riwayat Item C pada artefak desain tetap perlu koreksi. Tidak ada screenshot baru sesuai standar tahap implementasi. |
-| S07 | Draft V1 (menunggu review) | screens/it-requests/inbox/v1/ (Screen `da58c776c64b47a1a407b1c3516971ba`) | Belum disetujui | Kotak Masuk IT; terpisah dari S04 |
-| S08 | Draft V1 (menunggu review) | screens/it-requests/backlog/v1/ (Screen `551d8811284347f6b5dbac22041ec0ea`) | Belum disetujui | Demand dan Ready dalam dua tab resmi |
-| S09 | Belum dimulai | — | — | — |
-| S10 | Belum dimulai | — | — | — |
-| S11 | Belum dimulai | — | — | — |
+| S07 | Draft V1 (menunggu review) | screens/it-requests/inbox/v1/ (Screen `da58c776c64b47a1a407b1c3516971ba`) | Belum disetujui | Frontend 4D.4 selesai; Kotak Masuk IT terpisah dari S04 |
+| S08 | Draft V1 (menunggu review) | screens/it-requests/backlog/v1/ (Screen `551d8811284347f6b5dbac22041ec0ea`) | Belum disetujui | Frontend 4D.5 selesai; Demand dan Ready dalam dua tab resmi |
+| S09 | Belum ada desain khusus | — | Belum disetujui | Frontend Registry Aplikasi 4D.6 memakai design system existing; menunggu review manual |
+| S10 | Belum ada desain khusus | — | Belum disetujui | Frontend Detail Aplikasi 4D.7 memakai design system dan pola S09; menunggu review manual |
+| S11 | Belum ada desain khusus | — | Belum disetujui | Frontend Daftar Proyek 4D.9.1 memakai design system dan pola registry existing; menunggu review manual |
 | S12 | Belum dimulai | — | — | — |
 | S13 | Belum dimulai | — | — | — |
 | S14 | Belum dimulai | — | — | — |
@@ -31,7 +33,7 @@ Baseline visual: **IT Dashboard V6 Approved**, **S01 Login V1 Approved**, dan **
 | S25 | Belum dimulai | — | — | — |
 | S26 | Belum dimulai | — | — | — |
 | S27 | Belum dimulai | — | — | — |
-| S28 | Belum dimulai | — | — | — |
+| S28 | Belum ada desain khusus | — | Belum disetujui | Frontend Persetujuan Saya 4D.8 memakai design system dan pola existing; menunggu review manual |
 | S29 | Belum dimulai | — | — | — |
 | S30 | Belum dimulai | — | — | — |
 | S31 | Belum dimulai | — | — | — |

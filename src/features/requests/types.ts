@@ -14,6 +14,7 @@ export interface RequestItem {
   item_version_id: string;
   title: string;
   decision: ItemDecision;
+  delivery_state?: DeliverySummary["state"];
   analysis_preview?: {
     status: "DRAFT";
     requirement_ids: string[];
@@ -84,4 +85,7 @@ export interface RequestPreviewAccess {
   it_backlog_department_ids: string[];
   can_view_application_registry: boolean;
   application_ids: string[];
+  can_view_my_approvals: boolean;
+  can_view_project_registry: boolean;
+  project_ids: string[];
 }

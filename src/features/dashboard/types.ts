@@ -4,7 +4,7 @@ export interface DashboardSnapshot {
   asOf: string;
   period: string;
   team: string;
-  summary: { activeUnits: number; requestCount: number; needsTriage: number; readyBacklog: number; urgentIncidents: number; pendingApprovals: number };
+  summary: { activeUnits: number; requestCount: number; inboxCount: number; needsTriage: number; readyBacklog: number; urgentIncidents: number; pendingApprovals: number };
   trial: {
     startDate: string; deadline: string; workingDates: string[]; calendarNote: string;
     requiredCases: number; executedCases: number; passedCases: number; openFeedback: number;

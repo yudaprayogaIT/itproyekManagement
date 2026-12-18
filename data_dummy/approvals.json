@@ -1,0 +1,34 @@
+{
+  "approvals": [
+    {
+      "id": "40000000-0000-4000-8000-000000001051",
+      "type": "REQUEST_DEPARTMENT",
+      "subject_type": "REQUEST",
+      "subject_id": "00000000-0000-4000-8000-000000001051",
+      "target_version_id": "10000000-0000-4000-8000-000000001051",
+      "target_hash": null,
+      "step": "DEPARTMENT",
+      "assigned_approver_id": "p-rina",
+      "delegation_id": null,
+      "routing_policy_version": "preview-2026-12",
+      "status": "PENDING",
+      "reason": null,
+      "decided_at": null
+    },
+    {
+      "id": "40000000-0000-4000-8000-000000001034",
+      "type": "REQUEST_DEPARTMENT",
+      "subject_type": "REQUEST",
+      "subject_id": "00000000-0000-4000-8000-000000001034",
+      "target_version_id": "10000000-0000-4000-8000-000000001034",
+      "target_hash": null,
+      "step": "DEPARTMENT",
+      "assigned_approver_id": "p-doni",
+      "delegation_id": null,
+      "routing_policy_version": "preview-2026-12",
+      "status": "PENDING",
+      "reason": null,
+      "decided_at": null
+    }
+  ]
+}

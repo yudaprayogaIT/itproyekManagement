@@ -56,8 +56,8 @@ function RequirementPanel({ entry, catalog, user }: { entry: DemandEntry; catalo
   </Card>;
 }
 
-export function DemandBacklogView({ requests, readyUnits, catalog, user }: { requests: RequestHeader[]; readyUnits: ReadyUnit[]; catalog: RequestCatalog; user: PreviewUser }) {
-  const { entries, asOf } = buildDemandEntries(requests);
+export function DemandBacklogView({ requests, readyUnits, catalog, user, asOf }: { requests: RequestHeader[]; readyUnits: ReadyUnit[]; catalog: RequestCatalog; user: PreviewUser; asOf: string }) {
+  const entries = buildDemandEntries(requests, asOf);
   const [tab, setTab] = useState<"demand" | "ready">("demand");
   const [search, setSearch] = useState("");
   const [application, setApplication] = useState("");

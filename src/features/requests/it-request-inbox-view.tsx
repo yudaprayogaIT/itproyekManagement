@@ -7,10 +7,12 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { EmptyState } from "@/components/ui/state";
+import { calendarAgeDays } from "@/features/backlog/presentation";
 import type { PreviewUser } from "@/types/workspace";
 import type { RequestDetailContent } from "./detail-types";
+import type { PreviewRoutingPolicy } from "./create-types";
 import type { AggregateItemDecision, AdministrativeState, ItemDecision, RequestCatalog, RequestHeader } from "./types";
-import { administrativeLabels, aggregateItemDecision, aggregateLabels, decisionTone, deliveryLabel, formatRequestDate, itemDecisionDetail, statusTone } from "./presentation";
+import { administrativeLabels, aggregateItemDecision, aggregateLabels, decisionTone, deliveryLabel, formatRequestDate, itemDecisionDetail, needsITReview, statusTone } from "./presentation";
 
 type InboxRequest = RequestHeader & { detail?: RequestDetailContent };
 const pageSize = 4;
@@ -22,18 +24,11 @@ const itemLabels: Record<ItemDecision, string> = {
 const actionReason = "Memerlukan otorisasi, validasi status dan versi, serta penyimpanan backend.";
 const urgencyLabels: Record<string, string> = { HIGH: "Tinggi", MEDIUM: "Sedang", LOW: "Rendah" };
 
-function calendarAge(submittedAt: string | null, asOf: string) {
-  if (!submittedAt) return null;
-  const start = Date.parse(submittedAt.slice(0, 10) + "T00:00:00Z");
-  const end = Date.parse(asOf.slice(0, 10) + "T00:00:00Z");
-  return Math.max(0, Math.round((end - start) / 86_400_000));
-}
-
 function DisabledAction({ children }: { children: React.ReactNode }) {
   return <button type="button" disabled title={actionReason} className="min-h-9 rounded-full border border-border bg-muted px-3 text-xs font-semibold text-muted-foreground opacity-70">{children}</button>;
 }
 
-export function ITRequestInboxView({ requests, catalog, user }: { requests: InboxRequest[]; catalog: RequestCatalog; user: PreviewUser }) {
+export function ITRequestInboxView({ requests, catalog, routingPolicy, user, asOf }: { requests: InboxRequest[]; catalog: RequestCatalog; routingPolicy: PreviewRoutingPolicy; user: PreviewUser; asOf: string }) {
   const [search, setSearch] = useState("");
   const [state, setState] = useState<AdministrativeState | "">("");
   const [decision, setDecision] = useState<AggregateItemDecision | "">("");
@@ -44,12 +39,11 @@ export function ITRequestInboxView({ requests, catalog, user }: { requests: Inbo
   const [sort, setSort] = useState("oldest");
   const [page, setPage] = useState(1);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const asOf = requests.reduce((latest, request) => request.current_version.updated_at > latest ? request.current_version.updated_at : latest, "");
   const filtered = requests.filter((request) => {
     const requester = request.submitted_by === user.id ? user.name : catalog.people[request.submitted_by];
     const query = search.trim().toLocaleLowerCase("id-ID");
     const searchable = [request.code, request.title, requester, catalog.departments[request.requesting_department_id]].join(" ").toLocaleLowerCase("id-ID");
-    const age = calendarAge(request.current_version.submitted_at, asOf);
+    const age = calendarAgeDays(request.current_version.submitted_at, asOf);
     return (!query || searchable.includes(query)) && (!state || request.state === state)
       && (!decision || aggregateItemDecision(request.current_version.items) === decision)
       && (!type || request.type === type) && (!department || request.requesting_department_id === department)
@@ -67,13 +61,13 @@ export function ITRequestInboxView({ requests, catalog, user }: { requests: Inbo
   const selectedDetail = selected?.detail;
   const resetPage = () => { setPage(1); setSelectedId(null); };
   const departments = [...new Set(requests.map((request) => request.requesting_department_id))];
-  const pendingCount = requests.filter((request) => request.state === "SUBMITTED" || request.state === "REVIEW").length;
+  const pendingCount = requests.filter((request) => needsITReview(request, routingPolicy)).length;
   const revisionCount = requests.filter((request) => request.state === "NEED_REVISION").length;
 
   return <div className="min-w-0 space-y-6">
     <header><h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Kotak Masuk IT</h1><p className="mt-2 text-sm text-muted-foreground">Triase permintaan yang masuk ke review IT, terpisah dari Daftar Permintaan pemohon.</p></header>
     <div className="grid gap-3 sm:grid-cols-3">
-      <Card className="p-4 sm:p-4"><p className="text-xs font-semibold text-muted-foreground">Dalam antrean triase</p><p className="mt-1 text-2xl font-extrabold">{pendingCount}</p><p className="text-xs text-muted-foreground">Diajukan atau dalam review IT</p></Card>
+      <Card className="p-4 sm:p-4"><p className="text-xs font-semibold text-muted-foreground">Siap ditinjau IT</p><p className="mt-1 text-2xl font-extrabold">{pendingCount}</p><p className="text-xs text-muted-foreground">Approval versi aktif atau pengecualian routing terverifikasi</p></Card>
       <Card className="p-4 sm:p-4"><p className="text-xs font-semibold text-muted-foreground">Perlu revisi</p><p className="mt-1 text-2xl font-extrabold">{revisionCount}</p><p className="text-xs text-muted-foreground">Menunggu tindak lanjut pemohon</p></Card>
       <Card className="p-4 sm:p-4"><p className="text-xs font-semibold text-muted-foreground">As-of fixture</p><p className="mt-2 text-base font-bold">{asOf ? formatRequestDate(asOf) + " WIB" : "Belum tersedia"}</p><p className="text-xs text-muted-foreground">Umur ditampilkan dalam hari kalender</p></Card>
     </div>
@@ -93,7 +87,7 @@ export function ITRequestInboxView({ requests, catalog, user }: { requests: Inbo
       <section aria-label="Daftar antrean IT" className="min-w-0 space-y-3">
         {visible.map((request) => {
           const active = selected?.id === request.id;
-          const age = calendarAge(request.current_version.submitted_at, asOf);
+          const age = calendarAgeDays(request.current_version.submitted_at, asOf);
           const requester = request.submitted_by === user.id ? user.name : catalog.people[request.submitted_by] ?? "Pemohon belum tercatat";
           return <button key={request.id} type="button" aria-pressed={active} onClick={() => setSelectedId(request.id)} className={"surface-card w-full min-w-0 p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-ring " + (active ? "ring-2 ring-foreground" : "hover:bg-muted/40")}>
             <span className="flex flex-wrap items-center justify-between gap-2"><Badge tone={active ? "dark" : "neutral"}>{request.code}</Badge><Badge tone={statusTone(request.state)}>{administrativeLabels[request.state]}</Badge></span>

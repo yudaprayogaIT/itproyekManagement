@@ -8,5 +8,8 @@
   "can_view_it_backlog": true,
   "it_backlog_department_ids": ["dept-ops", "dept-fin"],
   "can_view_application_registry": true,
-  "application_ids": ["app-pos", "app-portal", "app-fin"]
+  "application_ids": ["app-pos", "app-portal", "app-fin"],
+  "can_view_my_approvals": true,
+  "can_view_project_registry": true,
+  "project_ids": ["50000000-0000-4000-8000-000000000026", "50000000-0000-4000-8000-000000000027"]
 }

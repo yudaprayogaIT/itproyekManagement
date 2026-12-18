@@ -1,15 +1,7 @@
 {
-  "asOf": "2026-12-22T11:30:00+07:00",
+  "asOf": "2026-12-22T14:30:00+07:00",
   "period": "Desember 2026",
   "team": "Tim IT Delivery",
-  "summary": {
-    "activeUnits": 1,
-    "requestCount": 7,
-    "needsTriage": 2,
-    "readyBacklog": 0,
-    "urgentIncidents": 1,
-    "pendingApprovals": 2
-  },
   "trial": {
     "startDate": "2026-12-11",
     "deadline": "2026-12-31",
@@ -126,14 +118,6 @@
       "end": "2027-01-05",
       "kind": "active",
       "note": "Komitmen 30 Des · Forecast 5 Jan"
-    },
-    {
-      "id": "PRJ-025/R1",
-      "label": "Integrasi Kasir Cabang",
-      "start": "2027-01-06",
-      "end": "2027-01-15",
-      "kind": "demand",
-      "note": "Estimasi; scope approval pending"
     }
   ],
   "attention": [
@@ -148,50 +132,9 @@
       "title": "Feedback trial menunggu triase",
       "detail": "Keputusan Business PIC diperlukan sebelum deadline",
       "kind": "warning"
-    },
-    {
-      "id": "PRJ-025/R1",
-      "title": "Scope approval belum selesai",
-      "detail": "Tidak dapat diberi label Ready",
-      "kind": "warning"
-    },
-    {
-      "id": "REQ-1042",
-      "title": "Permintaan melewati target tinjauan",
-      "detail": "Umur 5 hari kerja, perlu keputusan reviewer",
-      "kind": "danger"
     }
   ],
-  "upcoming": [
-    {
-      "id": "PRJ-025/R1",
-      "title": "Integrasi Kasir Cabang",
-      "status": "Menunggu scope approval",
-      "dateLabel": "Estimasi mulai 6 Jan 2027",
-      "detail": "Dependency: closure PRJ-024/R1; belum Ready atau committed"
-    }
-  ],
-  "inbox": [
-    {
-      "id": "REQ-1042",
-      "title": "Integrasi QRIS dinamis untuk kasir cabang",
-      "status": "Perlu triase",
-      "age": "5 hari kerja"
-    },
-    {
-      "id": "REQ-1045",
-      "title": "Filter cabang pada dashboard eksekutif",
-      "status": "Perlu triase",
-      "age": "2 hari kerja"
-    },
-    {
-      "id": "REQ-1038",
-      "title": "Peningkatan Layanan Kasir Cabang",
-      "status": "Dalam Review IT",
-      "age": "6 hari kerja"
-    }
-  ],
-  "backlog": [],
+  "upcoming": [],
   "operations": [
     {
       "id": "INC-409",
@@ -230,12 +173,6 @@
       "initials": "AW",
       "action": "menyelesaikan 24/24 tes wajib Internal Testing",
       "at": "2026-12-21T17:20:00+07:00"
-    },
-    {
-      "actor": "Budi Santoso",
-      "initials": "BS",
-      "action": "meminta persetujuan scope v2 PRJ-025/R1",
-      "at": "2026-12-21T14:10:00+07:00"
     }
   ]
 }

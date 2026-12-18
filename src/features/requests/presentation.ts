@@ -1,5 +1,7 @@
-import type { AdministrativeState, AggregateItemDecision, DeliverySummary, ItemDecision, RequestItem } from "./types";
+import type { AdministrativeState, AggregateItemDecision, DeliverySummary, ItemDecision, RequestHeader, RequestItem } from "./types";
 import type { BadgeTone } from "@/components/ui/badge";
+import type { PreviewRoutingPolicy } from "./create-types";
+import { hasCurrentDepartmentApproval, hasPendingDepartmentApproval } from "@/features/approvals/presentation";
 
 export const administrativeLabels: Record<AdministrativeState, string> = {
   DRAFT: "Draf",
@@ -31,6 +33,29 @@ export function aggregateItemDecision(items: RequestItem[]): AggregateItemDecisi
   if (decisions.every((decision) => decision === "NEED_REVISION")) return "NEED_REVISION";
   if (decisions.some((decision) => decision === "ACCEPTED_FOR_ANALYSIS" || decision === "LINKED_EXISTING")) return "PARTIALLY_ACCEPTED";
   return "MIXED_REVIEW";
+}
+
+function departmentApprovalRequired(request: RequestHeader, policy: PreviewRoutingPolicy): boolean {
+  const route = policy.routes.find((entry) =>
+    entry.request_type === request.type && entry.requesting_department_id === request.requesting_department_id
+    && request.origins.length > 0 && request.origins.every((origin) =>
+      origin.department_id === entry.origin_department_id && entry.branch_ids.includes(origin.branch_id)));
+  // Unknown routing cannot establish approval for a newly submitted request.
+  return route?.department_approval_required ?? true;
+}
+
+export function isITInboxRequest(request: RequestHeader, policy: PreviewRoutingPolicy): boolean {
+  if (!["SUBMITTED", "REVIEW", "NEED_REVISION", "REVIEWED"].includes(request.state)
+    || hasPendingDepartmentApproval(request)) return false;
+  return request.state !== "SUBMITTED" || !departmentApprovalRequired(request, policy)
+    || hasCurrentDepartmentApproval(request);
+}
+
+export function needsITReview(request: RequestHeader, policy: PreviewRoutingPolicy): boolean {
+  return (request.state === "SUBMITTED" || request.state === "REVIEW"
+    && request.current_version.items.some((item) => item.decision === "PENDING" || item.decision === "UNDER_REVIEW"))
+    && !hasPendingDepartmentApproval(request)
+    && (!departmentApprovalRequired(request, policy) || hasCurrentDepartmentApproval(request));
 }
 
 export function itemDecisionDetail(items: RequestItem[]) {

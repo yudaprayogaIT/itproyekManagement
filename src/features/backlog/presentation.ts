@@ -13,22 +13,32 @@ export interface ReadyUnit {
   title: string;
 }
 
+export function isDemandEligibleItem(item: RequestItem): boolean {
+  return item.decision === "ACCEPTED_FOR_ANALYSIS" && item.delivery_state === "NOT_PLANNED";
+}
+
 export function calendarAgeDays(submittedAt: string | null, asOf: string): number | null {
   if (!submittedAt || !asOf) return null;
-  const start = Date.parse(submittedAt.slice(0, 10) + "T00:00:00Z");
-  const end = Date.parse(asOf.slice(0, 10) + "T00:00:00Z");
+  const localDay = (value: string) => {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit",
+    }).formatToParts(new Date(value));
+    const part = (name: string) => Number(parts.find((entry) => entry.type === name)?.value);
+    return Date.UTC(part("year"), part("month") - 1, part("day"));
+  };
+  const start = localDay(submittedAt);
+  const end = localDay(asOf);
   return Math.max(0, Math.round((end - start) / 86_400_000));
 }
 
-export function buildDemandEntries(requests: RequestHeader[]): { entries: DemandEntry[]; asOf: string } {
-  const asOf = requests.reduce((latest, request) => request.current_version.updated_at > latest ? request.current_version.updated_at : latest, "");
+export function buildDemandEntries(requests: RequestHeader[], asOf: string): DemandEntry[] {
   const entries = requests.flatMap((request) => request.current_version.items
-    .filter((item) => item.decision === "ACCEPTED_FOR_ANALYSIS")
+    .filter(isDemandEligibleItem)
     .map((item) => ({
       request,
       item,
       detail: (request as RequestHeader & { detail?: RequestDetailContent }).detail ?? null,
       ageDays: calendarAgeDays(request.current_version.submitted_at, asOf),
     })));
-  return { entries, asOf };
+  return entries;
 }

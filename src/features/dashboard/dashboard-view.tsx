@@ -1,4 +1,4 @@
-import {
+﻿import {
   Check, Hourglass, Inbox, LockKeyhole, ShieldCheck,
 } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
@@ -6,7 +6,7 @@ import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { StatusIndicator } from "@/components/ui/status-indicator";
 import { DashboardFilters } from "./filters";
-import { formatAsOf, formatDate, trialProgress, workloadTotals } from "./presentation";
+import { formatAsOf, formatDate, safePercentage, trialProgress, workloadTotals } from "./presentation";
 import type { PreviewUser } from "@/types/workspace";
 import type { DashboardSnapshot, Tone } from "./types";
 
@@ -19,20 +19,20 @@ function toneOf(value: string): BadgeTone {
   if (/ready|selesai|ditriase/i.test(value)) return "success";
   return "neutral";
 }
-function progress(label: string, value: number, detail: string, color: string) {
-  return <div><div className="mb-2 flex items-center justify-between gap-2 text-sm"><span className="font-semibold">{label}</span><strong>{detail}</strong></div><div className="h-2 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}><div className="h-full rounded-full" style={{ width: `${Math.min(value, 100)}%`, background: color }} /></div></div>;
+function progress(label: string, value: number | null, detail: string, color: string) {
+  return <div><div className="mb-2 flex items-center justify-between gap-2 text-sm"><span className="font-semibold">{label}</span><strong>{detail}</strong></div><div className="h-2 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label={label} aria-valuenow={value ?? undefined} aria-valuetext={value === null ? "N/A" : undefined} aria-valuemin={0} aria-valuemax={100}><div className="h-full rounded-full" style={{ width: Math.min(value ?? 0, 100) + "%", background: color }} /></div></div>;
 }
 
 function Summary({ snapshot }: { snapshot: DashboardSnapshot }) {
   const trial = trialProgress(snapshot.trial, snapshot.asOf);
   const metrics = [
-    { label: "Unit Aktif", value: snapshot.summary.activeUnits, detail: "Resource lock unit aktif", color: "var(--lime)" },
-    { label: "Request", value: snapshot.summary.requestCount, detail: `${snapshot.summary.needsTriage} perlu triase`, color: "#93e4d6" },
+    { label: "Unit Aktif", value: snapshot.summary.activeUnits, detail: "Contoh unit dalam fixture", color: "var(--lime)" },
+    { label: "Permintaan dalam cakupan", value: snapshot.summary.requestCount, detail: snapshot.summary.needsTriage + " membutuhkan review IT", color: "#93e4d6" },
     { label: "Ready Backlog", value: snapshot.summary.readyBacklog, detail: snapshot.summary.readyBacklog ? "Gate terpenuhi; belum aktif" : "Belum ada unit terverifikasi", color: "var(--emerald)" },
   ];
   return <section aria-label="Ringkasan proyek" className="grid gap-5 rounded-[20px] bg-teal p-5 text-white shadow-sm sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.05fr] lg:p-6">
     {metrics.map((metric) => <div key={metric.label} className="flex min-w-0 items-center gap-4"><div className="metric-ring" style={{ color: metric.color }} aria-hidden="true" /><div className="min-w-0"><p className="text-xl font-extrabold">{metric.value} {metric.label}</p><p className="mt-1 text-sm text-white/85">{metric.detail}</p></div></div>)}
-    <div className="flex items-center justify-between gap-3 rounded-2xl bg-lime px-5 py-4 text-[#1c211f]"><div><p className="text-3xl font-extrabold tracking-tight">{trial.remaining} hari kerja</p><p className="text-sm font-semibold">Sisa User Trial · hingga {formatDate(snapshot.trial.deadline)}</p></div><span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#1c211f] text-lime"><Hourglass className="size-5" /></span></div>
+    <div className="flex items-center justify-between gap-3 rounded-2xl bg-lime px-5 py-4 text-[#1c211f]"><div><p className="text-3xl font-extrabold tracking-tight">{trial.total ? trial.remaining + " hari kerja" : "N/A"}</p><p className="text-sm font-semibold">Sisa User Trial · hingga {formatDate(snapshot.trial.deadline)}</p></div><span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#1c211f] text-lime"><Hourglass className="size-5" /></span></div>
   </section>;
 }
 
@@ -50,10 +50,10 @@ function ActiveDelivery({ snapshot }: { snapshot: DashboardSnapshot }) {
     </ol>
     <div className="mt-6 grid gap-4 border-t pt-5 md:grid-cols-3">
       {progress("Development", unit.developmentPercent, `${unit.developmentPercent}%`, "#94b948")}
-      {progress("Internal Testing", Math.round(unit.internalTesting.passed / unit.internalTesting.required * 100), `${unit.internalTesting.passed}/${unit.internalTesting.required} tes wajib lulus`, "#21df9a")}
-      {progress("User Trial · eksekusi", Math.round(snapshot.trial.executedCases / snapshot.trial.requiredCases * 100), `${snapshot.trial.executedCases}/${snapshot.trial.requiredCases} kasus`, "#749591")}
+      {progress("Internal Testing", safePercentage(unit.internalTesting.passed, unit.internalTesting.required), unit.internalTesting.required ? `${unit.internalTesting.passed}/${unit.internalTesting.required} tes wajib lulus` : "N/A · belum ada tes wajib", "#21df9a")}
+      {progress("User Trial · eksekusi", safePercentage(snapshot.trial.executedCases, snapshot.trial.requiredCases), snapshot.trial.requiredCases ? `${snapshot.trial.executedCases}/${snapshot.trial.requiredCases} kasus` : "N/A · belum ada kasus wajib", "#749591")}
     </div>
-    <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground"><span>Trial: hari kerja {trial.elapsed}/{trial.total}</span><span>Lulus: {snapshot.trial.passedCases}/{snapshot.trial.executedCases} dieksekusi</span><span>Feedback terbuka: {snapshot.trial.openFeedback}</span><span>Acceptance: {snapshot.trial.acceptance}</span></div>
+    <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground"><span>Trial: {trial.total ? `hari kerja ${trial.elapsed}/${trial.total}` : "N/A · kalender belum tersedia"}</span><span>Lulus: {snapshot.trial.passedCases}/{snapshot.trial.executedCases} dieksekusi</span><span>Feedback terbuka: {snapshot.trial.openFeedback}</span><span>Acceptance: {snapshot.trial.acceptance}</span></div>
     <div className="soft-row mt-6 flex flex-wrap items-center gap-3 px-4 py-3 text-sm"><span className="size-2.5 rounded-full bg-warning" aria-hidden="true" /><span><strong>Tindakan berikutnya:</strong> {unit.nextAction.title}</span><span className="text-muted-foreground">Pemilik: {unit.nextAction.owner}</span><span className="text-xs text-muted-foreground">{unit.nextAction.note}</span></div>
     <div className="mt-6 grid gap-4 border-t pt-5 text-sm sm:grid-cols-2 xl:grid-cols-4">
       <div><p className="text-xs text-muted-foreground">Baseline awal</p><strong>{formatDate(unit.baselineDate)}</strong></div>
@@ -69,7 +69,7 @@ function Workload({ people }: { people: DashboardSnapshot["workload"] }) {
   const legend = [ ["Development", "#94b948"], ["Testing", "#21df9a"], ["Maintenance", "#749591"], ["Emergency", "#de7a61"], ["Tersedia", "#e6e8eb"] ];
   return <Card aria-labelledby="workload-title"><SectionHeading title="Kapasitas Developer" subtitle="Satu Frontend dan satu Backend · jam efektif minggu ini" />
     <div className="space-y-7">{people.map((person) => { const total = workloadTotals(person); const segments = [person.developmentHours, person.testingHours, person.maintenanceHours, person.emergencyHours, total.free]; return <div key={person.name}>
-      <div className="mb-3 flex items-center gap-3"><Avatar initials={person.initials} /><div className="min-w-0 flex-1"><p className="text-sm font-bold">{person.name}</p><p className="text-xs text-muted-foreground">{person.role} · tersedia {person.availableHours} jam</p></div><strong className={`text-xl ${total.overload ? "text-[#de7a61]" : ""}`}>{total.utilization}%</strong></div>
+      <div className="mb-3 flex items-center gap-3"><Avatar initials={person.initials} /><div className="min-w-0 flex-1"><p className="text-sm font-bold">{person.name}</p><p className="text-xs text-muted-foreground">{person.role} · tersedia {person.availableHours} jam</p></div><strong className={`text-xl ${total.overload ? "text-[#de7a61]" : ""}`}>{total.utilization === null ? "N/A" : `${total.utilization}%`}</strong></div>
       <div className="capacity-track" aria-label={`${person.name}: ${total.planned} jam rencana dan ${person.emergencyHours} jam interupsi dari ${person.availableHours} jam efektif`} role="img">{segments.map((hours, index) => hours > 0 && <span key={index} style={{ width: `${hours / Math.max(total.allocated, person.availableHours) * 100}%`, background: legend[index][1] }} />)}</div>
       <div className="mt-2 flex flex-wrap justify-between gap-1 text-xs text-muted-foreground"><span>{total.planned} jam rencana + {person.emergencyHours} jam darurat / {person.availableHours} jam efektif · {total.free} jam tersedia</span><span>{total.overload ? `Lebih ${total.overload} jam; perlu penyesuaian` : `${person.actualLoggedHours} jam aktual tercatat`}</span></div>
       <p className="mt-1 text-[11px] text-muted-foreground">{person.standardHours} jam standar − {person.reserveHours} jam reserve − {person.absenceHours} jam absen = {person.availableHours} jam efektif · {person.actualLoggedHours} jam aktual tercatat</p>
@@ -104,7 +104,7 @@ export function DashboardView({ snapshot, user }: { snapshot: DashboardSnapshot;
     <ActiveDelivery snapshot={snapshot} />
     <div className="grid gap-6 xl:grid-cols-2"><Workload people={snapshot.workload} /><Timeline entries={snapshot.timeline} /></div>
     <div className="grid gap-6 xl:grid-cols-2"><Card><SectionHeading title="Perlu Perhatian & Keputusan Tertunda" subtitle={`${snapshot.attention.length} item membutuhkan tindakan`} aside={<Badge tone="danger">{snapshot.attention.length} Item</Badge>} /><RowList rows={snapshot.attention.map((row) => ({ ...row, status: row.kind === "danger" ? "Mendesak" : "Menunggu keputusan" }))} /></Card><Card><SectionHeading title="Rencana Pengembangan Berikutnya" subtitle="Rencana setelah unit aktif ditutup; tanggal estimasi belum menjadi jadwal yang dikomitmenkan" /><RowList rows={snapshot.upcoming.map((row) => ({ id: row.id, title: row.title, detail: `${row.dateLabel} · ${row.detail}`, status: row.status }))} /></Card></div>
-    <div className="grid gap-6 xl:grid-cols-2"><Card><SectionHeading title="Kotak Masuk Permintaan" subtitle={`${snapshot.summary.requestCount} permintaan · ${snapshot.summary.needsTriage} perlu triase`} aside={<Inbox aria-hidden="true" className="size-5 text-teal" />} /><RowList rows={snapshot.inbox} /></Card><Card><SectionHeading title="Backlog Pengembangan" subtitle="Demand dan Ready dipisah menurut gate" /><RowList rows={snapshot.backlog} /></Card></div>
+    <div className="grid gap-6 xl:grid-cols-2"><Card><SectionHeading title="Kotak Masuk Permintaan" subtitle={`${snapshot.summary.inboxCount} permintaan · ${snapshot.summary.needsTriage} perlu review IT`} aside={<Inbox aria-hidden="true" className="size-5 text-teal" />} /><RowList rows={snapshot.inbox} /></Card><Card><SectionHeading title="Backlog Pengembangan" subtitle="Demand dan Ready dipisah menurut gate" /><RowList rows={snapshot.backlog} /></Card></div>
     <div className="grid gap-6 xl:grid-cols-2"><Card><SectionHeading title="Pemeliharaan & Darurat" subtitle="Interupsi dicatat terpisah dari rencana development" aside={<Badge tone="danger">6 jam interupsi</Badge>} /><RowList rows={snapshot.operations} /></Card><Card><SectionHeading title="Aktivitas Terbaru" subtitle="Waktu absolut agar kronologi dapat diperiksa" /><ul className="space-y-4">{snapshot.activity.map((event, index) => <li key={`${event.actor}-${index}`} className="flex gap-3"><Avatar initials={event.initials} /><div><p className="text-sm"><strong>{event.actor}</strong> {event.action}</p><p className="mt-1 text-xs text-muted-foreground">{formatAsOf(event.at)} WIB</p></div></li>)}</ul></Card></div>
     <div className="flex flex-wrap items-start gap-3 rounded-2xl bg-[#e3f5ee] p-4 text-sm text-[#1c211f] dark:bg-[#28443b] dark:text-[#edf4ef]"><ShieldCheck className="size-5 shrink-0" /><p><strong>Catatan pratinjau:</strong> Trial dihitung dari daftar {trial.total} hari kerja pada kalender contoh. Approval, gate, lock, kapasitas, serta izin akses yang otoritatif harus diproses backend. Tidak ada tindakan mutasi pada dashboard ini.</p></div>
   </div>;
