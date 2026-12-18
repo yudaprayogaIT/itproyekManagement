@@ -8,4 +8,4 @@ export function proxy(request: NextRequest) {
   return NextResponse.next({ request: { headers: requestHeaders } });
 }
 
-export const config = { matcher: ["/requests/:path*"] };
+export const config = { matcher: ["/requests/:path*", "/it/requests/:path*", "/it/backlog/:path*", "/applications/:path*"] };

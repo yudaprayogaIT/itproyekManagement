@@ -2,5 +2,11 @@
   "user_id": "demo-it-manager",
   "department_ids": ["dept-ops", "dept-fin"],
   "can_view_department": true,
-  "can_create_draft": true
+  "can_create_draft": true,
+  "can_view_it_inbox": true,
+  "it_inbox_department_ids": ["dept-ops", "dept-fin"],
+  "can_view_it_backlog": true,
+  "it_backlog_department_ids": ["dept-ops", "dept-fin"],
+  "can_view_application_registry": true,
+  "application_ids": ["app-pos", "app-portal", "app-fin"]
 }

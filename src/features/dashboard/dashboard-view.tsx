@@ -28,7 +28,7 @@ function Summary({ snapshot }: { snapshot: DashboardSnapshot }) {
   const metrics = [
     { label: "Unit Aktif", value: snapshot.summary.activeUnits, detail: "Resource lock unit aktif", color: "var(--lime)" },
     { label: "Request", value: snapshot.summary.requestCount, detail: `${snapshot.summary.needsTriage} perlu triase`, color: "#93e4d6" },
-    { label: "Ready Backlog", value: snapshot.summary.readyBacklog, detail: "Gate terpenuhi; belum aktif", color: "var(--emerald)" },
+    { label: "Ready Backlog", value: snapshot.summary.readyBacklog, detail: snapshot.summary.readyBacklog ? "Gate terpenuhi; belum aktif" : "Belum ada unit terverifikasi", color: "var(--emerald)" },
   ];
   return <section aria-label="Ringkasan proyek" className="grid gap-5 rounded-[20px] bg-teal p-5 text-white shadow-sm sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.05fr] lg:p-6">
     {metrics.map((metric) => <div key={metric.label} className="flex min-w-0 items-center gap-4"><div className="metric-ring" style={{ color: metric.color }} aria-hidden="true" /><div className="min-w-0"><p className="text-xl font-extrabold">{metric.value} {metric.label}</p><p className="mt-1 text-sm text-white/85">{metric.detail}</p></div></div>)}
@@ -86,7 +86,7 @@ function Timeline({ entries }: { entries: DashboardSnapshot["timeline"] }) {
   return <Card className="bg-[#1c211f] text-white dark:bg-[#28332d]" aria-labelledby="timeline-title"><SectionHeading title="Timeline Pengembangan" subtitle="Estimasi dan komitmen diberi label terpisah" aside={<Badge tone="dark" className="bg-white/10 text-white">{entries.length} Unit</Badge>} />
     <div className="hidden lg:block"><div className="mb-4 ml-[132px] flex justify-between text-xs text-white/65"><span>22 Des</span><span>1 Jan</span><span>11 Jan</span><span>18 Jan</span><span>28 Jan</span></div><div className="space-y-5">{entries.map((item) => <div key={item.id} className="grid grid-cols-[112px_minmax(0,1fr)] items-center gap-5"><strong className="text-xs">{item.id}</strong><div><div className="timeline-track"><span className="timeline-bar" style={{ left: `${position(item.start)}%`, width: `${Math.max(4, position(item.end) - position(item.start))}%`, background: colors[item.kind] }} /></div><p className="mt-1 text-[11px] text-white/65">{item.label} · {item.note}</p></div></div>)}</div></div>
     <ul className="space-y-3 lg:hidden">{entries.map((item) => <li key={item.id} className="rounded-xl bg-white/10 p-3"><div className="flex items-center gap-2"><span className="size-2.5 rounded-full" style={{ background: colors[item.kind] }} /><strong className="text-sm">{item.id}</strong></div><p className="mt-1 text-sm">{item.label}</p><p className="mt-1 text-xs text-white/70">{formatDate(item.start)} – {formatDate(item.end)} · {item.note}</p></li>)}</ul>
-    <div className="mt-6 flex flex-wrap gap-4 border-t border-white/15 pt-4 text-xs text-white/75"><StatusIndicator label="Unit aktif / forecast" tone="dark" /><StatusIndicator label="Demand estimasi" tone="neutral" /><StatusIndicator label="Ready belum dijadwalkan" tone="success" /></div>
+    <div className="mt-6 flex flex-wrap gap-4 border-t border-white/15 pt-4 text-xs text-white/75"><StatusIndicator label="Unit aktif / forecast" tone="dark" /><StatusIndicator label="Demand estimasi" tone="neutral" />{entries.some((item) => item.kind === "ready") && <StatusIndicator label="Ready belum dijadwalkan" tone="success" />}</div>
   </Card>;
 }
 

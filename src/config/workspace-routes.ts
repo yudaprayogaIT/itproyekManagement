@@ -9,7 +9,9 @@ export const workspaceRoutes = [
   { path: "/notifications", label: "Notifikasi" },
   { path: "/projects", label: "Proyek" },
   { path: "/it", label: "IT" },
-  { path: "/it/backlog", label: "Backlog" },
+  { path: "/it/requests", label: "Kotak Masuk IT" },
+  { path: "/it/backlog", label: "Demand & Backlog" },
+  { path: "/applications", label: "Aplikasi" },
   { path: "/timeline", label: "Timeline" },
   { path: "/changes", label: "Change Request" },
   { path: "/quality", label: "Testing & UAT" },
@@ -44,7 +46,7 @@ export function getBreadcrumbs(pathname: string): BreadcrumbItem[] {
     const href = `/${parts.slice(0, index + 1).join("/")}`;
     const route = workspaceRoutes.find((item) => matches(item.path, href, false));
     const label = route?.label ?? decodeURIComponent(part).replace(/[-_]/g, " ");
-    crumbs.push({ label, ...(index < parts.length - 1 ? { href } : {}) });
+    crumbs.push({ label, ...(index < parts.length - 1 && href !== "/it" ? { href } : {}) });
   });
 
   return crumbs;

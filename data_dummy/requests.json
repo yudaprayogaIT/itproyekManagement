@@ -14,6 +14,11 @@
       "app-pos": "POS Kasir Cabang (POS-CAB)",
       "app-portal": "Portal Layanan",
       "app-fin": "Portal Keuangan"
+    },
+    "application_registry": {
+      "app-pos": { "lifecycle": "ACTIVE", "criticality": "HIGH", "business_owner_id": "p-rina", "technical_owner_id": "demo-it-manager" },
+      "app-portal": { "lifecycle": "MAINTENANCE", "criticality": "MEDIUM", "business_owner_id": "p-siti", "technical_owner_id": "demo-it-manager" },
+      "app-fin": { "lifecycle": "ACTIVE", "criticality": "HIGH", "business_owner_id": "p-doni", "technical_owner_id": "demo-it-manager" }
     }
   },
   "routing_policy": {
@@ -232,7 +237,18 @@
             "id": "20000000-0000-4000-8000-000000001381",
             "item_version_id": "30000000-0000-4000-8000-000000001381",
             "title": "Validasi Otomatis Kupon Member",
-            "decision": "ACCEPTED_FOR_ANALYSIS"
+            "decision": "ACCEPTED_FOR_ANALYSIS",
+            "analysis_preview": {
+              "status": "DRAFT",
+              "requirement_ids": ["FR-POS-012-A", "FR-POS-012-B"],
+              "business_rule": "Satu kupon per transaksi per hari; tidak digabung dengan promo bank",
+              "scope_in": "Validasi kupon POS Kasir Cabang",
+              "scope_out": "Poin loyalitas mitra eksternal",
+              "feature_reference": "POS-F12 Validasi Kupon",
+              "dependency": "API Membership Pusat (endpoint belum dikonfirmasi)",
+              "estimate_fe_hours": [12, 16],
+              "estimate_be_hours": [16, 24]
+            }
           },
           {
             "id": "20000000-0000-4000-8000-000000001382",

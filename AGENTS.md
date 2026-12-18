@@ -9,7 +9,7 @@
 - `docs/phase-1/`: Product requirements and business rules.
 - `docs/phase-2/`: Design and technical specification.
 - `docs/phase-3/`: Implementation specification.
-- `design/`: Stitch design files and design system.
+- `design/`: Existing design references and design system; preserve `design/screens/` and `design/implementation/`.
 - `contracts/`: Shared API contracts.
 - `deployments/`: Deployment configurations.
 
@@ -17,15 +17,15 @@
 
 - Phase 1 v1.1 is the source of truth for product requirements and business rules.
 - Phase 2 is the source of truth for technical specifications.
-- Approved DESIGN.md and Stitch screens are the source of truth for visual design.
+- `DESIGN_SYSTEM.md`, existing approved designs, existing components, and implemented UI patterns guide visual implementation.
 
-Do not change existing business rules without explicit approval.
+Do not redesign or change existing workflows, requirements, permissions, or business rules without explicit approval.
 
 ## Current Development Phase
 
 Tahap 4D.0 consolidates the application at the repository root. Tahap 4D.1 implements S04; Tahap 4D.2 implements S05; Tahap 4D.3 implements S06 detail request with development-only preview through the shared data access layer. Login S01 V1 and Dashboard S02 V6 remain approved visual baselines. S04–S06 V2 remain Draft until user review.
 
-Use Google Stitch Skills and Stitch MCP only for explicitly requested UI/UX design tasks. Do not use Stitch for frontend foundation work.
+The project is in an implementation-first phase. Do not use Stitch MCP, Stitch Skills, or any Stitch tool during implementation unless the user explicitly requests it.
 
 Implement only the frontend scope explicitly requested for each stage. Do not implement backend business logic until explicitly instructed.
 
@@ -36,11 +36,12 @@ Implement only the frontend scope explicitly requested for each stage. Do not im
 - Prioritize readability, usability, and consistent information hierarchy.
 - Avoid excessive gradients, decorative elements, and unnecessary cards.
 - Use realistic dummy data.
-- Never upload confidential company data, credentials, or production records to Stitch.
-- Generate only one requested screen at a time.
-- Do not generate additional screens or variants without approval.
-- Save approved designs and design references inside `design/`.
-- For implementation stages from 4D.3 onward, use existing designs and implement directly in source. Do not generate new Stitch designs, image files, screenshots, or HTML exports for documentation. Keep all existing design artifacts. Browser smoke tests may run without permanent screenshot files. This does not reduce design, security, or validation quality.
+- Do not generate new designs, images, screenshots, HTML exports, or other visual artifacts.
+- Do not take browser screenshots, including temporary screenshots for AI analysis.
+- Preserve all existing artifacts in `design/screens/` and `design/implementation/`; do not delete them.
+- Use `DESIGN_SYSTEM.md`, existing designs, components, and implemented UI patterns as references. Prioritize reuse and implement directly in source code.
+- Visual review is performed manually by the user in the browser.
+- Never upload confidential company data, credentials, or production records to Stitch if its use is explicitly requested.
 
 ## Frontend Rules
 
@@ -75,13 +76,13 @@ Implement only the frontend scope explicitly requested for each stage. Do not im
 
 ## Token Efficiency
 
-- Read only documents relevant to the current task.
-- Do not repeatedly read the entire documentation directory.
-- Do not run automated Stitch design loops.
-- Do not generate multiple design variants unless requested.
-- Do not implement unapproved designs.
-- Reuse approved design tokens and existing components.
-- Stop after completing the explicitly requested scope.
+- Read only the documents, design references, and repository sections relevant to the current scope. Avoid repeatedly reading whole documents, design images, or the repository.
+- Do not run routine browser automation or browser smoke tests. Use a browser only when the user requests it or a concrete technical problem requires it; never take screenshots.
+- Run TypeScript checking, lint, and relevant functional tests. Run a production build at milestones, after significant changes, or when technically necessary.
+- Avoid redundant documentation; update existing progress records briefly.
+- Keep logs and explanations concise. Do not repeat validation without a technical reason.
+- Reuse existing components and patterns. Do not implement unapproved designs.
+- Stop after completing the explicitly requested scope. Token savings must not reduce code quality, security, UI consistency, or requirement compliance.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

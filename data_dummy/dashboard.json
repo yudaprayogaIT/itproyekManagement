@@ -6,7 +6,7 @@
     "activeUnits": 1,
     "requestCount": 7,
     "needsTriage": 2,
-    "readyBacklog": 1,
+    "readyBacklog": 0,
     "urgentIncidents": 1,
     "pendingApprovals": 2
   },
@@ -134,14 +134,6 @@
       "end": "2027-01-15",
       "kind": "demand",
       "note": "Estimasi; scope approval pending"
-    },
-    {
-      "id": "PRJ-026/R1",
-      "label": "Otomasi Rekonsiliasi",
-      "start": "2027-01-18",
-      "end": "2027-01-27",
-      "kind": "ready",
-      "note": "Ready; menunggu slot setelah lock dilepas"
     }
   ],
   "attention": [
@@ -177,13 +169,6 @@
       "status": "Menunggu scope approval",
       "dateLabel": "Estimasi mulai 6 Jan 2027",
       "detail": "Dependency: closure PRJ-024/R1; belum Ready atau committed"
-    },
-    {
-      "id": "PRJ-026/R1",
-      "title": "Otomasi Rekonsiliasi Harian",
-      "status": "Ready Backlog",
-      "dateLabel": "Estimasi mulai 18 Jan 2027",
-      "detail": "Scope disetujui; start tetap perlu jadwal, kapasitas, dan lock"
     }
   ],
   "inbox": [
@@ -206,26 +191,7 @@
       "age": "6 hari kerja"
     }
   ],
-  "backlog": [
-    {
-      "id": "PRJ-026/R1",
-      "title": "Otomasi Rekonsiliasi Harian",
-      "status": "Ready Backlog",
-      "detail": "Scope dan gate perencanaan lengkap; belum dijadwalkan aktif"
-    },
-    {
-      "id": "PRJ-025/R1",
-      "title": "Integrasi Kasir Cabang",
-      "status": "Demand · belum Ready",
-      "detail": "Scope approval v2 masih pending"
-    },
-    {
-      "id": "DMD-089",
-      "title": "Portal Vendor Self-Service",
-      "status": "Demand Backlog",
-      "detail": "Konsep bisnis masih dilengkapi"
-    }
-  ],
+  "backlog": [],
   "operations": [
     {
       "id": "INC-409",

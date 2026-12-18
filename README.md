@@ -77,7 +77,25 @@ Untuk S04, ganti `getRequestsData` pada batas data access yang sama dengan `GET 
 - Perhitungan trial, approval, kapasitas, readiness, dan resource lock saat ini hanya presentasi fixture. Nilai otoritatif harus berasal dari backend.
 - Filter periode/tim memiliki pilihan “Semua” dan satu nilai fixture; keduanya menampilkan snapshot yang sama.
 - Dark theme adalah fondasi Proposed, belum approval visual. State mobile, keyboard, dan kontras perlu review produk lanjutan.
-- S07, S08, dan integrasi backend belum dibuat. Tindakan review/approval pada S06 tetap tidak tersedia sampai ada guard backend.
+- Integrasi backend belum dibuat. Tindakan review/approval pada S06 tetap tidak tersedia sampai ada guard backend.
+
+## Tahap 4D.4 — S07 Kotak Masuk IT
+
+Route `/it/requests` menampilkan antrean triase IT tersendiri dari S04, dengan pencarian, filter tahap/keputusan/tipe/departemen/umur, urutan umur, pagination, panel item, dan tautan ke detail S06. Data dibaca dari fixture permintaan yang sama melalui `src/lib/data-access.ts`; cakupan inbox pratinjau ditetapkan di `data_dummy/request-access.json`. Draf, permintaan yang masih menunggu persetujuan departemen, penolakan, dan pembatalan tidak masuk antrean. Umur memakai hari kalender dan tanggal as-of fixture tanpa ambang overdue yang belum disahkan.
+
+Klaim, klasifikasi jalur, dan keputusan per item ditampilkan nonaktif sampai backend menyediakan authorization, validasi workflow/versi, serta persistence. Fixture belum menyediakan penugasan reviewer, jalur, audit lengkap, maupun bukti persetujuan untuk semua versi aktif; nilai tersebut tidak diasumsikan. S07 V1 tetap Draft dan review visual dilakukan manual oleh pengguna.
+
+## Tahap 4D.5 — S08 Demand & Backlog
+
+Route `/it/backlog` memisahkan Demand dari antrean triase S07. Demand menampilkan item yang diterima untuk analisis, pencarian/filter, umur sejak pengajuan, panel requirement, draft scope, prioritas, estimasi awal FE/BE, serta bukti readiness yang masih kurang. Tab Ready kosong karena fixture belum memuat unit dengan approval scope, WBS, dan gate readiness terverifikasi. Contoh draft analisis dari desain S08 V1 ditambahkan pada item REQ-1038 di fixture request yang sama, tanpa menyatakan scope approved atau jadwal committed.
+
+Tindakan analisis, sign-off, prioritas, readiness, dan jadwal tetap nonaktif sampai backend menyediakan izin, approval versi tepat, validasi workflow/lock, dan persistence. S08 V1 tetap Draft; review visual dilakukan manual oleh pengguna.
+
+## Tahap 4D.6 — S09 Registry Aplikasi
+
+Route `/applications` menampilkan aplikasi yang diizinkan pada pratinjau dengan pencarian, filter siklus hidup/kritikalitas/owner, owner bisnis dan teknis, serta jumlah permintaan terkait dalam cakupan. Metadata sintetis ditambahkan ke katalog aplikasi pada fixture request existing. Data modul, release, dan tiket pemeliharaan belum tersedia; registry menandainya sebagai belum terhubung. Tambah/edit aplikasi dan detail S10 tetap nonaktif sampai backend dan screen berikutnya tersedia.
+
+Kitungan Ready S02 dan S08 kini berasal dari proyeksi backlog yang sama melalui `src/lib/data-access.ts`: 0 unit Ready terverifikasi. Contoh dashboard yang sebelumnya menyatakan Ready tanpa bukti unit dihapus; item Demand dashboard berasal dari fixture request yang sama. Tidak dibuat approval scope atau WBS fiktif. S09 belum memiliki desain khusus di `design/screens/`; implementasi memakai design system dan komponen existing untuk review manual.
 
 ## Pemeriksaan
 

@@ -7,9 +7,13 @@
   ]},
   { "label": "PROJECT", "items": [
     { "label": "Proyek", "href": "/projects", "icon": "projects", "available": false },
-    { "label": "Backlog", "href": "/it/backlog", "icon": "backlog", "available": false },
+    { "label": "Kotak Masuk IT", "href": "/it/requests", "icon": "requests", "available": true },
+    { "label": "Demand & Backlog", "href": "/it/backlog", "icon": "backlog", "available": true },
     { "label": "Timeline", "href": "/timeline", "icon": "timeline", "available": false },
     { "label": "Change Request", "href": "/changes/[id]", "icon": "changes", "available": false }
+  ]},
+  { "label": "REGISTRY", "items": [
+    { "label": "Aplikasi", "href": "/applications", "icon": "applications", "available": true }
   ]},
   { "label": "OPERATIONS", "items": [
     { "label": "Testing & UAT", "href": "/quality", "icon": "quality", "available": false },

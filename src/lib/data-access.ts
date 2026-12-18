@@ -12,6 +12,8 @@ import type { NavigationGroup, PreviewUser } from "@/types/workspace";
 import type { PreviewRoutingPolicy, RequestFormDraft } from "@/features/requests/create-types";
 import type { RequestDetailContent } from "@/features/requests/detail-types";
 import { resolvePreviewRoute } from "@/features/requests/create-validation";
+import { buildDemandEntries, type ReadyUnit } from "@/features/backlog/presentation";
+import type { ApplicationRegistryMetadata, ApplicationRegistryRow } from "@/features/applications/types";
 
 interface SavedPreviewRequest {
   header: RequestHeader;
@@ -54,7 +56,20 @@ export async function getWorkspaceData() {
 
 export async function getDashboardData() {
   const { dashboard, user } = await getPreviewData();
-  return { dashboard, user };
+  const backlog = await getITBacklogData();
+  const demand = backlog ? buildDemandEntries(backlog.requests).entries : [];
+  const readyUnits = backlog?.readyUnits ?? [];
+  return {
+    dashboard: {
+      ...dashboard,
+      summary: { ...dashboard.summary, readyBacklog: readyUnits.length },
+      backlog: [
+        ...readyUnits.map((unit) => ({ id: unit.id, title: unit.title, status: "Ready Backlog", detail: "Kesiapan terverifikasi; penjadwalan dan start tetap memerlukan gate." })),
+        ...demand.slice(0, 3).map(({ request, item }) => ({ id: request.code, title: item.title, status: "Demand · belum Ready", detail: "Diterima untuk analisis; bukti readiness belum lengkap." })),
+      ],
+    },
+    user,
+  };
 }
 
 export async function verifyPreviewCredentials(email: string, password: string) {
@@ -79,6 +94,58 @@ export async function getRequestsData() {
     request.submitted_by === user.id || access.can_view_department && access.department_ids.includes(request.requesting_department_id)
   );
   return { requests, catalog, access, user };
+}
+
+export async function getITRequestInboxData() {
+  if (process.env.NODE_ENV !== "development") throw new Error("IT inbox preview is available only in development");
+  const { user } = await getPreviewData();
+  const access = requestAccessFixture as RequestPreviewAccess;
+  if (access.user_id !== user.id || !access.can_view_it_inbox) return null;
+  const requests = [...getRequestStore().records.values()].map((entry) => entry.header)
+    .concat(requestsFixture.requests as RequestHeader[])
+    .filter((request) => access.it_inbox_department_ids.includes(request.requesting_department_id)
+      && ["SUBMITTED", "REVIEW", "NEED_REVISION", "REVIEWED"].includes(request.state));
+  return { requests, catalog: requestsFixture.catalog as RequestCatalog, user };
+}
+
+export async function getITBacklogData() {
+  if (process.env.NODE_ENV !== "development") throw new Error("IT backlog preview is available only in development");
+  const { user } = await getPreviewData();
+  const access = requestAccessFixture as RequestPreviewAccess;
+  if (access.user_id !== user.id || !access.can_view_it_backlog) return null;
+  const requests = [...getRequestStore().records.values()].map((entry) => entry.header)
+    .concat(requestsFixture.requests as RequestHeader[])
+    .filter((request) => access.it_backlog_department_ids.includes(request.requesting_department_id)
+      && request.delivery_summary.state === "NOT_PLANNED"
+      && request.current_version.items.some((item) => item.decision === "ACCEPTED_FOR_ANALYSIS"));
+  // No unit-level scope approval, WBS, and readiness evidence exists in the preview fixture.
+  // A request item accepted for analysis cannot be promoted to Ready from its decision alone.
+  const readyUnits: ReadyUnit[] = [];
+  return { requests, readyUnits, catalog: requestsFixture.catalog as RequestCatalog, user };
+}
+
+export async function getApplicationsData() {
+  if (process.env.NODE_ENV !== "development") throw new Error("Application registry preview is available only in development");
+  const { user } = await getPreviewData();
+  const access = requestAccessFixture as RequestPreviewAccess;
+  if (access.user_id !== user.id || !access.can_view_application_registry) return null;
+  const catalog = requestsFixture.catalog as RequestCatalog & { application_registry?: Record<string, ApplicationRegistryMetadata> };
+  const visibleRequests = [...getRequestStore().records.values()].map((entry) => entry.header)
+    .concat(requestsFixture.requests as RequestHeader[])
+    .filter((request) => request.state !== "DRAFT"
+      && (request.submitted_by === user.id || access.can_view_department && access.department_ids.includes(request.requesting_department_id)));
+  const applications: ApplicationRegistryRow[] = access.application_ids
+    .filter((id) => Boolean(catalog.applications[id]))
+    .map((id) => ({
+      id,
+      name: catalog.applications[id],
+      lifecycle: catalog.application_registry?.[id]?.lifecycle ?? null,
+      criticality: catalog.application_registry?.[id]?.criticality ?? null,
+      business_owner_id: catalog.application_registry?.[id]?.business_owner_id ?? null,
+      technical_owner_id: catalog.application_registry?.[id]?.technical_owner_id ?? null,
+      related_request_count: visibleRequests.filter((request) => request.application_id === id).length,
+    }));
+  return { applications, people: catalog.people, user };
 }
 
 export async function getCreateRequestData(draftId?: string) {

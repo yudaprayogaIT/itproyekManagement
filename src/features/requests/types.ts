@@ -14,6 +14,17 @@ export interface RequestItem {
   item_version_id: string;
   title: string;
   decision: ItemDecision;
+  analysis_preview?: {
+    status: "DRAFT";
+    requirement_ids: string[];
+    business_rule: string;
+    scope_in: string;
+    scope_out: string;
+    feature_reference: string;
+    dependency: string;
+    estimate_fe_hours: [number, number];
+    estimate_be_hours: [number, number];
+  };
 }
 
 export interface RequestApproval {
@@ -67,4 +78,10 @@ export interface RequestPreviewAccess {
   department_ids: string[];
   can_view_department: boolean;
   can_create_draft: boolean;
+  can_view_it_inbox: boolean;
+  it_inbox_department_ids: string[];
+  can_view_it_backlog: boolean;
+  it_backlog_department_ids: string[];
+  can_view_application_registry: boolean;
+  application_ids: string[];
 }

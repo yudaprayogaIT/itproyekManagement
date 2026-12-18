@@ -7,7 +7,7 @@ import { useTheme } from "next-themes";
 import {
   Bell, CalendarDays, CheckSquare2, ChevronLeft, ChevronRight, GitPullRequest,
   Inbox, LayoutDashboard, Menu, Moon, Search, Settings2, ShieldCheck,
-  Sun, TriangleAlert, Wrench, X, FolderKanban, ListTodo, LogOut,
+  Sun, TriangleAlert, Wrench, X, FolderKanban, ListTodo, LogOut, AppWindow,
 } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { getBreadcrumbs, isRouteActive } from "@/config/workspace-routes";
@@ -16,7 +16,7 @@ import { logoutPreview } from "@/app/login/actions";
 
 const icons = {
   dashboard: LayoutDashboard, work: CheckSquare2, requests: Inbox, notifications: Bell,
-  projects: FolderKanban, backlog: ListTodo, timeline: CalendarDays, changes: GitPullRequest,
+  projects: FolderKanban, backlog: ListTodo, timeline: CalendarDays, changes: GitPullRequest, applications: AppWindow,
   quality: ShieldCheck, maintenance: Wrench, incident: TriangleAlert,
 };
 

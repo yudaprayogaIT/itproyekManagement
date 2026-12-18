@@ -56,7 +56,7 @@ export function safeWorkspaceRedirect(value?: string) {
   if (!value || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) return "/dashboard";
   try {
     const parsed = new URL(value, "http://itpm.preview");
-    const allowed = ["/dashboard", "/requests", "/requests/new"].includes(parsed.pathname) || /^\/requests\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(parsed.pathname);
+    const allowed = ["/dashboard", "/requests", "/requests/new", "/it/requests", "/it/backlog", "/applications"].includes(parsed.pathname) || /^\/requests\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(parsed.pathname);
     return parsed.origin === "http://itpm.preview" && allowed ? `${parsed.pathname}${parsed.search}` : "/dashboard";
   } catch {
     return "/dashboard";
