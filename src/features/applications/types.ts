@@ -3,6 +3,8 @@ export type ApplicationCriticality = "HIGH" | "MEDIUM" | "LOW";
 
 import type { RequestHeader } from "@/features/requests/types";
 import type { PreviewUser } from "@/types/workspace";
+import type { ProjectRegistryRow } from "@/features/projects/types";
+import type { FeatureSummary, ModuleRecord } from "@/features/features/types";
 
 // IDs only: the canonical module, feature, project, release and operation entities
 // belong to their own registries when backend data becomes available.
@@ -32,6 +34,9 @@ export interface ApplicationDetailData {
   application: ApplicationRegistryRow;
   references: ApplicationRegistryReferences;
   relatedRequests: RequestHeader[];
+  relatedProjects: ProjectRegistryRow[];
+  relatedFeatures: FeatureSummary[];
+  modules: ModuleRecord[];
   people: Record<string, string>;
   user: PreviewUser;
 }

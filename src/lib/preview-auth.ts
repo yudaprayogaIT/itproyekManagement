@@ -56,9 +56,12 @@ export function safeWorkspaceRedirect(value?: string) {
   if (!value || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) return "/dashboard";
   try {
     const parsed = new URL(value, "http://itpm.preview");
-    const allowed = ["/dashboard", "/requests", "/requests/new", "/approvals", "/projects", "/it/requests", "/it/backlog", "/applications"].includes(parsed.pathname)
+    const allowed = ["/dashboard", "/requests", "/requests/new", "/approvals", "/projects", "/projects/new", "/it/requests", "/it/backlog", "/applications"].includes(parsed.pathname)
       || /^\/requests\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(parsed.pathname)
-      || /^\/applications\/[a-z0-9-]+$/i.test(parsed.pathname);
+      || /^\/projects\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(parsed.pathname)
+      || /^\/projects\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/units\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(parsed.pathname)
+      || /^\/applications\/[a-z0-9-]+$/i.test(parsed.pathname)
+      || /^\/features\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(parsed.pathname);
     return parsed.origin === "http://itpm.preview" && allowed ? `${parsed.pathname}${parsed.search}` : "/dashboard";
   } catch {
     return "/dashboard";

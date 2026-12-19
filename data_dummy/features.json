@@ -1,0 +1,21 @@
+{
+  "modules": [
+    { "id": "a0000000-0000-4000-8000-000000000001", "application_id": "app-pos", "code": "POS-M01", "name": "Promosi", "active": true }
+  ],
+  "features": [
+    { "id": "70000000-0000-4000-8000-000000000012", "application_id": "app-pos", "module_id": "a0000000-0000-4000-8000-000000000001", "code": "POS-F12", "title": "Validasi Kupon Member", "description": "Validasi penggunaan kupon member pada transaksi POS.", "business_objective": null, "lifecycle": null },
+    { "id": "70000000-0000-4000-8000-000000000027", "application_id": "app-portal", "module_id": null, "code": "PORTAL-F01", "title": "Observabilitas Layanan Internal", "description": "Pencatatan kondisi layanan internal untuk analisis IT.", "business_objective": null, "lifecycle": null }
+  ],
+  "scope_versions": [
+    { "id": "80000000-0000-4000-8000-000000000261", "unit_id": "60000000-0000-4000-8000-000000000261", "version_no": 1, "status": "DRAFT", "business_approval_version_id": null, "it_approval_version_id": null },
+    { "id": "80000000-0000-4000-8000-000000000271", "unit_id": "60000000-0000-4000-8000-000000000271", "version_no": 1, "status": "DRAFT", "business_approval_version_id": null, "it_approval_version_id": null }
+  ],
+  "scope_features": [
+    { "id": "90000000-0000-4000-8000-000000000261", "scope_version_id": "80000000-0000-4000-8000-000000000261", "feature_id": "70000000-0000-4000-8000-000000000012", "title_snapshot": "Validasi Kupon Member", "mandatory": true, "acceptance_summary": null },
+    { "id": "90000000-0000-4000-8000-000000000271", "scope_version_id": "80000000-0000-4000-8000-000000000271", "feature_id": "70000000-0000-4000-8000-000000000027", "title_snapshot": "Observabilitas Layanan Internal", "mandatory": true, "acceptance_summary": null }
+  ],
+  "requirement_versions": [],
+  "request_item_features": [],
+  "task_requirement_links": [],
+  "test_case_links": []
+}

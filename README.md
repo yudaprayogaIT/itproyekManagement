@@ -113,9 +113,41 @@ Route `/approvals` menampilkan antrean pending dan riwayat keputusan yang dituga
 
 ## Tahap 4D.9.1 — S11 Daftar Proyek
 
-Pemeriksaan Foundation & Intake: route dan fixture S04–S10/S28 sudah memakai satu batas data access, tetapi approval, scope, readiness, serta izin objek belum otoritatif. **Blocker data:** contoh unit aktif `PRJ-024/R1` di Dashboard belum memiliki entitas project/unit kanonis; tidak dimasukkan otomatis ke Registry Proyek dan tidak dipakai menghitung daftar S11.
+Pemeriksaan Foundation & Intake: route dan fixture S04–S10/S28 sudah memakai satu batas data access, tetapi approval, scope, readiness, serta izin objek belum otoritatif. **Temuan 4D.9.1:** contoh unit aktif `PRJ-024/R1` di Dashboard belum memiliki entitas project/unit kanonis; rekonsiliasinya dicatat pada 4D.9.1A di bawah.
 
-Route `/projects` menampilkan proyek induk dalam cakupan preview dengan pencarian, filter, urutan, pagination, dan ringkasan unit. `data_dummy/projects.json` menjadi sumber proyek dan unit yang terpisah, terhubung ke aplikasi dan satu item request yang diterima untuk analisis melalui ID. Contoh proyek bisnis berada pada Penjajakan; contoh inisiatif internal IT masih Draf. Keduanya belum memiliki bukti scope, WBS, progress, jadwal committed, atau outcome; UI menampilkan N/A/belum tersedia. S12 dan S13 hanya memiliki entry point nonaktif sampai implementasi dan backend yang berwenang tersedia.
+Route `/projects` menampilkan proyek induk dalam cakupan preview dengan pencarian, filter, urutan, pagination, dan ringkasan unit. `data_dummy/projects.json` menjadi sumber proyek dan unit yang terpisah, terhubung ke aplikasi dan satu item request yang diterima untuk analisis melalui ID. Contoh proyek bisnis berada pada Penjajakan; contoh inisiatif internal IT masih Draf. Keduanya belum memiliki bukti scope, WBS, progress, jadwal committed, atau outcome; UI menampilkan N/A/belum tersedia. Entry point S12/S13 diaktifkan pada tahap berikutnya; tindakan transaksinya tetap memerlukan backend.
+
+## Tahap 4D.9.1A — Konsistensi Data Proyek
+
+Audit terbatas `dashboard.json`, `projects.json`, `requests.json`, dan registry aplikasi menunjukkan `PRJ-024/R1` hanya contoh Dashboard, tanpa proyek induk, sponsor, sumber demand, unit, atau bukti gate kanonis. Contoh tersebut ditandai ilustrasi nonoperasional pada S02; status, progress, jadwal, dan lock contoh tidak menjadi metrik registry. S02 menghitung unit aktif dan menampilkan identitas, status, unit, progress, serta jadwal dari proyeksi `projects.json` melalui shared data access yang sama dengan S11. Tab Proyek S10 menampilkan proyek terkait berdasarkan application ID dan grant proyek; tanpa relasi berizin tetap empty state. Relasi fixture saat ini unik dan tidak yatim; tidak ada bukti untuk menaikkan PRJ-024/R1 menjadi proyek operasional.
+
+Dependency S12/S13: backend harus mengotorisasi sumber proyek (item demand yang diterima beserta versi/approval tepat, atau proposal internal yang disetujui), sponsor dan cakupan objek, relasi request/item/aplikasi, serta pembentukan delivery unit. Backend juga harus memvalidasi versi, workflow, izin, scope/WBS, jadwal, progress, readiness, dan status agregat sebelum menyimpan atau menampilkan nilai otoritatif. DTO Phase 2 belum menyediakan proyeksi lengkap untuk bukti tersebut di preview; aksi transaksi dan validasi production belum diaktifkan.
+
+## Tahap 4D.9.2 — S12 Buat Proyek
+
+Route `/projects/new` membuka form calon proyek dari S11 untuk akun preview yang memiliki cakupan proyek dan aplikasi. Item Demand dipilih per item eligible dari proyeksi S08; inisiatif internal IT tidak memerlukan request user. Validasi memeriksa sumber, aplikasi, owner, calon sponsor, akun IT, dan referensi item sesuai cakupan. Ringkasan input dan error tersedia, tetapi Simpan Draf dan Buat Proyek nonaktif: fixture belum memiliki proposal internal yang disetujui, otorisasi sumber/sponsor, atau jalur draft proyek. Tidak ada mutasi `projects.json`/request, unit baru, scope approved, jadwal committed, readiness, atau lock.
+
+Dependency S13 dan backend: kontrak calon input menyimpan ID request/item/versi secara terpisah dari proyek dan unit. Backend perlu memverifikasi approval proposal internal atau sumber Demand yang berwenang, grant objek, sponsor, versi item, relasi aplikasi, dan aturan workflow sebelum membuat proyek induk; S13 harus membaca proyek/unit kanonis serta outcome agregat dari API berizin. Preview belum menyediakan DTO approval proyek atau penyimpanan draft proyek.
+
+## Tahap 4D.9.3 — S13 Detail Proyek
+
+Route `/projects/[id]` menampilkan parent project yang berada dalam grant preview, dengan tab Ringkasan, Unit Pengembangan, Permintaan Terkait, dan Ringkasan Pengembangan sesuai IA. S11 dan tab Proyek S10 menautkan ID proyek kanonis ke S13. Detail memakai `projects.json` melalui shared data access yang sama dengan S02/S10/S11; unit, request, dan item ditautkan melalui ID, sedangkan feature, latar belakang, tujuan, prioritas, progress, jadwal committed, dan outcome tampil belum tersedia saat fixture tidak memiliki bukti. Status parent tidak disimpulkan dari jumlah atau satu status unit. Proyek di luar grant memakai not-found yang sama dengan ID tidak dikenal.
+
+Dependency S14: detail unit memerlukan otorisasi objek, scope/version dan approval, WBS/plan, jadwal, quality/trial, acceptance/closure, progress evidence, serta lock yang divalidasi backend. Aksi kelola proyek tetap nonaktif.
+
+## Tahap 4D.10.1 — S14 Detail Unit Pengembangan
+
+Route `/projects/[id]/units/[unitId]` dan link S13 memakai unit kanonis di `projects.json` melalui shared data access, dengan 404 seragam bagi ID salah atau di luar grant proyek. Sepuluh tab mengikuti IA. Readiness diproyeksikan dari bukti versi aktif dan tujuh gate; fixture saat ini belum memuat scope, plan, jadwal, lock, QA, acceptance, release, atau closure sehingga seluruh gate belum terverifikasi. Status parent dan unit tetap terpisah, progress N/A, forecast/committed belum tersedia, serta tindakan transaksi dan route S15–S23 nonaktif. Tidak ada perubahan fixture unit atau status approval visual.
+
+Catatan spesifikasi saat 4D.10.1: BR-PL-01 dan IA membedakan Ready Backlog non-penjadwalan dari start gate committed schedule, sedangkan BR-SC-06 saat itu memasukkan kalender/phase/jadwal dan approval ke Definition of Ready. Dependency S15: registry Feature dan pemetaan request item → feature → requirement versi → scope unit harus berizin dan kanonis; approval tepat versi, WBS, estimasi, jadwal, QA, trial, CR, lock, dan closure masih memerlukan API serta validasi backend.
+
+## Tahap 4D.10.1A — Readiness Rule Alignment
+
+BR-SC-06 dan BR-PL-01 diselaraskan menjadi tiga gate tanpa status lifecycle baru: Ready for Scheduling untuk masuk Ready Backlog berdasarkan scope aktif dan technical plan; Schedule Commitment untuk memeriksa kapasitas, kalender/fase, dependency, konflik dan approval Manager sebelum jadwal committed; Ready to Start Development untuk memeriksa ulang bukti aktif, committed schedule, blocker, tanggal dan availability sebelum memperoleh lock claim atomik. Estimasi FE/BE, forecast, committed schedule dan lock claim tetap data berbeda. S14 sekarang menampilkan tiga kelompok gate dan status lock terpisah; fixture tanpa bukti tetap belum terverifikasi. S08, S13, S18, dan S19 mempertahankan semantik yang sama tanpa screen baru. Phase 1 Workflow/FR/AC serta Phase 2 IA/ERD/API/Traceability diperbarui; backend harus mengekspos versi input dan hasil gate secara berizin serta menegakkan validasi saat transaksi.
+
+## Tahap 4D.10.2 — S15 Feature Management
+
+Route `/features/[id]` membaca registry Feature kanonis di `data_dummy/features.json` melalui shared data access. S10 menampilkan Module dan Feature dari sumber tersebut; S13 dan S14 menautkan Feature melalui `scope_features` pada versi scope unit yang valid dalam grant proyek. Dua scope contoh berstatus DRAFT dan bukan pointer baseline aktif, sehingga tidak ada scope approved, requirement version, acceptance criteria, progress, task, test, CR, atau release yang diklaim. S15 membedakan pemetaan Request Item langsung dari item sumber proyek; fixture belum memiliki `source_review_id` untuk pemetaan langsung. Aksi transaksi dan entry point S16–S23 nonaktif. Dependency S16–S19: backend berizin perlu menyediakan task/version dan link requirement, WBS baseline serta work log untuk progress; test/build/acceptance untuk coverage; schedule committed/forecast dan resource assignment/lock claim untuk timeline/workload. Fixture dan tiga readiness gate 4D.10.1A tidak diubah.
 
 ## Pemeriksaan
 

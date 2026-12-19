@@ -8,6 +8,7 @@ import requestsFixture from "../../data_dummy/requests.json";
 import requestAccessFixture from "../../data_dummy/request-access.json";
 import approvalsFixture from "../../data_dummy/approvals.json";
 import projectsFixture from "../../data_dummy/projects.json";
+import featuresFixture from "../../data_dummy/features.json";
 import type { DashboardSnapshot } from "@/features/dashboard/types";
 import type { RequestCatalog, RequestHeader, RequestPreviewAccess } from "@/features/requests/types";
 import type { NavigationGroup, PreviewUser } from "@/types/workspace";
@@ -19,9 +20,13 @@ import type { ApplicationRegistryMetadata, ApplicationRegistryReferences, Applic
 import { administrativeLabels, isITInboxRequest, needsITReview } from "@/features/requests/presentation";
 import { projectRequestApprovals } from "@/features/approvals/presentation";
 import type { ApprovalRecord, RequestApprovalEntry } from "@/features/approvals/types";
-import type { DeliveryUnitPreviewRecord, ProjectRecord, ProjectRegistryRow } from "@/features/projects/types";
+import type { DeliveryUnitDetailData, DeliveryUnitPreviewRecord, ProjectDetailData, ProjectRecord, ProjectRegistryRow, UnitEvidence } from "@/features/projects/types";
+import { projectUnitGates } from "@/features/projects/unit-projection";
+import { isApprovedActiveScope } from "@/features/features/presentation";
+import type { FeatureDetailData, FeatureRecord, FeatureScopeContext, FeatureSummary, ModuleRecord, RequirementVersionRecord, RequestItemFeatureLink, ScopeFeatureRecord, ScopeVersionRecord } from "@/features/features/types";
+import type { CreateProjectContext } from "@/features/projects/create-types";
 
-type DashboardFixture = Omit<DashboardSnapshot, "summary" | "inbox" | "backlog">;
+type DashboardFixture = Omit<DashboardSnapshot, "summary" | "inbox" | "backlog" | "projects">;
 
 interface SavedPreviewRequest {
   header: RequestHeader;
@@ -103,6 +108,7 @@ export async function getDashboardData(): Promise<{ dashboard: DashboardSnapshot
   const inbox = await getITRequestInboxData();
   const backlog = await getITBacklogData();
   const approvals = await getMyApprovalsData();
+  const projects = (await getProjectsData())?.projects ?? [];
   const asOf = await getPreviewAsOf();
   const inboxRequests = inbox?.requests ?? [];
   const readyUnits = backlog?.readyUnits ?? [];
@@ -123,9 +129,10 @@ export async function getDashboardData(): Promise<{ dashboard: DashboardSnapshot
   return {
     dashboard: {
       ...dashboard,
+      projects,
       asOf,
       summary: {
-        activeUnits: dashboard.activeDelivery.resourceLock.active ? 1 : 0,
+        activeUnits: projects.flatMap((project) => project.units).filter((unit) => String(unit.state) === "ACTIVE").length,
         requestCount: requests.requests.length,
         inboxCount: inboxRequests.length,
         needsTriage: inboxRequests.filter((request) => needsITReview(request, routingPolicy)).length,
@@ -214,6 +221,75 @@ export async function getITBacklogData() {
   return { requests, readyUnits, catalog: requestsFixture.catalog as RequestCatalog, user, asOf: await getPreviewAsOf() };
 }
 
+async function getFeatureRegistryData() {
+  if (process.env.NODE_ENV !== "development") throw new Error("Feature preview is available only in development");
+  const { access, catalog } = await getRequestsData();
+  if (!access.can_view_application_registry) return null;
+  const modules = (featuresFixture.modules as ModuleRecord[]).filter((entry) => access.application_ids.includes(entry.application_id));
+  const features = (featuresFixture.features as FeatureRecord[]).filter((entry) =>
+    access.application_ids.includes(entry.application_id) && Boolean(catalog.applications[entry.application_id])
+    && (entry.module_id === null || modules.some((module) => module.id === entry.module_id && module.application_id === entry.application_id)));
+  return { features, modules, catalog };
+}
+
+async function getScopedFeatureContexts(): Promise<FeatureScopeContext[]> {
+  const registry = await getFeatureRegistryData();
+  const scoped = await getProjectsData();
+  if (!registry || !scoped) return [];
+  const units = projectsFixture.delivery_units as DeliveryUnitPreviewRecord[];
+  const scopeVersions = featuresFixture.scope_versions as ScopeVersionRecord[];
+  const scopeFeatures = featuresFixture.scope_features as ScopeFeatureRecord[];
+  return scopeFeatures.flatMap((scopeFeature) => {
+    const scope = scopeVersions.find((entry) => entry.id === scopeFeature.scope_version_id);
+    const unit = units.find((entry) => entry.id === scope?.unit_id);
+    const project = scoped.projects.find((entry) => entry.id === unit?.project_id);
+    const feature = registry.features.find((entry) => entry.id === scopeFeature.feature_id);
+    if (!scope || !unit || !project || !feature || !project.applicationIds.includes(feature.application_id)) return [];
+    const record = (projectsFixture.projects as ProjectRecord[]).find((entry) => entry.id === project.id);
+    if (!record?.delivery_unit_ids.includes(unit.id)) return [];
+    return [{ scope, scopeFeature, unit, project, approvedActive: isApprovedActiveScope(scope, unit) }];
+  });
+}
+
+export async function getFeaturesData(): Promise<{ features: FeatureSummary[]; modules: ModuleRecord[] } | null> {
+  const registry = await getFeatureRegistryData();
+  if (!registry) return null;
+  return { features: registry.features.map((feature) => ({
+    id: feature.id, code: feature.code, title: feature.title, applicationId: feature.application_id,
+    moduleName: registry.modules.find((module) => module.id === feature.module_id)?.name ?? null,
+    lifecycle: feature.lifecycle,
+  })), modules: registry.modules };
+}
+
+export async function getFeatureDetailData(id: string): Promise<FeatureDetailData | null> {
+  if (process.env.NODE_ENV !== "development") return null;
+  const registry = await getFeatureRegistryData();
+  const feature = registry?.features.find((entry) => entry.id === id);
+  if (!registry || !feature) return null;
+  const scopes = (await getScopedFeatureContexts()).filter((entry) => entry.scopeFeature.feature_id === id);
+  const { requests } = await getRequestsData();
+  const itemReviews = (requestsFixture as unknown as { item_reviews?: { id: string; item_version_id: string; decision: string }[] }).item_reviews ?? [];
+  const mappedItems = (featuresFixture.request_item_features as RequestItemFeatureLink[])
+    .filter((link) => link.feature_id === id)
+    .flatMap((link) => requests.flatMap((request) => request.current_version.items
+      .filter((item) => item.id === link.item_id && itemReviews.some((review) => review.id === link.source_review_id
+        && review.item_version_id === item.item_version_id && review.decision === item.decision
+        && ["ACCEPTED_FOR_ANALYSIS", "LINKED_EXISTING"].includes(review.decision)))
+      .map((item) => ({ request, item }))));
+  const projectSourceItems = scopes.flatMap(({ project }) => (projectsFixture.projects as ProjectRecord[])
+    .filter((record) => record.id === project.id)
+    .flatMap((record) => requests.filter((request) => record.source_request_ids.includes(request.id))
+      .flatMap((request) => request.current_version.items.filter((item) => record.source_request_item_ids.includes(item.id))
+        .map((item) => ({ request, item })))));
+  const requirements = (featuresFixture.requirement_versions as RequirementVersionRecord[])
+    .filter((entry) => scopes.some(({ scopeFeature }) => scopeFeature.id === entry.scope_feature_id));
+  return {
+    feature, application: { id: feature.application_id, name: registry.catalog.applications[feature.application_id] },
+    module: registry.modules.find((entry) => entry.id === feature.module_id) ?? null,
+    scopes, requirements, mappedItems, projectSourceItems,
+  };
+}
+
 export async function getApplicationsData() {
   if (process.env.NODE_ENV !== "development") throw new Error("Application registry preview is available only in development");
   const { user } = await getPreviewData();
@@ -244,17 +320,22 @@ export async function getApplicationDetailData(id: string) {
   const baseReferences: ApplicationRegistryReferences = catalog.application_registry?.[id]?.references ?? {
     module_ids: null, feature_ids: null, project_ids: null, release_ids: null, operation_ids: null,
   };
+  const featureRegistry = await getFeaturesData();
+  const relatedFeatures = featureRegistry?.features.filter((entry) => entry.applicationId === id) ?? [];
+  const modules = featureRegistry?.modules.filter((entry) => entry.application_id === id) ?? [];
   const scopedProjects = await getProjectsData();
   const references: ApplicationRegistryReferences = {
     ...baseReferences,
+    module_ids: modules.map((entry) => entry.id),
+    feature_ids: relatedFeatures.map((entry) => entry.id),
     project_ids: scopedProjects ? scopedProjects.projects
-      .filter((project) => (projectsFixture.projects as ProjectRecord[])
-        .some((record) => record.id === project.id && record.application_ids.includes(id)))
+      .filter((project) => project.applicationIds.includes(id))
       .map((project) => project.id) : null,
   };
+  const relatedProjects = scopedProjects?.projects.filter((project) => project.applicationIds.includes(id)) ?? [];
   const relatedRequests = (await getRequestsData()).requests
     .filter((request) => request.state !== "DRAFT" && request.application_id === id);
-  return { application, references, relatedRequests, people: registry.people, user: registry.user };
+  return { application, references, relatedProjects, relatedRequests, relatedFeatures, modules, people: registry.people, user: registry.user };
 }
 
 export async function getProjectsData(): Promise<{ projects: ProjectRegistryRow[] } | null> {
@@ -269,7 +350,7 @@ export async function getProjectsData(): Promise<{ projects: ProjectRegistryRow[
     .map((project): ProjectRegistryRow => {
       const projectUnits = units.filter((unit) => project.delivery_unit_ids.includes(unit.id) && unit.project_id === project.id);
       return {
-        id: project.id, code: project.code, name: project.name,
+        id: project.id, code: project.code, name: project.name, applicationIds: project.application_ids,
         sourceType: project.source_type,
         sourceRequestCodes: project.source_request_ids.map((id) => visibleRequests.get(id)?.code).filter((code): code is string => Boolean(code)),
         primaryApplicationName: project.primary_application_id ? catalog.applications[project.primary_application_id] ?? null : null,
@@ -285,6 +366,65 @@ export async function getProjectsData(): Promise<{ projects: ProjectRegistryRow[
       };
     });
   return { projects };
+}
+
+export async function getProjectDetailData(id: string): Promise<ProjectDetailData | null> {
+  if (process.env.NODE_ENV !== "development") return null;
+  const scoped = await getProjectsData();
+  const project = scoped?.projects.find((entry) => entry.id === id);
+  if (!project) return null;
+  const record = (projectsFixture.projects as ProjectRecord[]).find((entry) => entry.id === project.id);
+  if (!record) return null;
+  const { requests, catalog, user, access } = await getRequestsData();
+  const units = record.delivery_unit_ids.map((unitId) =>
+    (projectsFixture.delivery_units as DeliveryUnitPreviewRecord[]).find((unit) => unit.id === unitId && unit.project_id === record.id)
+  ).filter((unit): unit is DeliveryUnitPreviewRecord => Boolean(unit));
+  const linkedRequests = requests.filter((request) => record.source_request_ids.includes(request.id))
+    .map((request) => ({ request, items: request.current_version.items.filter((item) => record.source_request_item_ids.includes(item.id)) }));
+  const contexts = (await getScopedFeatureContexts()).filter((entry) => entry.project.id === id);
+  const registry = await getFeaturesData();
+  const features = registry?.features.filter((entry) => contexts.some((context) => context.scopeFeature.feature_id === entry.id)) ?? [];
+  return {
+    project,
+    sponsorName: record.sponsor_id === user.id ? user.name : catalog.people[record.sponsor_id] ?? null,
+    background: null, objective: null, priority: null,
+    units, linkedRequests, featureIds: features.map((entry) => entry.id), features,
+    visibleApplicationIds: access.can_view_application_registry ? access.application_ids : [],
+  };
+}
+
+export async function getDeliveryUnitDetailData(projectId: string, unitId: string): Promise<DeliveryUnitDetailData | null> {
+  if (process.env.NODE_ENV !== "development") return null;
+  const parent = await getProjectDetailData(projectId);
+  if (!parent) return null;
+  const unit = parent.units.find((entry) => entry.id === unitId && entry.project_id === projectId);
+  if (!unit) return null;
+  // All unit records remain in projects.json. Optional evidence will be joined here when a
+  // canonical versioned fixture exists; absence is never interpreted as a passed gate.
+  const evidence: UnitEvidence = {};
+  const contexts = (await getScopedFeatureContexts()).filter((entry) => entry.unit.id === unitId);
+  const features = parent.features.filter((entry) => contexts.some((context) => context.scopeFeature.feature_id === entry.id));
+  return {
+    unit, project: parent.project, linkedRequests: parent.linkedRequests,
+    visibleApplicationIds: parent.visibleApplicationIds, objective: parent.objective,
+    evidence, gateProjection: projectUnitGates(unit, evidence), features,
+  };
+}
+
+export async function getCreateProjectData(): Promise<CreateProjectContext | null> {
+  if (process.env.NODE_ENV !== "development") return null;
+  const { access, catalog, user } = await getRequestsData();
+  if (!access.can_view_project_registry || !access.can_view_application_registry) return null;
+  const backlog = await getITBacklogData();
+  const applications = Object.fromEntries(access.application_ids
+    .filter((id) => Boolean(catalog.applications[id]))
+    .map((id) => [id, catalog.applications[id]]));
+  const demandOptions = backlog ? buildDemandEntries(backlog.requests, backlog.asOf).map(({ request, item }) => ({
+    requestId: request.id, requestCode: request.code,
+    itemId: item.id, itemVersionId: item.item_version_id, itemTitle: item.title,
+    applicationId: request.application_id,
+  })) : [];
+  return { applications, people: catalog.people, itOwnerId: user.id, demandOptions };
 }
 
 export async function getCreateRequestData(draftId?: string) {

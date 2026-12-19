@@ -129,11 +129,11 @@ flowchart TD
 | DISCOVERY | Submit scope / lead | SCOPE_REVIEW | Concept readiness wajib |
 | SCOPE_REVIEW | Approve scope / approvers | TECH_PLANNING | Baseline approved |
 | SCOPE_REVIEW | Return / approver | DISCOVERY | Revision reasons |
-| TECH_PLANNING | Mark ready / lead | READY_BACKLOG | WBS, estimates, required scope, dependencies feasible |
+| TECH_PLANNING | Mark ready / lead | READY_BACKLOG | Ready for Scheduling (BR-SC-06): approval scope versi aktif, requirement/AC, technical plan/WBS, effort FE/BE, PIC, dependency feasible; committed schedule belum wajib |
 | TECH_PLANNING | Material revision / lead | SCOPE_REVIEW | Scope versi baru |
-| READY_BACKLOG | Commit schedule / Manager | SCHEDULED | Resource/phase/calendar checks, baseline schedule |
+| READY_BACKLOG | Commit schedule / Manager | SCHEDULED | Schedule Commitment (BR-SC-06): kalender/fase, kapasitas, dependency dan konflik jadwal diperiksa; Manager menyetujui versi baseline committed; forecast bukan komitmen |
 | SCHEDULED | Reschedule / Manager | SCHEDULED | Versioned schedule, no baseline overwrite |
-| SCHEDULED | Start / authorized lead | DEVELOPMENT | DoR, date policy, availability, atomically acquire lock |
+| SCHEDULED | Start / authorized lead | DEVELOPMENT | Ready to Start Development (BR-SC-06): scope/plan dan committed schedule tetap valid, blocker/date policy/availability diperiksa, lalu lock claim diperoleh atomik |
 | DEVELOPMENT/INTERNAL_TEST | Apply material CR / lead | DEVELOPMENT atau INTERNAL_TEST | Approved baseline/WBS; reset affected gates; jika perlu rework kembali DEVELOPMENT |
 | USER_TRIAL/FIX_RETEST/EXPIRED_PENDING_TRIAGE/CLOSURE_REVIEW/READY_FOR_RELEASE | Apply exceptional CR / lead | DEVELOPMENT atau INTERNAL_TEST | BR-SC-20; supersede trial, preserve timely feedback, invalidate impacted acceptance, lock retained |
 | DEVELOPMENT | Submit build for test / lead | INTERNAL_TEST | Required development task Done atau accepted scope revision, build recorded |

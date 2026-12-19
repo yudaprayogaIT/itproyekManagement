@@ -11,6 +11,7 @@ import {
   criticalityLabels, criticalityTone, lifecycleLabels, lifecycleTone,
 } from "./application-registry-view";
 import type { ApplicationDetailData } from "./types";
+import { projectSourceLabels, projectStatusLabels } from "@/features/projects/presentation";
 
 const tabs = [
   { id: "ringkasan", label: "Ringkasan" },
@@ -44,7 +45,7 @@ function RelatedRequests({ requests }: { requests: ApplicationDetailData["relate
   </Card>;
 }
 
-export function ApplicationDetailView({ application, references, relatedRequests, people, user }: ApplicationDetailData) {
+export function ApplicationDetailView({ application, references, relatedProjects, relatedRequests, relatedFeatures, modules, people, user }: ApplicationDetailData) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const selected = searchParams.get("tab");
@@ -93,10 +94,10 @@ export function ApplicationDetailView({ application, references, relatedRequests
         <RelatedRequests requests={relatedRequests} />
       </div>}
       {tab === "module-feature" && <div className="grid gap-5 lg:grid-cols-2">
-        {missing("Modul", references.module_ids, "Data modul aplikasi belum terhubung. Modul bersifat opsional menurut PRD.")}
-        {missing("Fitur", references.feature_ids, "Data fitur dan riwayat versinya belum terhubung ke registry pratinjau.")}
+        {modules.length ? <Card><h2 className="text-lg font-bold">Modul</h2><ul className="mt-4 space-y-3">{modules.map((module) => <li key={module.id} className="rounded-xl border p-3 text-sm"><strong>{module.code} · {module.name}</strong><p className="mt-1 text-xs text-muted-foreground">{module.active ? "Tercatat di registry" : "Tidak aktif"}</p></li>)}</ul></Card> : missing("Modul", references.module_ids, "Belum ada modul kanonis; Feature dapat tanpa modul.")}
+        {relatedFeatures.length ? <Card><h2 className="text-lg font-bold">Feature</h2><ul className="mt-4 space-y-3">{relatedFeatures.map((feature) => <li key={feature.id} className="rounded-xl border p-3 text-sm"><Link href={`/features/${encodeURIComponent(feature.id)}`} className="font-bold text-teal hover:underline">{feature.code} · {feature.title}</Link><p className="mt-1 text-xs text-muted-foreground">{feature.moduleName ?? "Tanpa modul"} · Lifecycle {feature.lifecycle ?? "belum tercatat"}</p></li>)}</ul></Card> : missing("Feature", references.feature_ids, "Belum ada Feature kanonis dalam cakupan preview.")}
       </div>}
-      {tab === "proyek" && missing("Proyek", references.project_ids, "Belum ada relasi proyek terverifikasi pada fixture aplikasi. Permintaan terkait tidak otomatis menjadi proyek.")}
+      {tab === "proyek" && (relatedProjects.length ? <Card><h2 className="text-lg font-bold">Proyek Terkait</h2><p className="mt-1 text-sm text-muted-foreground">Proyek dalam cakupan pratinjau dari registry kanonis.</p><ul className="mt-5 divide-y divide-border">{relatedProjects.map((project) => <li key={project.id} className="py-4 first:pt-0 last:pb-0"><div className="flex flex-wrap items-start justify-between gap-3"><div><Link href={`/projects/${encodeURIComponent(project.id)}`} className="text-sm font-bold text-teal hover:underline">{project.code} · {project.name}</Link><p className="mt-1 text-xs text-muted-foreground">{projectSourceLabels[project.sourceType]} · {project.units.map((unit) => `${unit.code} (${projectStatusLabels[unit.state]})`).join(", ") || "Unit belum tersedia"}</p></div><Badge tone="neutral">{projectStatusLabels[project.status]}</Badge></div><p className="mt-2 text-xs text-muted-foreground">Progress: {project.progressPercent === null ? "N/A" : `${project.progressPercent}%`} · Jadwal committed: {project.committedDate ?? "Belum tersedia"}</p></li>)}</ul></Card> : missing("Proyek", references.project_ids, "Belum ada relasi proyek terverifikasi pada fixture aplikasi. Permintaan terkait tidak otomatis menjadi proyek."))}
       {tab === "release" && missing("Release", references.release_ids, "Belum ada release, build, atau lingkungan rilis yang terverifikasi pada fixture.")}
       {tab === "operations" && missing("Tiket Operations", references.operation_ids, "Data maintenance dan insiden per aplikasi belum terhubung. Tahap Pemeliharaan tidak membuktikan adanya tiket.")}
     </div>

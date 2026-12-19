@@ -1,6 +1,6 @@
 import { EmptyState } from "@/components/ui/state";
 import { ProjectRegistryView } from "@/features/projects/project-registry-view";
-import { getProjectsData } from "@/lib/data-access";
+import { getCreateProjectData, getProjectsData } from "@/lib/data-access";
 
 export default async function ProjectsPage() {
   if (process.env.NODE_ENV !== "development") {
@@ -10,5 +10,5 @@ export default async function ProjectsPage() {
   if (!data) {
     return <EmptyState title="Akses proyek tidak tersedia" detail="Akun pratinjau ini tidak memiliki cakupan registry proyek." />;
   }
-  return <ProjectRegistryView {...data} />;
+  return <ProjectRegistryView {...data} canOpenCreate={Boolean(await getCreateProjectData())} />;
 }

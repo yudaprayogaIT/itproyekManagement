@@ -24,6 +24,7 @@ Mapping from Tahap 1 v1.1 FR to Stage 2 screen IDs (10), data design (12–13), 
 | FR-18 | Effort estimation | P0 | S14,S15,S17 | Technical planning | Template, per-skill effort, shared tasks |
 | FR-19 | Projects and delivery units | P0 | S08,S11–S14,S18,S19 | Planning | Delivery units, backlog, calendar, baseline, capacity |
 | FR-20 | Demand and ready backlog | P0 | S08,S11–S14,S18,S19 | Planning | Delivery units, backlog, calendar, baseline, capacity |
+
 | FR-21 | Priority and queue | P0 | S08,S11–S14,S18,S19 | Planning | Delivery units, backlog, calendar, baseline, capacity |
 | FR-22 | Work calendar | P0 | S08,S11–S14,S18,S19 | Planning | Delivery units, backlog, calendar, baseline, capacity |
 | FR-23 | Baseline schedule and forecast | P0 | S08,S11–S14,S18,S19 | Planning | Delivery units, backlog, calendar, baseline, capacity |
@@ -79,6 +80,8 @@ Mapping from Tahap 1 v1.1 FR to Stage 2 screen IDs (10), data design (12–13), 
 | FR-73 | Portfolio schedule impact and trial change handling | P0 | S14,S20,S27 | CR and rework | Versioned impact, atomic apply, hold, redesign, forecast/report |
 | FR-74 | Scope change and rework reporting | P0 | S14,S20,S27 | CR and rework | Versioned impact, atomic apply, hold, redesign, forecast/report |
 
+**Readiness alignment (4D.10.1A).** BR-SC-06 dan BR-PL-01 kini membedakan tiga gate tanpa menambah state: Ready for Scheduling (`TECH_PLANNING → READY_BACKLOG`, FR-14–20/AC-15/20), Schedule Commitment (`READY_BACKLOG → SCHEDULED`, FR-22–24/AC-23/24), dan Ready to Start Development (`SCHEDULED → DEVELOPMENT`, FR-25–26/AC-25/26). S08 menghitung Ready hanya dari gate pertama; S13 menampilkan status parent/unit terpisah; S14 menampilkan ketiga kelompok bukti; S18 memisahkan forecast/committed/actual; S19 menampilkan kapasitas, availability dan lock claim aktual. API `mark-ready`, `commit-schedule`, `start`, `GET /units/:id`, `GET /backlog` harus mengekspos hasil gate dan versi input yang diperiksa. ERD tetap memakai scope, plan, schedule version dan lock claim terpisah; lock baru diperoleh atomik saat start. Alasan: mencegah syarat committed schedule pada Ready Backlog yang akan membuat transisi `READY_BACKLOG → SCHEDULED` circular.
+
 ## Build sequence (not a committed timeline)
 
 A: Identity, org, registry, intake, approvals. Gate: authorized user can submit multi-item request; partial review preserves history.
@@ -114,6 +117,7 @@ Accepted: dual Next.js folders, 14 working days, strict default configurable, on
 |---|---|---|
 | FR-04–09, S02/S04/S06/S07 | Identitas request dan scope baca berasal dari satu fixture; agregasi keputusan item dan antrean IT memakai state item/request yang sama. | Izin objek, riwayat versi, keputusan, dan approval harus divalidasi server. |
 | FR-14–18, S08 | Demand dinilai per item; parent dengan delivery campuran tidak menyingkirkan item yang masih eligible. Ready tetap kosong tanpa bukti approval scope, WBS, dan gate. | Approval scope versi tepat, readiness, dan resource lock menunggu domain backend. |
+| FR-13–17, AC-13–15, S10/S13–S15 | Feature registry memiliki ID aplikasi dan module opsional; `scope_features` menghubungkan Feature ke versi scope draf unit dalam grant. S15 menampilkan konteks proyek, requirement/AC kosong, serta pemetaan Request Item langsung terpisah dari item sumber proyek. | Lifecycle/versi registry dan `source_review_id` mapping, approval scope aktif, requirement versions, task/test links, CR, release dan hasil acceptance memerlukan API berizin; draf tidak boleh dipromosikan menjadi baseline. |
 | FR-55–56, S02 | Jumlah request/inbox/Ready diproyeksikan dari cakupan yang sama, as-of bersama; pembagi nol menghasilkan N/A. | Laporan historis berizin membutuhkan metric version, numerator/denominator, cohort, dan snapshot server. |
 | API Specification §1 dan contoh request §184–186 | `requesting_department_id` dan `row_version` ada pada model baca; form memvalidasi tanggal lokal DD/MM/YYYY. | Origins perlu pasangan branch/department per origin; acceptance criteria perlu array; tanggal dikonversi ke YYYY-MM-DD + zona; instant UTC. Mutasi memerlukan If-Match/ETag, idempotency, dan approval target version/hash. |
 

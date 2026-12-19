@@ -162,9 +162,9 @@ Acceptance criteria berikut adalah spesifikasi test, belum hasil pengujian. Seti
 
 **Trace:** FR-20; BR-PL-01, BR-SC-06.
 
-- **Given:** Request A konsep belum lengkap, B scope dan WBS siap.
+- **Given:** Request A konsep belum lengkap; unit B memiliki scope aktif disetujui kedua pihak, requirement/AC, WBS, estimasi FE/BE, PIC, dan dependency feasible, tetapi belum memiliki committed schedule.
 - **When:** IT mark ready B dan mencoba A.
-- **Then:** B masuk ready backlog; A tetap demand; alasan ditampilkan.
+- **Then:** B masuk ready backlog tanpa committed schedule atau lock claim; A tetap demand dengan missing gate ditampilkan. B belum dapat start sampai Schedule Commitment dan Ready to Start Development lulus.
 
 ### AC-21 — Priority and queue [P0]
 
@@ -190,6 +190,8 @@ Acceptance criteria berikut adalah spesifikasi test, belum hasil pengujian. Seti
 - **When:** Lead update forecast lalu Manager menyetujui revised finish 5 Feb.
 - **Then:** Original 31 Jan, current 5 Feb, forecast 7 Feb tetap berbeda; audit lengkap.
 
+Ready Backlog tanpa committed schedule tetap sah. Forecast 7 Feb sendiri tidak memenuhi gate Schedule Commitment atau mengizinkan start.
+
 ### AC-24 — Capacity and conflict checks [P0]
 
 **Trace:** FR-24; BR-PL-06, BR-PL-10.
@@ -198,6 +200,8 @@ Acceptance criteria berikut adalah spesifikasi test, belum hasil pengujian. Seti
 - **When:** Lead mengajukan schedule.
 - **Then:** Warning 6h overload; tidak commit tanpa Manager approval dan reason.
 
+Pemeriksaan kapasitas, dependency, konflik dan kalender/fase berlaku saat Schedule Commitment; estimasi FE/BE saja tidak menjadi hasil pemeriksaan tersebut.
+
 ### AC-25 — Atomic active-unit lock [P0]
 
 **Trace:** FR-25; BR-LOCK-01, BR-LOCK-02, BR-LOCK-04.
@@ -205,6 +209,8 @@ Acceptance criteria berikut adalah spesifikasi test, belum hasil pengujian. Seti
 - **Given:** A dan B scheduled untuk team sama, lock kosong.
 - **When:** Dua start request bersamaan dikirim; kemudian start task unit yang kalah.
 - **Then:** Tepat satu berhasil; yang lain ditolak, tidak ada task bypass atau double lock.
+
+Sebelum start, scope/plan aktif, committed schedule, blocker, tanggal dan availability divalidasi ulang. Status SCHEDULED tidak membuktikan lock; hanya lock claim hasil transaksi start yang berhasil menjadi bukti.
 
 ### AC-26 — Parallel and interruption exceptions [P0]
 

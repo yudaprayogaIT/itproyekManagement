@@ -77,7 +77,7 @@ Notation: methods separated by `/`; actions after `/actions/{verb}` are separate
 | GET/POST `/projects` | parent, authorized source or internal proposal | 11,19 |
 | GET `/projects/:id` | aggregate outcomes and units | 19,49 |
 | GET/POST `/projects/:id/units` | delivery unit/release, scope source | 19 |
-| GET `/units/:id` | status, gate actions, phase progress, locks, dates | 19–49 |
+| GET `/units/:id` | status lifecycle terpisah dari hasil gate Ready for Scheduling, Schedule Commitment, Ready to Start Development; bukti scope/plan/jadwal/lock dan tanggal terpisah | 19–49 |
 | GET/POST `/units/:id/scope-versions` | draft version and requirements | 14–15 |
 | PATCH `/scope-versions/:id` | draft only; content hash rederived | 14 |
 | POST `/scope-versions/:id/actions/submit` | readiness check, approvals created | 15 |
@@ -91,16 +91,16 @@ Notation: methods separated by `/`; actions after `/actions/{verb}` are separate
 | GET/POST `/units/:id/plans` | plan tied scope version, WBS and estimate | 16–18 |
 | PATCH `/plans/:id` | draft plan only | 16–18 |
 | POST `/plans/:id/actions/apply-template` | template version; copies explicit items | 17 |
-| POST `/units/:id/actions/mark-ready` | DoR, plan commit and backlog transition | 18–20 |
-| GET `/backlog` | demand/ready, aging, reasons, rank | 20–21 |
+| POST `/units/:id/actions/mark-ready` | validasi Ready for Scheduling pada scope/plan versi aktif, commit plan dan transisi READY_BACKLOG; committed schedule/lock claim belum wajib | 18–20 |
+| GET `/backlog` | demand/ready menurut gate Ready for Scheduling, missing evidence, aging, reasons, rank; readiness tidak berarti SCHEDULED | 20–21 |
 | POST `/units/:id/actions/propose-priority` | rationale, score/urgency | 21 |
 | POST `/units/:id/actions/commit-priority` | IM approved priority | 21 |
 | POST `/units/:id/schedule-preview` | draft phase dates, capacity warnings, downstream | 22–24 |
-| POST `/units/:id/actions/commit-schedule` | IM, preview version, baseline/revision reason | 23–24 |
+| POST `/units/:id/actions/commit-schedule` | Schedule Commitment: IM, preview version, kalender/fase, kapasitas/dependency/konflik, baseline/revision reason; forecast bukan committed | 23–24 |
 | GET `/timeline` | period, committed/original/forecast/actual | 23,54 |
 | GET `/workload` | per user, skill, reserve/absence, locks | 24,55 |
 | POST `/resource-availability` | working dates/absence/reserve | 24 |
-| POST `/units/:id/actions/start` | atomic resource acquisition, approved schedule | 25 |
+| POST `/units/:id/actions/start` | Ready to Start Development: recheck scope/plan aktif, committed schedule, blocker/date policy/availability; atomic lock claim acquisition, never infer lock from status | 25 |
 | POST `/units/:id/lock-overrides` | source/target/resource/window/impact; IM approval | 26 |
 | GET/POST `/tasks` | scoped list/create draft version linked unit/operation | 27–28 |
 | GET/PATCH `/tasks/:id` | current version + history; metadata/assignment guard | 27 |
@@ -186,7 +186,7 @@ Advanced P1/P2 contracts to elaborate later: advanced scheduling/scoring FR61, t
 Draft returns IDs, row_version, missing_fields, route preview. Submit accepts expected version and confirmation; freeze both header/items. Per item decision body `decisions:[{item_version_id,decision,reason,canonical_feature_id?,defer_until?}]`; server returns aggregate decision and eligible mappings, not fake global Approved.
 
 ### Commit schedule and start
-Preview payload `{plan_version_id, calendar_version_id, proposed_start, allocations:[{user_id,skill_id,local_date,minutes,phase}], phase_overrides:[]}` → dates, overload warnings, predecessor conflicts, downstream forecast, `preview_id`/hash and expiration. Commit `{preview_id,reason,acknowledged_warnings:[]}` checks current inputs and authority. Start `{schedule_version_id,plan_version_id}` with If-Match + idempotency. Returns lock claims summary and next action; on conflict no partial state.
+`GET /units/:id` dan `GET /backlog` mengembalikan hasil gate terpisah (`ready_for_scheduling`, `schedule_commitment`, `ready_to_start`) dengan status terpenuhi/belum terpenuhi/belum dapat diverifikasi, missing evidence, dan ID versi scope/plan/schedule yang diperiksa. Nilai hasil gate bukan status lifecycle baru. Readiness backlog tidak memerlukan `schedule_version_id` committed. Preview payload `{plan_version_id, calendar_version_id, proposed_start, allocations:[{user_id,skill_id,local_date,minutes,phase}], phase_overrides:[]}` → dates, overload warnings, predecessor conflicts, downstream forecast, `preview_id`/hash and expiration. Commit `{preview_id,reason,acknowledged_warnings:[]}` checks current inputs, capacity/dependency/conflict decisions and Manager authority; hanya respons commit yang sah menghasilkan versi jadwal committed. Start `{schedule_version_id,plan_version_id}` with If-Match + idempotency rechecks scope/plan, blocker/date policy and availability. Returns lock claims summary and next action; on conflict no partial state. `lock_held` dibaca dari klaim aktif, bukan state unit atau schedule reservation.
 
 ### Trial preview and open
 ```json

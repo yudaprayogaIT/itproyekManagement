@@ -135,7 +135,7 @@ Project terkait satu/multiple request dan aplikasi; internal sponsor; unit singl
 
 ### FR-20 — Demand and ready backlog [P0]
 
-Backlog views distinct, readiness missing gates, aging, ownership dan filters. Only scope/WBS-ready units enter ready queue; scheduled still requires start gate.
+Backlog views distinct, readiness missing gates, aging, ownership dan filters. Hanya unit yang lulus Ready for Scheduling (scope aktif disetujui, requirement/AC, technical plan/WBS, estimasi FE/BE, PIC dan dependency feasible) masuk ready queue tanpa menunggu committed schedule. Schedule Commitment dan Ready to Start Development tetap gate berikutnya, bukan status lifecycle tambahan.
 
 **Business rules:** BR-PL-01, BR-SC-06. **Acceptance:** AC-20.
 

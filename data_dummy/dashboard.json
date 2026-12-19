@@ -31,6 +31,7 @@
     "closure": "Belum ditutup"
   },
   "activeDelivery": {
+    "illustrative": true,
     "id": "PRJ-024/R1",
     "name": "Portal Cabang — Rilis 1",
     "phase": "User Trial",
@@ -113,6 +114,7 @@
   "timeline": [
     {
       "id": "PRJ-024/R1",
+      "illustrative": true,
       "label": "Portal Cabang",
       "start": "2026-12-22",
       "end": "2027-01-05",
@@ -159,6 +161,7 @@
     {
       "actor": "Jaka Sembung",
       "initials": "SR",
+      "illustrative": true,
       "action": "mengirim feedback FB-018 pada trial PRJ-024/R1",
       "at": "2026-12-22T09:42:00+07:00"
     },

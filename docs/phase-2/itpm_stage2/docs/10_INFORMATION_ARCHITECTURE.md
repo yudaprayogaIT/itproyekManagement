@@ -72,8 +72,8 @@ All listed pages P0 except advanced scoring/traceability/snapshots/automation fr
 
 ### IT reviewer / developers
 1. Inbox → claim → review each item, checklist concept readiness, duplicate/link, return or accept for analysis. Convert accepted items to unit/feature mapping. Scope draft displays in/out, requirements and acceptance; request business/IT signoff.
-2. Technical planning: template optional, create/modify/reuse/N/A, task estimates in minutes/hours per FE/BE, category, dependencies; compare shared tasks counted once. Mark ready only if gate passes.
-3. Schedule proposal includes phase timeline and individual capacity, predecessor closure, baseline vs forecast. Manager commits; start unit action calls server lock guard. My Work separates current unit work, review, operations, planning.
+2. Technical planning: template optional, create/modify/reuse/N/A, task estimates in minutes/hours per FE/BE, category, dependencies; compare shared tasks counted once. Mark ready hanya setelah gate Ready for Scheduling lulus; committed schedule belum wajib untuk Ready Backlog.
+3. Schedule proposal includes phase timeline and individual capacity, predecessor closure, baseline vs forecast. Schedule Commitment memeriksa kalender/fase, kapasitas, dependency, konflik dan approval Manager; forecast tidak menjadi committed. Ready to Start Development memeriksa ulang scope/plan, committed schedule, blocker, tanggal dan resource. Start unit memperoleh lock claim secara atomik melalui server. My Work separates current unit work, review, operations, planning.
 4. Testing: record build and test runs, stale results indicator. Open trial via readiness dialog with date calculator preview from server. During trial only current scope fixes and allowed operations; CR exceptions require approval. Close via checklist, not edit status dropdown.
 5. CR wizard: proposal and version → impacted requirement/task/technical components → FE/BE remaining and rework → schedule preview → approvals exact revision → apply. Waiting for concept shows review deadline; suspension requires safe handoff. Task history preserved.
 

@@ -71,7 +71,7 @@ erDiagram
  DELIVERY_UNITS ||--o{ UNIT_DEPENDENCIES : predecessor
 ```
 
-Normal lock claims uniquely cover team and allocated person. Claims immutable except released_at transition; separate override grants allow audited overlapping activity only for specified resource/time/unit and not release original lock. Lock scope team plus individuals, including shared cross-team assignments. Lock reservation actual on start; schedule reservations planning only. Dependency cycles checked transactionally; resource sequence dependency distinct from functional dependency. Forecast events retain history; committed and original schedule immutable.
+Normal lock claims uniquely cover team and allocated person. Claims immutable except released_at transition; separate override grants allow audited overlapping activity only for specified resource/time/unit and not release original lock. Lock scope team plus individuals, including shared cross-team assignments. Ready for Scheduling membaca scope/plan versi aktif tanpa memerlukan SCHEDULE_VERSIONS committed. Schedule Commitment memvalidasi kalender/fase, kapasitas, dependency, konflik, dan approval Manager sebelum menyimpan baseline committed. Lock reservation actual on start setelah Ready to Start Development divalidasi; schedule reservations planning only. Tidak adanya LOCK_CLAIMS berarti lock belum terbukti meski status unit terlihat aktif. Dependency cycles checked transactionally; resource sequence dependency distinct from functional dependency. Forecast events retain history; committed and original schedule immutable.
 
 ## 4. Testing / trial / release
 
